@@ -27,7 +27,7 @@ Alternatif: pakai **GitHub Desktop** atau extension Git di **VS Code** (dia baka
 git clone https://github.com/harits766/capstone-ai-game-generator.git
 cd capstone-ai-game-generator
 ```
-Terus ikutin "Mulai dalam 5 menit" di README (venv, install, pytest).
+Repo-nya masih kosong (cuma README sama panduan ini). Isinya dibangun bareng dari branch peran masing-masing.
 
 ---
 
@@ -61,7 +61,7 @@ git merge origin/main            # ambil kerjaan tim lain yang udah masuk main (
 ### Ngoding + commit + push
 ```bash
 git status                       # liat file apa aja yang berubah
-git add core/documents.py        # atau `git add .` buat semua
+git add nama-file.py            # atau `git add .` buat semua
 git commit -m "parser PDF dan DOCX di read_document"
 git push
 ```
@@ -69,16 +69,16 @@ Commit sering-sering, kecil-kecil. Push minimal tiap selesai sesi kerja biar ngg
 
 ### Setor ke main (buka Pull Request)
 Kalau ada bagian yang udah jalan dan perlu dipakai tim lain (misal parser PDF udah beres), setor ke `main`:
-1. Pastiin udah `git merge origin/main` dan `pytest -q` lulus, terus `git push`.
+1. Pastiin udah `git merge origin/main` dan kode lu masih jalan, terus `git push`.
 2. Buka repo di GitHub → **Pull requests** → **New pull request**.
 3. Arahnya `base: main` ← `compare: genai-engineer`.
 4. Isi template PR, pilih 1 **Reviewer** (biasanya PM & QA, atau pemilik file yang lu sentuh).
-5. **Create pull request**. GitHub Actions otomatis jalanin `pytest`, tunggu centang hijau ✅.
+5. **Create pull request**.
 
 ### Review & merge
 - Reviewer: buka tab **Files changed**, kasih komentar atau **Approve**.
 - Ada revisi? Benerin di branch peran lu, commit, `git push`. PR otomatis ke-update.
-- Udah di-approve + test hijau → klik **Create a merge commit** (bukan Squash). **Jangan hapus branch-nya**, branch peran dipake terus sampai akhir proyek.
+- Udah di-approve → klik **Create a merge commit** (bukan Squash). **Jangan hapus branch-nya**, branch peran dipake terus sampai akhir proyek.
 
 Setor ke main jangan nunggu akhir minggu. Makin sering (misal tiap 2-3 hari), makin kecil conflict-nya.
 
@@ -121,14 +121,11 @@ Conflict = lu dan teman ngubah baris yang sama. Git nggak tau mau pilih yang man
    ```
 3. Edit jadi versi yang bener (bisa ambil salah satu, atau gabung dua-duanya). **Hapus** semua tanda `<<<<<<<`, `=======`, `>>>>>>>`.
    VS Code ngasih tombol *Accept Current / Accept Incoming / Accept Both*, itu ngebantu banget.
-4. Jalanin test buat mastiin nggak rusak:
-   ```bash
-   pytest -q
-   ```
+4. Jalanin kodenya sebentar buat mastiin nggak rusak.
 5. Simpan hasilnya:
    ```bash
    git add nama-file-yang-conflict
-   git commit -m "merge main, beresin conflict di core/config.py"
+   git commit -m "merge main, beresin conflict di app.py"
    git push
    ```
 
@@ -157,10 +154,9 @@ git merge --abort
 
 - `main` = selalu bisa jalan. Semua lewat PR, minimal 1 approval.
 - Satu PR fokus satu hal, idealnya di bawah ~300 baris.
-- Tulis test buat logika di `core/` (file `tests/test_<modul>.py`).
 - Data mentah besar (>50 MB) jangan di-commit; simpan link/script-nya aja.
 - Notebook: clear output yang gede sebelum commit biar diff-nya kebaca.
-- Secrets cuma di `.streamlit/secrets.toml` (lokal) atau Streamlit Cloud Secrets.
+- API key / secrets jangan pernah di-commit. Simpan di file lokal yang di-.gitignore (misal `.env` atau `.streamlit/secrets.toml`).
 
 ---
 
@@ -179,7 +175,6 @@ Repo pribadi (akun personal) cuma punya satu level akses buat collaborator: bisa
 - Target branches → **Add target** → **Include default branch**
 - Centang **Restrict deletions** dan **Block force pushes**
 - Centang **Require a pull request before merging** → Required approvals: **1**
-- Centang **Require status checks to pass** → tambah check `pytest`
 - **Create**
 
 > Catatan: ruleset di repo **private** akun gratis kadang nggak diterapkan. Kalau repo-nya public, aman.
