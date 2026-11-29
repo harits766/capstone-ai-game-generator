@@ -31,78 +31,73 @@ Terus ikutin "Mulai dalam 5 menit" di README (venv, install, pytest).
 
 ---
 
-## 1. Alur harian (ulangi tiap mau ngerjain fitur)
+## 1. Branch tim: 1 peran = 1 branch
 
-### Langkah 1: update main dulu
+Repo ini punya 5 branch utama, satu per peran. Lu kerja di branch peran lu aja, gaya ngerjainnya bebas (mau commit kecil-kecil, mau bikin sub-branch sendiri, terserah).
+
+| Peran | Branch |
+|---|---|
+| Data Engineer | `data-engineer` |
+| ML Engineer | `ml-engineer` |
+| GenAI Engineer | `genai-engineer` |
+| App Developer | `app-developer` |
+| PM & QA | `pm-qa` |
+
+`main` = versi gabungan yang selalu bisa jalan. Isi branch peran masuk ke `main` lewat Pull Request.
+
+### Pertama kali: pindah ke branch peran lu
 ```bash
-git checkout main
-git pull origin main
+git fetch origin
+git checkout genai-engineer      # ganti sesuai peran lu
 ```
 
-### Langkah 2: bikin branch baru
-Format nama: **`peran/fitur-singkat`**, huruf kecil, pakai tanda `-`.
-
-| Peran | Prefix | Contoh |
-|---|---|---|
-| Data Engineer | `data/` | `data/wikipedia-pageviews` |
-| ML Engineer | `ml/` | `ml/baseline-model-tren` |
-| GenAI Engineer | `genai/` | `genai/parser-pdf` |
-| App Developer | `app/` | `app/room-kuis` |
-| PM & QA | `qa/` | `qa/test-rules` |
-| Laporan / docs | `docs/` | `docs/bab-data` |
-
+### Tiap mau mulai kerja
 ```bash
-git checkout -b genai/parser-pdf
-```
-Satu branch = satu fitur kecil. Jangan satu branch buat seminggu kerjaan, nanti conflict-nya gede.
-
-### Langkah 3: ngoding + commit
-```bash
-git status                 # liat file apa aja yang berubah
-git add core/documents.py  # atau `git add .` buat semua
-git commit -m "genai: parser PDF dan DOCX di read_document"
-```
-Tips commit message: awali pakai peran, jelasin **apa** yang berubah. Commit sering-sering, kecil-kecil.
-
-### Langkah 4: push branch
-```bash
-git push -u origin genai/parser-pdf     # pertama kali
-git push                                # push berikutnya di branch yang sama
+git checkout genai-engineer
+git pull                         # ambil update terbaru branch lu
+git merge origin/main            # ambil kerjaan tim lain yang udah masuk main (lihat bagian 2)
 ```
 
-### Langkah 5: buka Pull Request (PR)
-1. Buka repo di GitHub, bakal muncul tombol kuning **Compare & pull request**. Klik.
-2. Pastikan arahnya `base: main` ← `compare: branch-lu`.
-3. Isi template PR (apa yang diubah, cara ngecek).
-4. Di kanan, **Reviewers** → pilih 1 teman (biasanya PM & QA atau pemilik file yang lu sentuh).
-5. Klik **Create pull request**.
+### Ngoding + commit + push
+```bash
+git status                       # liat file apa aja yang berubah
+git add core/documents.py        # atau `git add .` buat semua
+git commit -m "parser PDF dan DOCX di read_document"
+git push
+```
+Commit sering-sering, kecil-kecil. Push minimal tiap selesai sesi kerja biar nggak ilang kalau laptop kenapa-napa.
 
-GitHub Actions otomatis jalanin `pytest`. Tunggu centang hijau ✅.
+### Setor ke main (buka Pull Request)
+Kalau ada bagian yang udah jalan dan perlu dipakai tim lain (misal parser PDF udah beres), setor ke `main`:
+1. Pastiin udah `git merge origin/main` dan `pytest -q` lulus, terus `git push`.
+2. Buka repo di GitHub → **Pull requests** → **New pull request**.
+3. Arahnya `base: main` ← `compare: genai-engineer`.
+4. Isi template PR, pilih 1 **Reviewer** (biasanya PM & QA, atau pemilik file yang lu sentuh).
+5. **Create pull request**. GitHub Actions otomatis jalanin `pytest`, tunggu centang hijau ✅.
 
-### Langkah 6: review & merge
+### Review & merge
 - Reviewer: buka tab **Files changed**, kasih komentar atau **Approve**.
-- Kalau ada revisi: benerin di branch yang sama, commit, `git push`. PR otomatis ke-update.
-- Udah di-approve + test hijau → klik **Squash and merge** → **Delete branch**.
+- Ada revisi? Benerin di branch peran lu, commit, `git push`. PR otomatis ke-update.
+- Udah di-approve + test hijau → klik **Create a merge commit** (bukan Squash). **Jangan hapus branch-nya**, branch peran dipake terus sampai akhir proyek.
 
-### Langkah 7: balik ke main
-```bash
-git checkout main
-git pull origin main
-git branch -d genai/parser-pdf     # hapus branch lokal yang udah di-merge
-```
+Setor ke main jangan nunggu akhir minggu. Makin sering (misal tiap 2-3 hari), makin kecil conflict-nya.
+
+### Kerja berdua di satu peran / mau eksperimen
+Bebas bikin sub-branch dari branch peran lu, misal `genai-engineer/coba-rag`, terus merge balik ke `genai-engineer`. Yang masuk ke `main` tetap dari branch peran.
 
 ---
 
-## 2. Sinkron sama main (pas teman udah merge duluan)
+## 2. Sinkron sama main (pas tim lain udah setor duluan)
 
-Kalau lagi kerja di branch dan `main` udah maju (teman merge PR), tarik update-nya ke branch lu:
+Kalau `main` udah maju (peran lain merge PR), tarik ke branch lu:
 
 ```bash
-git checkout genai/parser-pdf    # pastiin lagi di branch lu
+git checkout genai-engineer
 git fetch origin
 git merge origin/main
+git push
 ```
-Kalau mulus, lanjut kerja / `git push`. Kalau muncul **CONFLICT**, lanjut ke bagian 3.
+Kalau mulus, lanjut kerja. Kalau muncul **CONFLICT**, lanjut ke bagian 3.
 
 > Lakuin ini minimal tiap pagi sebelum mulai kerja, dan selalu sebelum buka PR.
 
@@ -148,13 +143,13 @@ git merge --abort
 
 | Masalah | Solusi |
 |---|---|
-| Lupa bikin branch, udah ngoding di `main` (belum commit) | `git checkout -b peran/nama-fitur` (perubahan ikut pindah) |
-| Udah commit di `main` lokal (belum push) | `git checkout -b peran/nama-fitur` lalu `git checkout main && git reset --hard origin/main` |
+| Lupa pindah branch, udah ngoding di `main` (belum commit) | `git stash`, `git checkout genai-engineer`, `git stash pop` |
+| Udah commit di `main` lokal (belum push) | `git checkout genai-engineer && git merge main`, lalu `git checkout main && git reset --hard origin/main` |
 | Mau buang perubahan 1 file | `git restore nama-file` |
 | Push ditolak "rejected / fetch first" | `git pull` dulu (atau `git merge origin/main`), beresin conflict, push lagi |
 | Nggak sengaja commit API key | **Jangan cuma dihapus.** Kabarin PM, langsung ganti (revoke) key-nya di Google AI Studio / OpenAI |
 
-🚫 **Jangan pernah** `git push --force` ke `main`, dan jangan force push ke branch teman.
+🚫 **Jangan pernah** `git push --force` ke `main`, dan jangan force push ke branch peran lain.
 
 ---
 

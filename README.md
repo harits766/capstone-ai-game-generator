@@ -59,12 +59,13 @@ tests/                 pytest
 
 ## 🌿 Cara kerja bareng (ringkas)
 
-1. `git checkout main && git pull` biar up to date
-2. `git checkout -b data/wikipedia-pageviews` (format: `peran/fitur-singkat`)
-3. Ngoding, `git add` + `git commit -m "..."`
-4. `git push -u origin nama-branch`
-5. Buka Pull Request ke `main`, minta 1 teman review
-6. Kalau udah di-approve dan test hijau → merge
+Ada 5 branch utama, satu per peran: `data-engineer`, `ml-engineer`, `genai-engineer`, `app-developer`, `pm-qa`.
+
+1. `git checkout genai-engineer` (branch peran lu), lalu `git pull`
+2. `git merge origin/main` biar dapet kerjaan tim lain
+3. Ngoding, `git add` + `git commit -m "..."`, `git push`
+4. Bagian udah jalan? Buka Pull Request `branch-peran → main`, minta 1 teman review
+5. Approve + test hijau → **Create a merge commit**, branch jangan dihapus
 
 Panduan lengkap (sampai cara beresin conflict) ada di **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
