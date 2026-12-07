@@ -1,92 +1,82 @@
 # 🛠️ Data Engineering
 
-Lapisan data buat AI Game Generator: katalog game, dataset (sintetis), ETL, tabel fitur siap-ML, dan cek kualitas.
+Ngumpulin dan nyiapin **data asli** buat AI Game Generator: katalog 5 game library, sinyal tren (Wikipedia Pageviews + Google Trends Indonesia), dan dataset BoardGameGeek, lengkap dengan ETL, tabel siap-olah, cek kualitas, dan refresh otomatis tiap Senin.
 
-> ⚠️ Dataset di sini **sintetis/simulasi** (belum ada log pemakaian nyata). Kenapa sintetis, gimana cara bangkitinnya, batasannya, dan jalur ganti ke data asli ada di **[SYNTHESIS.md](SYNTHESIS.md)**.
-
-**Batas peran:** Data Engineer *nyediain data* (katalog, dataset, ETL, tabel fitur, cek kualitas, dokumentasi). Folder ini **ga berisi model ML**. Bikin, latih, dan evaluasi model = tugas ML Engineer di branch `ml-engineer`.
+**Batas peran:** folder ini **cuma nyediain data**. Ga ada model, ranking, rekomendasi, atau tampilan hasil. Yang ngolah: ML Engineer (model tren, model daya tarik, skor library) dan App Developer (nampilin ke pengguna).
 
 ## Isi folder
 
 ```
 data_engineering/
 ├── catalog/
-│   ├── games_catalog.json      ← sumber kebenaran: 35 game + atribut desainnya
-│   ├── GAME_CATALOG.md         ← versi enak dibaca (generated)
-│   └── trend_keywords.json     ← keyword tren per mekanik
+│   ├── games_catalog.json   ← 5 game library + atribut + bgg_profile
+│   ├── GAME_CATALOG.md      ← versi enak dibaca (generated)
+│   └── sources.json         ← game → artikel Wikipedia, keyword Google Trends, analog BGG
 ├── data/
-│   ├── raw/                    ← data mentah (sengaja kotor)
-│   ├── clean/                  ← hasil ETL: games, events, plays, feedback, trends_weekly
-│   └── features/               ← game_features.csv, play_features.csv, feature_spec.json
-├── reports/etl_report.json     ← berapa baris dibuang/dibenerin tiap run
-├── scripts/
-│   ├── generate_synthetic.py
-│   ├── etl_clean.py
-│   ├── build_features.py
-│   ├── validate.py
-│   └── render_catalog_md.py
+│   ├── raw/                 ← hasil tarik apa adanya
+│   ├── clean/               ← hasil ETL
+│   └── features/            ← trend_panel, bgg_appeal, game_profiles, feature_spec.json
+├── reports/                 ← log tarik data, etl_report, validation_report
+├── scripts/                 ← fetch_wiki, fetch_gtrends, fetch_bgg, etl_clean, build_features, validate, render_catalog_md
+├── notebooks/eda.ipynb      ← EDA (profil data: cakupan, kosong, distribusi). Dijalanin manual (`pip install jupyter matplotlib`), disimpan tanpa output.
 ├── run_pipeline.py
-├── DATA_DICTIONARY.md         ← arti tiap kolom
-├── SYNTHESIS.md               ← kenapa sintetis, cara bikin, batasan, jalur data asli
-└── requirements.txt            ← cuma pandas + numpy
+├── DATA_DICTIONARY.md       ← arti tiap kolom + batasan data
+└── requirements.txt
 ```
+
+## Game library (5) + slot custom
+
+| game_id | Wikipedia (proksi) | Google Trends ID | Analog BGG |
+|---|---|---|---|
+| kuis_kilat | Kahoot! | kahoot | Wits & Wagers, Trivial Pursuit |
+| tabu_kilat | Taboo (game) | tebak kata | Taboo, Codenames |
+| satu_frekuensi | Family Feud | family 100 | Herd Mentality, Family Feud, Scattergories |
+| undercover | Mafia, Werewolf, Spyfall | undercover game | Spyfall, One Night Ultimate Werewolf, The Resistance |
+| gelombang_pikiran | Wavelength (game) | wavelength game | Wavelength |
+
+Catatan: "wavelength game" volumenya 0 di Google Trends ID (semua minggu), jadi buat Gelombang Pikiran sinyal tren cuma dari Wikipedia. Kolomnya tetap ada (isi 0) biar skema sama.
+
+Ditambah 5 seri **context** (Codenames, Among Us, Jackbox, Pictionary/"tebak gambar", Truth or Dare). Seri ini bukan buat direkomendasiin, cuma nambah data latih model tren.
+
+Slot ke-6 = game custom dari GenAI. Data yang disiapin buat slot ini: format `bgg_profile` di katalog + `bgg_appeal.csv` (buat model cold start).
 
 ## Jalanin
 
 ```bash
 pip install -r data_engineering/requirements.txt
-python data_engineering/run_pipeline.py          # generate → ETL → features → validate
+python data_engineering/run_pipeline.py               # tarik data + olah (butuh internet)
+python data_engineering/run_pipeline.py --skip-fetch  # olah ulang dari data/raw yang udah ada
 ```
 
-Hasilnya deterministik (seed 42), jadi CSV yang ke-commit = hasil run ini. `--seed 7` buat bikin versi dataset lain (misal buat uji robust).
-
-## Angka singkat (seed 42)
-
-| Tabel | Baris |
-|---|---|
-| games | 35 |
-| events | 420 acara |
-| plays | ±1.900 sesi |
-| feedback | ±12.700 rating |
-| trends_weekly | 23 keyword × 48 minggu |
+Otomatis: `.github/workflows/refresh-data.yml` jalan tiap Senin 08:00 WIB (atau manual lewat tab Actions → Run workflow). Hasilnya **dibuka jadi Pull Request** `data-refresh/<tanggal>` → `main`, ga push langsung ke main.
 
 ---
 
-## 🤝 Hand-off ke ML Engineer
+## 🤝 Hand-off
 
-### Yang lu terima
-| File | Isi | Pakai buat |
-|---|---|---|
-| `data/features/game_features.csv` | 35 baris, 1 per game: atribut katalog + agregat perilaku + fitur tren + target `engagement_score` | skor library Top-10, cold start game baru |
-| `data/features/play_features.csv` | ±1.900 baris, 1 per sesi: konteks acara + atribut game + tren minggu sebelumnya + target per sesi + kolom `split` | rekomendasi per konteks acara |
-| `data/features/feature_spec.json` | daftar kolom per peran: `id`, `categorical`, `numeric`, `target`, kolom jangan-dipakai, aturan split, `schema_version` | langsung jadi daftar `X` / `y` |
-| `data/clean/*.csv` | tabel bersih (games, events, plays, feedback, trends) | kalau butuh fitur baru |
+### ML Engineer
+| File | Buat apa |
+|---|---|
+| `features/trend_panel.csv` | Model tren (RQ1): prediksi minat minggu depan. Fitur lag/rolling udah ada, target `target_*_next` (regresi) & `target_*_up_next` (arah), kolom `split` urut waktu. |
+| `features/bgg_appeal.csv` | Model daya tarik / cold start (RQ2): fitur pemain, durasi, umur, kategori & mekanik → target `bayes_average`. |
+| `features/game_profiles.csv` | 5 game library dalam kolom fitur yang sama dengan `bgg_appeal.csv`, tinggal diskor. |
+| `features/feature_spec.json` | Daftar kolom fitur / target / jangan-dipakai + aturan split + `schema_version`. |
 
-### Janji dari sisi data (kontrak)
-- **Skema stabil.** Nama & tipe kolom di `feature_spec.json` ga berubah tanpa naik `schema_version` + kabar di grup.
-- **Split waktu tetap**: train < 1 Sep 2026 ≤ valid < 1 Nov 2026 ≤ test. Jangan diacak.
-- **Fitur numerik ga ada NaN** (dicek `validate.py`). Target `avg_rating` bisa NaN kalau sesi itu ga ada yang ngisi feedback, filter dulu.
-- **Anti-leakage**: tren diambil dari minggu *sebelum* acara; kolom yang baru ketahuan setelah main ada di `post_play_do_not_use_as_feature`.
-- **Regenerate kapan aja**: `python data_engineering/run_pipeline.py` (hasil sama persis), atau `--seed N` buat replika lain.
+Kontrak data:
+- Skema stabil. Kolom ga berubah tanpa naik `schema_version` + kabar di grup.
+- Split waktu tetap (train < 4 Mei 2026 ≤ valid < 31 Agu 2026 ≤ test). Jangan diacak.
+- Lag & rolling cuma pakai minggu sebelumnya (anti-bocor). Baris awal lag-nya kosong, baris terakhir target-nya kosong.
+- `role=context` boleh dipakai buat training, tapi yang direkomendasiin cuma `role=library`.
 
-### Yang ML lakuin selanjutnya
-1. **Load** `play_features.csv`, ambil kolom dari `feature_spec.json`, one-hot kolom `categorical`.
-2. **Baseline**: rata-rata `avg_rating` per game dari split train → urutkan. Ini pembanding minimal.
-3. **Model rekomendasi per konteks**: latih model (regresi `avg_rating` / klasifikasi `completed` atau `replay_requested`) di train, tuning di valid, lapor di test. Bandingin sama baseline.
-4. **Library Top-10**: buat tiap tipe acara, skor semua game di katalog pakai model → ambil 10 teratas. Bandingin juga sama urutan `engagement_score` di `game_features.csv`.
-5. **Slot eksperimental**: dari game di luar Top-10, pilih yang `trend_momentum` paling tinggi (atau aturan eksplorasi lain).
-6. **Cold start**: model `engagement_score` dari atribut katalog aja (tanpa kolom perilaku) buat game baru dari GenAI.
-7. **Uji robust**: ulangi evaluasi di dataset `--seed` lain; hasil yang konsisten = pipeline sehat.
-8. **Laporan**: sebut jelas datanya sintetis + batasan dari SYNTHESIS.md bagian 3.
+Langkah lanjut ML: baseline (naif minggu lalu & rata-rata 4 minggu) → 5 model tren → evaluasi di test (MAE, akurasi arah) → model daya tarik di `bgg_appeal` → skor `game_profiles` + game custom → rumus skor library.
 
-### Butuh fitur / kolom tambahan?
-Minta ke Data Engineer. Ditambahin di `build_features.py` biar semua orang pakai versi yang sama, terus `run_pipeline.py` harus tetap 26/26 lolos.
+### App Developer
+| File | Buat apa |
+|---|---|
+| `catalog/games_catalog.json` | Nama, deskripsi, cara main, jumlah pemain, durasi, timer default tiap game. |
+| `data/clean/trend_*` / `features/trend_panel.csv` | Kalau perlu nampilin grafik minat (opsional, keputusan app). |
 
-## Ganti ke data nyata nanti
+Skor/ranking yang ditampilin di app datang dari output ML, bukan dari folder ini.
 
-Detail sumber, mapping, dan kenapa belum bisa dipakai sekarang ada di [SYNTHESIS.md bagian 4](SYNTHESIS.md#4-jalur-ke-data-asli). Ringkasnya:
-
-
-- **Tren**: output pipeline tren nyata tinggal disimpan dengan kolom `week_start, keyword, region, interest` ke `data/raw/trends_weekly_raw.csv`, keyword-nya didaftarin di `catalog/trend_keywords.json`.
-- **Log aplikasi**: kalau app udah nyimpen sesi main & rating, ekspor ke format `play_logs_raw.csv` / `feedback_raw.csv` (kolomnya di DATA_DICTIONARY), terus skip langkah generate.
-- **Game baru**: tambah entri di `games_catalog.json` dengan atribut lengkap, jalanin ulang pipeline.
+### Butuh kolom atau sumber tambahan?
+Bilang ke Data Engineer. Ditambahin di `build_features.py` / `sources.json`, terus `run_pipeline.py` harus tetap lolos validasi.

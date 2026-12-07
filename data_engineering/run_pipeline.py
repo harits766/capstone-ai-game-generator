@@ -1,24 +1,36 @@
-"""Jalanin seluruh pipeline data: generate -> ETL -> features -> validate.
+"""Jalanin pipeline data: tarik data -> ETL -> tabel fitur -> validasi.
 
-    python data_engineering/run_pipeline.py            # seed default 42
-    python data_engineering/run_pipeline.py --seed 7   # dataset sintetis versi lain
+    python data_engineering/run_pipeline.py               # lengkap (butuh internet)
+    python data_engineering/run_pipeline.py --skip-fetch  # olah ulang dari data/raw yang udah ada
+
+Kalau Google Trends lagi diblokir (exit 2), pipeline lanjut pakai file gtrends lama.
+BGG cuma diunduh kalau file-nya belum ada (dataset statis).
 """
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-seed = sys.argv[sys.argv.index("--seed") + 1] if "--seed" in sys.argv else "42"
-steps = [
-    ["render_catalog_md.py"],
-    ["generate_synthetic.py", "--seed", seed],
-    ["etl_clean.py"],
-    ["build_features.py"],
-    ["validate.py"],
-]
-for s in steps:
-    print(f"\n=== {s[0]} ===", flush=True)
-    r = subprocess.run([sys.executable, str(HERE / "scripts" / s[0]), *s[1:]])
-    if r.returncode:
+RAW = HERE / "data" / "raw"
+
+
+def run(script, *args, ok_codes=(0,)):
+    print(f"\n=== {script} ===", flush=True)
+    r = subprocess.run([sys.executable, str(HERE / "scripts" / script), *args])
+    if r.returncode not in ok_codes:
         sys.exit(r.returncode)
+    return r.returncode
+
+
+run("render_catalog_md.py")
+if "--skip-fetch" not in sys.argv:
+    run("fetch_wiki.py")
+    code = run("fetch_gtrends.py", ok_codes=(0, 2))
+    if code == 2 and not (RAW / "gtrends_weekly.csv").exists():
+        sys.exit("Google Trends diblokir dan belum ada file lama.")
+    if not (RAW / "bgg_party_games.csv").exists():
+        run("fetch_bgg.py")
+run("etl_clean.py")
+run("build_features.py")
+run("validate.py")
 print("\nPipeline selesai ✅")

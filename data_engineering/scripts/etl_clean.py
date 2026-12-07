@@ -1,168 +1,124 @@
-"""ETL: bersihin data mentah -> data/clean/*.csv + reports/etl_report.json
+"""ETL: data/raw -> data/clean (+ reports/etl_report.json)
 
-Langkah per tabel:
-  games     : flatten katalog JSON -> tabel (list jadi string dipisah '|')
-  events    : parse tanggal, validasi kategori
-  plays     : normalisasi nama game -> game_id (alias), parse timestamp campur (ISO / dd/mm/yyyy / epoch),
-              bool string -> bool, buang duplikat, durasi outlier -> NaN + flag, cap n_active <= n_players
-  feedback  : buang duplikat & yatim (play_id ga ada), rating di luar 1..5 -> NaN, bool ya/tidak -> bool
-  trends    : map keyword -> mekanik, isi minggu kosong pakai interpolasi linear per keyword
+  games.csv          : katalog game library (flatten)
+  wiki_weekly.csv    : pageviews harian -> mingguan (Senin-Minggu), cuma minggu lengkap 7 hari, dijumlah per game
+  gtrends_weekly.csv : skala ulang antar-batch pakai keyword jangkar, buang minggu parsial
+  bgg_games.csv      : BGG party games, tipe numerik, buang duplikat & data ga masuk akal
+  bgg_analogs.csv    : game library -> id BGG analognya
 
-Jalankan:  python data_engineering/scripts/etl_clean.py
+Jalankan: python data_engineering/scripts/etl_clean.py
 """
 from __future__ import annotations
 
 import json
-import re
-from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
-CLEAN = ROOT / "data" / "clean"
-REPORTS = ROOT / "reports"
-CATALOG = ROOT / "catalog" / "games_catalog.json"
-KEYWORDS = ROOT / "catalog" / "trend_keywords.json"
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+from _common import CLEAN, RAW, REPORTS, load_catalog, load_sources  # noqa: E402
 
-TRUE = {"true", "1", "ya", "yes", "y"}
-FALSE = {"false", "0", "tidak", "no", "n"}
 report: dict = {}
 
 
-def to_bool(s: pd.Series) -> pd.Series:
-    v = s.astype(str).str.strip().str.lower()
-    out = pd.Series(pd.NA, index=s.index, dtype="boolean")
-    out[v.isin(TRUE)] = True
-    out[v.isin(FALSE)] = False
-    return out
-
-
-def parse_ts(s: pd.Series) -> pd.Series:
-    s = s.astype(str).str.strip()
-    out = pd.Series(pd.NaT, index=s.index, dtype="datetime64[ns]")
-    iso = s.str.match(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}")
-    dmy = s.str.match(r"^\d{2}/\d{2}/\d{4} \d{2}:\d{2}$")
-    epoch = s.str.fullmatch(r"\d{9,11}")
-    out[iso] = pd.to_datetime(s[iso].str.replace("T", " "), format="mixed")
-    out[dmy] = pd.to_datetime(s[dmy], format="%d/%m/%Y %H:%M")
-    out[epoch] = pd.to_datetime(s[epoch].astype("int64"), unit="s")
-    return out
-
-
-def norm_key(name: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+def week_start(s: pd.Series) -> pd.Series:
+    return pd.to_datetime(s).dt.to_period("W-SUN").dt.start_time
 
 
 def clean_games() -> pd.DataFrame:
-    games = json.loads(CATALOG.read_text(encoding="utf-8"))["games"]
-    df = pd.DataFrame(games)
+    df = pd.DataFrame(load_catalog())
     for col in ("mechanics", "how_to_play", "props"):
-        df[col] = df[col].apply(lambda xs: "|".join(xs))
+        df[col] = df[col].apply("|".join)
     df["default_timers_s"] = df["default_timers_s"].apply(lambda d: json.dumps(d, ensure_ascii=False))
-    df["n_props"] = df["props"].apply(lambda s: 0 if s == "" else len(s.split("|")))
+    df["bgg_profile"] = df["bgg_profile"].apply(lambda d: json.dumps(d, ensure_ascii=False))
     report["games"] = {"rows": len(df)}
     return df
 
 
-def clean_events() -> pd.DataFrame:
-    df = pd.read_csv(RAW / "events_raw.csv")
-    n0 = len(df)
-    df["event_date"] = pd.to_datetime(df["event_date"], format="%Y-%m-%d %H:%M")
-    df = df.drop_duplicates("event_id")
-    df = df[df["venue"].isin(["indoor", "outdoor", "mixed"]) & (df["n_participants"] > 0)]
-    df["event_week"] = df["event_date"].dt.to_period("W-SUN").dt.start_time.dt.date
-    report["events"] = {"raw_rows": n0, "clean_rows": len(df)}
-    return df
+def clean_wiki() -> pd.DataFrame:
+    d = pd.read_csv(RAW / "wiki_daily.csv")
+    r = {"raw_rows": len(d)}
+    d = d.drop_duplicates(["date", "article"])
+    d["views"] = pd.to_numeric(d["views"], errors="coerce")
+    d = d[d["views"].notna() & (d["views"] >= 0)]
+    # API Wikimedia ga ngirim hari dengan 0 view (artikel sepi) -> isi 0 di rentang tanggal yang ditarik
+    d["date"] = pd.to_datetime(d["date"])
+    rng = pd.date_range(d["date"].min(), d["date"].max(), freq="D")
+    filled = []
+    for (gid, art), x in d.groupby(["game_id", "article"]):
+        x = x.set_index("date")["views"].reindex(rng, fill_value=0)
+        filled.append(pd.DataFrame({"date": rng, "game_id": gid, "article": art, "views": x.values}))
+    n_before = len(d)
+    d = pd.concat(filled, ignore_index=True)
+    r["zero_days_filled"] = len(d) - n_before
+    d["week_start"] = week_start(d["date"])
+    per_art = d.groupby(["game_id", "article", "week_start"]).agg(views=("views", "sum"), days=("views", "size")).reset_index()
+    full = per_art[per_art["days"] == 7]
+    r["incomplete_article_weeks_dropped"] = int((per_art["days"] < 7).sum())
+    wk = full.groupby(["game_id", "week_start"]).agg(wiki_views=("views", "sum"), n_articles=("article", "nunique")).reset_index()
+    # pastiin tiap minggu jumlah artikelnya sama (kalau 1 artikel bolong, minggu itu ga dibandingin apel-jeruk)
+    expected = {s["game_id"]: len(s["wiki"]) for s in load_sources()["series"]}
+    wk["articles_complete"] = wk["n_articles"] == wk["game_id"].map(expected)
+    r["weeks_with_missing_article"] = int((~wk["articles_complete"]).sum())
+    r["clean_rows"] = len(wk)
+    report["wiki"] = r
+    return wk.sort_values(["game_id", "week_start"]).reset_index(drop=True)
 
 
-def clean_plays(games: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
-    df = pd.read_csv(RAW / "play_logs_raw.csv")
-    r = {"raw_rows": len(df)}
-    df = df.drop_duplicates()
-    r["exact_duplicates_dropped"] = r["raw_rows"] - len(df)
-    df = df.drop_duplicates("play_id", keep="first")
-
-    alias = {norm_key(n): gid for n, gid in zip(games["name"], games["game_id"])}
-    df["game_id"] = df["game_name"].map(lambda n: alias.get(norm_key(n)))
-    r["unmapped_game_names"] = sorted(df.loc[df["game_id"].isna(), "game_name"].unique().tolist())
-    r["game_name_variants_fixed"] = int((df["game_name"] != df["game_id"].map(dict(zip(games["game_id"], games["name"])))).sum())
-    df = df[df["game_id"].notna()]
-
-    df["started_at"] = parse_ts(df["started_at"])
-    r["unparsed_timestamps"] = int(df["started_at"].isna().sum())
-    for col in ("completed", "replay_requested", "skipped_by_host"):
-        df[col] = to_bool(df[col])
-
-    planned = df["game_id"].map(dict(zip(games["game_id"], games["duration_min"]))) * 60
-    bad = (df["duration_seconds"] <= 0) | (df["duration_seconds"] > planned * 3)
-    df["duration_outlier"] = bad
-    df.loc[bad, "duration_seconds"] = np.nan
-    r["duration_outliers_nulled"] = int(bad.sum())
-
-    over = df["n_active_players"] > df["n_players"]
-    df.loc[over, "n_active_players"] = df.loc[over, "n_players"]
-    r["n_active_capped"] = int(over.sum())
-    df["active_ratio"] = (df["n_active_players"] / df["n_players"]).round(4)
-
-    df = df[df["event_id"].isin(events["event_id"])]
-    df = df.drop(columns=["game_name"]).sort_values("started_at").reset_index(drop=True)
-    r["clean_rows"] = len(df)
-    report["plays"] = r
-    return df
+def clean_gtrends() -> pd.DataFrame:
+    g = pd.read_csv(RAW / "gtrends_weekly.csv")
+    r = {"raw_rows": len(g)}
+    # Google Trends minggu mulai Minggu; geser +1 hari biar sejajar minggu Senin-Minggu Wikipedia
+    g["week_start"] = week_start(pd.to_datetime(g["week_start"]) + pd.Timedelta(days=1))
+    g["batch"] = g["batch"].astype(str)
+    g["is_partial"] = g["is_partial"].astype(str).str.lower().isin(["true", "1"])
+    r["partial_rows_dropped"] = int(g["is_partial"].sum())
+    g = g[~g["is_partial"]].drop_duplicates(["week_start", "game_id"])
+    # skala ulang: tiap batch dibagi rata-rata nilai jangkar di batch itu -> 100 = rata-rata minat "kahoot"
+    factor = g.groupby("batch")["anchor_value"].transform("mean")
+    g["interest_scaled"] = (g["interest"] / factor.replace(0, np.nan) * 100).round(3)
+    g = g.rename(columns={"interest": "interest_raw"})
+    r["clean_rows"] = len(g)
+    report["gtrends"] = r
+    return g[["week_start", "game_id", "keyword", "batch", "interest_raw", "anchor_value", "interest_scaled"]] \
+        .sort_values(["game_id", "week_start"]).reset_index(drop=True)
 
 
-def clean_feedback(plays: pd.DataFrame) -> pd.DataFrame:
-    df = pd.read_csv(RAW / "feedback_raw.csv")
-    r = {"raw_rows": len(df)}
-    df = df.drop_duplicates(subset=["feedback_id"])
-    r["duplicates_dropped"] = r["raw_rows"] - len(df)
-    orphan = ~df["play_id"].isin(plays["play_id"])
-    r["orphans_dropped"] = int(orphan.sum())
-    df = df[~orphan]
-    df["submitted_at"] = parse_ts(df["submitted_at"])
-    for col in ("rating", "fun_score"):
-        df[col] = pd.to_numeric(df[col], errors="coerce")
-        bad = ~df[col].between(1, 5)
-        r[f"{col}_invalid_or_missing"] = int(bad.sum())
-        df.loc[bad, col] = np.nan
-        df[col] = df[col].astype("Int64")
-    df["would_play_again"] = to_bool(df["would_play_again"])
-    df["comment"] = df["comment"].fillna("").astype(str).str.strip()
-    df = df.sort_values("submitted_at").reset_index(drop=True)
-    r["clean_rows"] = len(df)
-    report["feedback"] = r
-    return df
-
-
-def clean_trends() -> pd.DataFrame:
-    df = pd.read_csv(RAW / "trends_weekly_raw.csv")
-    kw = json.loads(KEYWORDS.read_text(encoding="utf-8"))["keywords"]
-    r = {"raw_rows": len(df), "missing_interest": int(df["interest"].isna().sum())}
-    df["week_start"] = pd.to_datetime(df["week_start"]).dt.date
-    df = df.sort_values(["keyword", "week_start"])
-    df["interest_imputed"] = df["interest"].isna()
-    df["interest"] = df.groupby("keyword")["interest"].transform(lambda s: s.interpolate(limit_direction="both")).round(1)
-    mech = pd.DataFrame([{"keyword": k["keyword"], "mechanic": m} for k in kw for m in k["mechanics"]])
-    df = df.merge(mech, on="keyword", how="left")
-    r["clean_rows"] = len(df)
-    report["trends"] = r
-    return df.reset_index(drop=True)
+def clean_bgg() -> tuple[pd.DataFrame, pd.DataFrame]:
+    b = pd.read_csv(RAW / "bgg_party_games.csv")
+    r = {"raw_rows": len(b)}
+    b = b.drop_duplicates("id")
+    num = ["yearpublished", "minplayers", "maxplayers", "playingtime", "minplaytime", "maxplaytime", "minage",
+           "owned", "wishing", "users_rated", "average", "bayes_average", "rank"]
+    for c in num:
+        b[c] = pd.to_numeric(b[c], errors="coerce")
+    bad = (b["minplayers"] <= 0) | (b["maxplayers"] < b["minplayers"]) | (b["playingtime"] <= 0) | (b["playingtime"] > 600) | \
+          (b["yearpublished"] < 1900) | b["average"].isna()
+    r["implausible_dropped"] = int(bad.sum())
+    b = b[~bad].copy()
+    b["categories"] = b["categories"].fillna("")
+    b["mechanics"] = b["mechanics"].fillna("")
+    r["clean_rows"] = len(b)
+    rows = []
+    for s in load_sources()["series"]:
+        for n in s["bgg_analogs"]:
+            m = b[b["name"] == n]
+            rows.append({"game_id": s["game_id"], "bgg_name": n, "bgg_id": int(m["id"].iloc[0]) if len(m) else None})
+    an = pd.DataFrame(rows)
+    r["analogs_unresolved"] = an.loc[an["bgg_id"].isna(), "bgg_name"].tolist()
+    report["bgg"] = r
+    return b, an
 
 
 def main():
     CLEAN.mkdir(parents=True, exist_ok=True); REPORTS.mkdir(parents=True, exist_ok=True)
-    games = clean_games()
-    events = clean_events()
-    plays = clean_plays(games, events)
-    fb = clean_feedback(plays)
-    trends = clean_trends()
-    games.to_csv(CLEAN / "games.csv", index=False)
-    events.to_csv(CLEAN / "events.csv", index=False)
-    plays.to_csv(CLEAN / "plays.csv", index=False)
-    fb.to_csv(CLEAN / "feedback.csv", index=False)
-    trends.to_csv(CLEAN / "trends_weekly.csv", index=False)
+    clean_games().to_csv(CLEAN / "games.csv", index=False)
+    clean_wiki().to_csv(CLEAN / "wiki_weekly.csv", index=False)
+    clean_gtrends().to_csv(CLEAN / "gtrends_weekly.csv", index=False)
+    b, an = clean_bgg()
+    b.to_csv(CLEAN / "bgg_games.csv", index=False)
+    an.to_csv(CLEAN / "bgg_analogs.csv", index=False)
     (REPORTS / "etl_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
