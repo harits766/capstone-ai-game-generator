@@ -1,0 +1,46 @@
+name: Refresh data mingguan (Data Engineer)
+
+# Tiap Senin narik Wikipedia Pageviews + Google Trends ID, jalanin ETL + fitur + validasi,
+# lalu buka Pull Request ke main berisi data baru. Ga push langsung ke main.
+# Workflow ini cuma ngumpulin & nyiapin data. Ga ada model, ranking, atau rekomendasi.
+on:
+  schedule:
+    - cron: "0 1 * * 1"   # Senin 08:00 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r data_engineering/requirements.txt
+      - name: Tarik data + ETL + fitur + validasi
+        run: python data_engineering/run_pipeline.py
+      - name: Buka PR data baru ke main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data_engineering/data data_engineering/reports data_engineering/catalog/GAME_CATALOG.md
+          if git diff --cached --quiet; then echo "Ga ada data baru"; exit 0; fi
+          BR="data-refresh/$(date -u +%F)"
+          git checkout -b "$BR"
+          git commit -m "data: refresh mingguan $(date -u +%F)"
+          git push -u origin "$BR"
+          gh pr create --base main --head "$BR" \
+            --title "data: refresh mingguan $(date -u +%F)" \
+            --body "Refresh otomatis Wikipedia Pageviews + Google Trends ID. Cek \`data_engineering/reports/validation_report.json\` sebelum merge."
