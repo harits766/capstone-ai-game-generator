@@ -1,0 +1,130 @@
+{
+  "game_features.csv": {
+    "id": [
+      "game_id",
+      "name"
+    ],
+    "categorical": [
+      "category",
+      "mechanic_primary",
+      "content_source"
+    ],
+    "numeric": [
+      "players_min",
+      "players_max",
+      "players_ideal_min",
+      "players_ideal_max",
+      "duration_min",
+      "setup_min",
+      "n_props",
+      "participation_expected",
+      "physical_intensity",
+      "conversation_depth",
+      "needs_phone",
+      "realtime_scoring",
+      "team_based",
+      "customizable_from_material",
+      "ai_assisted",
+      "indoor_ok",
+      "outdoor_ok",
+      "n_plays",
+      "n_events",
+      "completion_rate",
+      "replay_rate",
+      "skip_rate",
+      "avg_active_ratio",
+      "median_duration_min",
+      "avg_setup_min",
+      "avg_players",
+      "n_ratings",
+      "rating_mean",
+      "rating_std",
+      "pct_rating_4plus",
+      "fun_mean",
+      "would_play_again_rate",
+      "comment_rate",
+      "rating_bayes",
+      "trend_level_last4w",
+      "trend_momentum",
+      "trend_slope_12w",
+      "trend_slope_all"
+    ],
+    "target": [
+      "engagement_score"
+    ],
+    "engagement_weights": {
+      "rating_bayes": 0.35,
+      "would_play_again_rate": 0.2,
+      "completion_rate": 0.15,
+      "replay_rate": 0.15,
+      "avg_active_ratio": 0.15
+    },
+    "note": "engagement_score dihitung dari kolom perilaku; jangan dipakai bareng komponennya sebagai fitur (leakage)."
+  },
+  "play_features.csv": {
+    "id": [
+      "play_id",
+      "event_id",
+      "game_id"
+    ],
+    "categorical": [
+      "event_type",
+      "venue",
+      "city",
+      "category",
+      "mechanic_primary",
+      "content_source"
+    ],
+    "numeric": [
+      "n_participants",
+      "planned_duration_min",
+      "slot_order",
+      "n_players",
+      "month",
+      "weekday",
+      "hour",
+      "size_in_ideal",
+      "size_in_range",
+      "venue_fit",
+      "trend_interest_prev_week",
+      "players_min",
+      "players_max",
+      "players_ideal_min",
+      "players_ideal_max",
+      "duration_min",
+      "setup_min",
+      "n_props",
+      "participation_expected",
+      "physical_intensity",
+      "conversation_depth",
+      "needs_phone",
+      "realtime_scoring",
+      "team_based",
+      "customizable_from_material",
+      "ai_assisted",
+      "indoor_ok",
+      "outdoor_ok"
+    ],
+    "target": [
+      "avg_rating",
+      "would_play_again_rate",
+      "completed",
+      "replay_requested",
+      "active_ratio"
+    ],
+    "post_play_do_not_use_as_feature": [
+      "started_at",
+      "event_date",
+      "setup_seconds",
+      "duration_seconds",
+      "duration_outlier",
+      "n_active_players",
+      "rounds_played",
+      "skipped_by_host",
+      "n_feedback",
+      "avg_fun"
+    ],
+    "split_column": "split",
+    "split_rule": "train < 2026-09-01 <= valid < 2026-11-01 <= test (berdasarkan tanggal acara)"
+  }
+}

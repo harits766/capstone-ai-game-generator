@@ -1,0 +1,1380 @@
+{
+  "version": "1.0",
+  "n_games": 35,
+  "games": [
+    {
+      "game_id": "adu_receh",
+      "name": "Adu Receh",
+      "category": "kompetisi_kubu",
+      "mechanic_primary": "voting",
+      "mechanics": [
+        "voting",
+        "creative_writing",
+        "humor",
+        "duel"
+      ],
+      "description": "Dua pemain menjawab prompt yang sama; seluruh ruangan memilih jawaban paling lucu.",
+      "how_to_play": [
+        "Pemain dipasangkan 1 lawan 1 dengan prompt rahasia.",
+        "Tulis jawaban selucu mungkin dalam 60 detik.",
+        "Jawaban tampil tanpa nama, semua vote.",
+        "Tiap vote +2, menang mutlak bonus +5."
+      ],
+      "players_min": 3,
+      "players_max": 40,
+      "players_ideal_min": 6,
+      "players_ideal_max": 25,
+      "duration_min": 12,
+      "participation_expected": 0.95,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "bank",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": false,
+      "default_timers_s": {
+        "nulis": 60,
+        "vote": 15
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "balap_karung",
+      "name": "Balap Karung",
+      "category": "klasik_fisik",
+      "mechanic_primary": "physical",
+      "mechanics": [
+        "physical",
+        "race",
+        "relay"
+      ],
+      "description": "Estafet lompat di dalam karung antar kubu.",
+      "how_to_play": [
+        "Siapkan karung dan lintasan.",
+        "Wakil kubu melompat sampai garis lalu kembali.",
+        "Kubu tercepat menang."
+      ],
+      "players_min": 6,
+      "players_max": 40,
+      "players_ideal_min": 8,
+      "players_ideal_max": 24,
+      "duration_min": 15,
+      "setup_min": 10,
+      "props": [
+        "karung",
+        "tali pembatas"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.35,
+      "team_based": true,
+      "physical_intensity": 2,
+      "conversation_depth": 0,
+      "content_source": "none",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": false,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "bedah_buku",
+      "name": "Bedah Buku Dadakan",
+      "category": "reflektif",
+      "mechanic_primary": "discussion",
+      "mechanics": [
+        "discussion",
+        "hot_seat",
+        "literacy",
+        "question_submit"
+      ],
+      "description": "Hot seat bedah buku 4 babak (pitch, pertanyaan kritis, cross-fire forum, takeaway). Tanpa buku? AI menyiapkan bahan dadakan.",
+      "how_to_play": [
+        "Babak 1: pembedah pitch singkat.",
+        "Babak 2: hot seat, pertanyaan kritis muncul satu per satu.",
+        "Babak 3: cross-fire, semua mengirim/vote pertanyaan lewat HP.",
+        "Babak 4: semua menulis satu kalimat insight."
+      ],
+      "players_min": 3,
+      "players_max": 40,
+      "players_ideal_min": 6,
+      "players_ideal_max": 25,
+      "duration_min": 28,
+      "participation_expected": 0.75,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 2,
+      "content_source": "ai",
+      "customizable_from_material": true,
+      "ai_assisted": true,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "pitch": 300,
+        "hot_seat": 600,
+        "cross_fire": 600,
+        "takeaway": 180
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "berburu_harta",
+      "name": "Berburu Harta",
+      "category": "klasik_petualangan",
+      "mechanic_primary": "scavenger",
+      "mechanics": [
+        "scavenger",
+        "exploration",
+        "team_score"
+      ],
+      "description": "Kubu mencari petunjuk dan benda tersembunyi di area acara.",
+      "how_to_play": [
+        "Host menyembunyikan petunjuk.",
+        "Kubu mengikuti petunjuk berantai.",
+        "Kubu pertama yang menemukan harta menang."
+      ],
+      "players_min": 6,
+      "players_max": 60,
+      "players_ideal_min": 10,
+      "players_ideal_max": 40,
+      "duration_min": 40,
+      "setup_min": 30,
+      "props": [
+        "kertas petunjuk",
+        "hadiah"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.6,
+      "team_based": true,
+      "physical_intensity": 1,
+      "conversation_depth": 0,
+      "content_source": "host",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": false,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "bingo_kenalan",
+      "name": "Bingo Kenalan",
+      "category": "klasik_icebreaker",
+      "mechanic_primary": "icebreaker",
+      "mechanics": [
+        "icebreaker",
+        "mingle",
+        "bingo"
+      ],
+      "description": "Pemain mencari orang yang cocok dengan kotak di kartu bingo.",
+      "how_to_play": [
+        "Bagikan kartu bingo berisi ciri.",
+        "Cari teman yang cocok, minta tanda tangan.",
+        "Satu baris penuh = bingo."
+      ],
+      "players_min": 8,
+      "players_max": 60,
+      "players_ideal_min": 10,
+      "players_ideal_max": 40,
+      "duration_min": 15,
+      "setup_min": 10,
+      "props": [
+        "kartu bingo cetak",
+        "pulpen"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.7,
+      "team_based": false,
+      "physical_intensity": 1,
+      "conversation_depth": 0,
+      "content_source": "host",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "cerita_sambung",
+      "name": "Cerita Sambung",
+      "category": "klasik_kreatif",
+      "mechanic_primary": "storytelling",
+      "mechanics": [
+        "storytelling",
+        "creative",
+        "chain"
+      ],
+      "description": "Tiap pemain menambahkan satu kalimat untuk melanjutkan cerita bersama.",
+      "how_to_play": [
+        "Host membuka kalimat pertama.",
+        "Bergiliran menambah satu kalimat.",
+        "Cerita selesai setelah satu putaran."
+      ],
+      "players_min": 4,
+      "players_max": 20,
+      "players_ideal_min": 5,
+      "players_ideal_max": 12,
+      "duration_min": 12,
+      "setup_min": 1,
+      "props": [],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.3,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "player",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "dua_fakta_satu_bohong",
+      "name": "Dua Fakta Satu Bohong",
+      "category": "klasik_icebreaker",
+      "mechanic_primary": "bluff",
+      "mechanics": [
+        "bluff",
+        "personal_fact",
+        "guess"
+      ],
+      "description": "Pemain menyebut tiga pernyataan tentang diri sendiri; yang lain menebak mana yang bohong.",
+      "how_to_play": [
+        "Pemain bergiliran menyebut 3 pernyataan.",
+        "Yang lain menebak yang bohong.",
+        "Ungkap jawabannya."
+      ],
+      "players_min": 3,
+      "players_max": 20,
+      "players_ideal_min": 4,
+      "players_ideal_max": 12,
+      "duration_min": 20,
+      "setup_min": 1,
+      "props": [],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.3,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 1,
+      "content_source": "player",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "estafet_kelereng",
+      "name": "Estafet Kelereng Sendok",
+      "category": "klasik_fisik",
+      "mechanic_primary": "physical",
+      "mechanics": [
+        "physical",
+        "relay",
+        "balance"
+      ],
+      "description": "Membawa kelereng di sendok yang digigit secara estafet.",
+      "how_to_play": [
+        "Bagikan sendok dan kelereng.",
+        "Bawa kelereng ke garis tanpa jatuh.",
+        "Oper ke anggota berikutnya."
+      ],
+      "players_min": 6,
+      "players_max": 40,
+      "players_ideal_min": 8,
+      "players_ideal_max": 24,
+      "duration_min": 15,
+      "setup_min": 8,
+      "props": [
+        "sendok",
+        "kelereng"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.35,
+      "team_based": true,
+      "physical_intensity": 1,
+      "conversation_depth": 0,
+      "content_source": "none",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "gajah_orang_semut",
+      "name": "Gajah-Orang-Semut",
+      "category": "aksi_heboh",
+      "mechanic_primary": "physical",
+      "mechanics": [
+        "physical",
+        "team_vote",
+        "rock_paper_scissors",
+        "chase"
+      ],
+      "description": "Suit massal dua kubu: tiap kubu memilih jurus lewat voting di HP, lalu memperagakan serentak dan kejar-kejaran.",
+      "how_to_play": [
+        "Tiap kubu memilih jurus di HP; suara terbanyak jadi jurus kubu.",
+        "Gajah > Orang > Semut > Gajah.",
+        "Saat hasil keluar, semua memperagakan jurus.",
+        "Kubu yang kalah dikejar; yang tertangkap pindah kubu."
+      ],
+      "players_min": 6,
+      "players_max": 60,
+      "players_ideal_min": 10,
+      "players_ideal_max": 40,
+      "duration_min": 10,
+      "participation_expected": 1.0,
+      "team_based": true,
+      "physical_intensity": 2,
+      "conversation_depth": 0,
+      "content_source": "none",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": false,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "pilih_jurus": 15
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "gelombang_pikiran",
+      "name": "Gelombang Pikiran",
+      "category": "aksi_heboh",
+      "mechanic_primary": "spectrum_guess",
+      "mechanics": [
+        "spectrum_guess",
+        "clue",
+        "team_discussion",
+        "slider"
+      ],
+      "description": "Satu pemain memberi clue untuk posisi rahasia di sebuah spektrum; kubunya menggeser slider di HP untuk menebak.",
+      "how_to_play": [
+        "Muncul dua kutub spektrum.",
+        "Pemberi clue melihat target rahasia 0-100 dan memberi satu clue.",
+        "Kubunya menggeser slider; rata-ratanya jadi tebakan.",
+        "Kubu lawan menebak target lebih kiri atau kanan untuk curi poin."
+      ],
+      "players_min": 4,
+      "players_max": 30,
+      "players_ideal_min": 6,
+      "players_ideal_max": 20,
+      "duration_min": 12,
+      "participation_expected": 0.9,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 1,
+      "content_source": "bank",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "clue": 60,
+        "tebak": 45,
+        "curi": 15
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "hp_6_ronde",
+      "name": "Games HP 6 Ronde",
+      "category": "eliminasi",
+      "mechanic_primary": "elimination",
+      "mechanics": [
+        "elimination",
+        "reflex",
+        "minigame",
+        "deep_talk_penalty"
+      ],
+      "description": "Enam minigame eliminasi beruntun di HP (kumpul kode teman, lampu merah-hijau, insting 7 detik, bom waktu estafet, kubu minoritas, sandi 1-6). Yang gugur menjawab pertanyaan deep talk.",
+      "how_to_play": [
+        "Ronde 1 Kumpul Kode Teman: minta kode 3 digit dua teman secepatnya.",
+        "Ronde 2 Lampu Merah-Hijau: tap secepat kilat saat hijau.",
+        "Ronde 3 Insting 7 Detik Buta: stop timer tepat di 7 detik.",
+        "Ronde 4 Bom Waktu Estafet: lempar bom ke teman sebelum meledak.",
+        "Ronde 5 Kubu Minoritas: pilihan dengan suara paling sedikit gugur.",
+        "Ronde 6 Sandi 1-6: tap angka acak berurutan secepatnya."
+      ],
+      "players_min": 3,
+      "players_max": 60,
+      "players_ideal_min": 8,
+      "players_ideal_max": 40,
+      "duration_min": 20,
+      "participation_expected": 0.9,
+      "team_based": false,
+      "physical_intensity": 1,
+      "conversation_depth": 1,
+      "content_source": "bank",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "r1_kumpul_kode": 60,
+        "r5_minoritas": 15,
+        "r6_sandi": 20
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "jujur_tantangan",
+      "name": "Jujur atau Tantangan",
+      "category": "klasik_sosial",
+      "mechanic_primary": "spotlight",
+      "mechanics": [
+        "spotlight",
+        "dare",
+        "personal_question"
+      ],
+      "description": "Pemain yang terpilih memilih menjawab pertanyaan jujur atau melakukan tantangan.",
+      "how_to_play": [
+        "Putar botol/undi nama.",
+        "Pemain terpilih memilih jujur atau tantangan.",
+        "Lakukan atau jawab di depan semua."
+      ],
+      "players_min": 3,
+      "players_max": 15,
+      "players_ideal_min": 4,
+      "players_ideal_max": 10,
+      "duration_min": 15,
+      "setup_min": 1,
+      "props": [
+        "botol"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.35,
+      "team_based": false,
+      "physical_intensity": 1,
+      "conversation_depth": 1,
+      "content_source": "host",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "karaoke_bergilir",
+      "name": "Karaoke Bergilir",
+      "category": "klasik_musik",
+      "mechanic_primary": "performance",
+      "mechanics": [
+        "performance",
+        "music",
+        "spotlight"
+      ],
+      "description": "Pemain bergiliran bernyanyi diiringi musik.",
+      "how_to_play": [
+        "Undi urutan penyanyi.",
+        "Nyanyikan lagu pilihan.",
+        "Penonton memberi tepuk tangan."
+      ],
+      "players_min": 3,
+      "players_max": 30,
+      "players_ideal_min": 4,
+      "players_ideal_max": 12,
+      "duration_min": 30,
+      "setup_min": 10,
+      "props": [
+        "speaker",
+        "mikrofon"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.2,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "player",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": false,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "kartu_gerak",
+      "name": "Kartu Gerak",
+      "category": "aksi_heboh",
+      "mechanic_primary": "physical",
+      "mechanics": [
+        "physical",
+        "mini_challenge",
+        "charades",
+        "team_score"
+      ],
+      "description": "Kumpulan tantangan fisik singkat (ular naga, duel tahan tawa, kelipatan DOR, charades, sambung kata); HP jadi wasit dan timer.",
+      "how_to_play": [
+        "Host memilih kartu tantangan.",
+        "HP menampilkan aturan, wakil kubu, dan timer.",
+        "Host memberi poin ke kubu pemenang."
+      ],
+      "players_min": 4,
+      "players_max": 60,
+      "players_ideal_min": 8,
+      "players_ideal_max": 40,
+      "duration_min": 10,
+      "participation_expected": 0.8,
+      "team_based": true,
+      "physical_intensity": 2,
+      "conversation_depth": 0,
+      "content_source": "bank",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "ular_naga": 120,
+        "tahan_tawa": 60,
+        "kelipatan_dor": 90,
+        "charades": 60,
+        "sambung_kata": 90
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "kata_host",
+      "name": "Kata Host",
+      "category": "aksi_heboh",
+      "mechanic_primary": "reflex",
+      "mechanics": [
+        "reflex",
+        "elimination",
+        "attention"
+      ],
+      "description": "Perintah muncul di HP; tap hanya jika diawali 'Kata Host'. Tempo makin cepat, salah tap langsung gugur.",
+      "how_to_play": [
+        "Perintah muncul di semua HP.",
+        "Jika diawali 'KATA HOST:', tap tombol yang sesuai sebelum perintah berikutnya.",
+        "Tanpa 'Kata Host', jangan tap apa pun.",
+        "Salah tap atau telat = gugur, yang bertahan menang."
+      ],
+      "players_min": 2,
+      "players_max": 60,
+      "players_ideal_min": 6,
+      "players_ideal_max": 50,
+      "duration_min": 5,
+      "participation_expected": 1.0,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "bank",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {},
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "kibul",
+      "name": "Kibul",
+      "category": "kompetisi_kubu",
+      "mechanic_primary": "bluff",
+      "mechanics": [
+        "bluff",
+        "creative_writing",
+        "guess"
+      ],
+      "description": "Pemain mengarang jawaban palsu untuk fakta unik, lalu menebak mana jawaban yang asli.",
+      "how_to_play": [
+        "Muncul fakta unik dengan bagian kosong.",
+        "Semua mengarang jawaban palsu yang meyakinkan.",
+        "Jawaban palsu + asli diacak, semua memilih yang asli.",
+        "Tebakan benar +3, tiap pemain yang tertipu jawabanmu +2."
+      ],
+      "players_min": 3,
+      "players_max": 30,
+      "players_ideal_min": 5,
+      "players_ideal_max": 20,
+      "duration_min": 12,
+      "participation_expected": 1.0,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "bank+ai",
+      "customizable_from_material": true,
+      "ai_assisted": true,
+      "indoor_ok": true,
+      "outdoor_ok": false,
+      "default_timers_s": {
+        "ngarang": 45,
+        "milih": 30
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "kotak_misteri",
+      "name": "Tebak Isi Kotak Misteri",
+      "category": "klasik_sensori",
+      "mechanic_primary": "sensory_guess",
+      "mechanics": [
+        "sensory_guess",
+        "spotlight"
+      ],
+      "description": "Pemain meraba benda di kotak tertutup dan menebak isinya.",
+      "how_to_play": [
+        "Siapkan kotak berlubang berisi benda.",
+        "Wakil meraba tanpa melihat.",
+        "Tebak benda dalam 30 detik."
+      ],
+      "players_min": 4,
+      "players_max": 30,
+      "players_ideal_min": 6,
+      "players_ideal_max": 20,
+      "duration_min": 12,
+      "setup_min": 10,
+      "props": [
+        "kotak",
+        "benda acak"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.25,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "host",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "kuis_kertas",
+      "name": "Kuis Lisan Kertas",
+      "category": "klasik_trivia",
+      "mechanic_primary": "trivia",
+      "mechanics": [
+        "trivia",
+        "team_score",
+        "paper"
+      ],
+      "description": "Host membacakan soal, kubu menulis jawaban di kertas lalu dicocokkan manual.",
+      "how_to_play": [
+        "Host membacakan soal.",
+        "Kubu berdiskusi dan menulis jawaban.",
+        "Host mengoreksi dan menghitung skor manual."
+      ],
+      "players_min": 4,
+      "players_max": 40,
+      "players_ideal_min": 8,
+      "players_ideal_max": 30,
+      "duration_min": 20,
+      "setup_min": 8,
+      "props": [
+        "kertas jawaban",
+        "pulpen"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.45,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "host",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "kuis_kilat",
+      "name": "Kuis Kilat",
+      "category": "kompetisi_kubu",
+      "mechanic_primary": "trivia",
+      "mechanics": [
+        "trivia",
+        "speed",
+        "streak",
+        "team_score"
+      ],
+      "description": "Kuis pilihan ganda di HP. Makin cepat jawab, makin besar poin; jawaban benar beruntun dapat bonus streak.",
+      "how_to_play": [
+        "Soal muncul di HP semua pemain.",
+        "Pilih jawaban secepat mungkin, poin turun tiap detik.",
+        "Benar beruntun = bonus streak. Poin individu masuk ke skor kubu."
+      ],
+      "players_min": 2,
+      "players_max": 60,
+      "players_ideal_min": 6,
+      "players_ideal_max": 40,
+      "duration_min": 10,
+      "participation_expected": 1.0,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "bank+ai",
+      "customizable_from_material": true,
+      "ai_assisted": true,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "jawab_per_soal": 15
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "kursi_musik",
+      "name": "Kursi Musik",
+      "category": "klasik_fisik",
+      "mechanic_primary": "physical",
+      "mechanics": [
+        "physical",
+        "elimination",
+        "music"
+      ],
+      "description": "Pemain mengelilingi kursi saat musik diputar dan berebut duduk saat musik berhenti.",
+      "how_to_play": [
+        "Susun kursi sejumlah pemain dikurangi satu.",
+        "Musik diputar, pemain berjalan mengelilingi.",
+        "Musik berhenti, yang tidak dapat kursi gugur."
+      ],
+      "players_min": 5,
+      "players_max": 20,
+      "players_ideal_min": 6,
+      "players_ideal_max": 12,
+      "duration_min": 12,
+      "setup_min": 8,
+      "props": [
+        "kursi",
+        "speaker"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.5,
+      "team_based": false,
+      "physical_intensity": 2,
+      "conversation_depth": 0,
+      "content_source": "none",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": false,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "lempar_bola_pertanyaan",
+      "name": "Lempar Bola Pertanyaan",
+      "category": "klasik_icebreaker",
+      "mechanic_primary": "hot_potato",
+      "mechanics": [
+        "hot_potato",
+        "music",
+        "personal_question"
+      ],
+      "description": "Bola dioper diiringi musik; pemegang bola saat musik berhenti menjawab pertanyaan.",
+      "how_to_play": [
+        "Musik diputar, bola dioper.",
+        "Musik berhenti, pemegang bola menjawab pertanyaan.",
+        "Ulangi."
+      ],
+      "players_min": 5,
+      "players_max": 30,
+      "players_ideal_min": 6,
+      "players_ideal_max": 20,
+      "duration_min": 12,
+      "setup_min": 5,
+      "props": [
+        "bola",
+        "speaker"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.35,
+      "team_based": false,
+      "physical_intensity": 1,
+      "conversation_depth": 1,
+      "content_source": "host",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "life_update",
+      "name": "Life Update Next Level",
+      "category": "reflektif",
+      "mechanic_primary": "deep_talk",
+      "mechanics": [
+        "deep_talk",
+        "random_spotlight",
+        "question_submit",
+        "closing_ritual"
+      ],
+      "description": "Deep talk bergilir: roda acak memilih pencerita dan pertanyaan; pemain lain mengirim pertanyaan lanjutan lewat HP; ditutup doa bersama.",
+      "how_to_play": [
+        "Roda acak memilih pencerita dan pertanyaan (bisa diganti/ditulis sendiri).",
+        "Wajib ada satu cerita spesifik sebulan terakhir.",
+        "Pemain lain mengirim pertanyaan lewat HP, host memilih yang ditampilkan.",
+        "Penutup: doa bersama, semua tap Aamiin."
+      ],
+      "players_min": 3,
+      "players_max": 30,
+      "players_ideal_min": 5,
+      "players_ideal_max": 20,
+      "duration_min": 25,
+      "participation_expected": 0.75,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 2,
+      "content_source": "bank+player",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "cerita": 240
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "manusia_serigala_kartu",
+      "name": "Manusia Serigala (Kartu Fisik)",
+      "category": "klasik_deduksi",
+      "mechanic_primary": "social_deduction",
+      "mechanics": [
+        "social_deduction",
+        "hidden_role",
+        "moderator",
+        "elimination"
+      ],
+      "description": "Peran rahasia dibagikan lewat kartu fisik; pemain mencari serigala lewat diskusi dan voting tangan dengan moderator.",
+      "how_to_play": [
+        "Moderator membagikan kartu peran.",
+        "Fase malam: semua menutup mata, peran khusus beraksi.",
+        "Fase siang: diskusi dan voting angkat tangan."
+      ],
+      "players_min": 7,
+      "players_max": 18,
+      "players_ideal_min": 8,
+      "players_ideal_max": 14,
+      "duration_min": 35,
+      "setup_min": 10,
+      "props": [
+        "kartu peran"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.55,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 1,
+      "content_source": "host",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": false,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "perkenalan_berantai",
+      "name": "Perkenalan Nama Berantai",
+      "category": "klasik_icebreaker",
+      "mechanic_primary": "memory",
+      "mechanics": [
+        "memory",
+        "icebreaker",
+        "chain"
+      ],
+      "description": "Pemain menyebut nama semua orang sebelumnya lalu menambah namanya sendiri.",
+      "how_to_play": [
+        "Duduk melingkar.",
+        "Sebut nama orang-orang sebelumnya lalu nama sendiri.",
+        "Yang lupa membantu diingatkan."
+      ],
+      "players_min": 5,
+      "players_max": 25,
+      "players_ideal_min": 6,
+      "players_ideal_max": 15,
+      "duration_min": 10,
+      "setup_min": 1,
+      "props": [],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.3,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "none",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "pesan_berantai",
+      "name": "Pesan Berantai",
+      "category": "klasik_sosial",
+      "mechanic_primary": "telephone",
+      "mechanics": [
+        "telephone",
+        "whisper",
+        "team_score"
+      ],
+      "description": "Kalimat dibisikkan dari ujung ke ujung barisan; kubu dengan kalimat paling utuh menang.",
+      "how_to_play": [
+        "Kubu berbaris.",
+        "Orang pertama membaca kalimat lalu membisikkan ke berikutnya.",
+        "Orang terakhir menyebut kalimatnya."
+      ],
+      "players_min": 6,
+      "players_max": 30,
+      "players_ideal_min": 8,
+      "players_ideal_max": 20,
+      "duration_min": 10,
+      "setup_min": 3,
+      "props": [
+        "kartu kalimat"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.4,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "host",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "satu_frekuensi",
+      "name": "Satu Frekuensi",
+      "category": "kompetisi_kubu",
+      "mechanic_primary": "majority",
+      "mechanics": [
+        "majority",
+        "open_answer",
+        "social_read"
+      ],
+      "description": "Semua menjawab pertanyaan terbuka; jawaban yang sama dengan mayoritas mendapat poin.",
+      "how_to_play": [
+        "Pertanyaan muncul, semua mengetik satu jawaban singkat.",
+        "Host menggabungkan jawaban yang maksudnya sama.",
+        "Kelompok jawaban terbanyak = mayoritas, semua anggotanya dapat poin."
+      ],
+      "players_min": 3,
+      "players_max": 60,
+      "players_ideal_min": 6,
+      "players_ideal_max": 40,
+      "duration_min": 10,
+      "participation_expected": 1.0,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "bank",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "jawab": 25
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "si_paling",
+      "name": "Si Paling...",
+      "category": "aksi_heboh",
+      "mechanic_primary": "voting",
+      "mechanics": [
+        "voting",
+        "social_read",
+        "humor",
+        "spotlight"
+      ],
+      "description": "Vote rahasia 'si paling ...' di HP; yang terpilih maju untuk klarifikasi singkat.",
+      "how_to_play": [
+        "Muncul pertanyaan 'Si paling ...'.",
+        "Semua vote satu orang (anonim, tidak boleh diri sendiri).",
+        "Yang paling banyak dipilih klarifikasi 15 detik.",
+        "Yang vote sama dengan mayoritas +1."
+      ],
+      "players_min": 3,
+      "players_max": 40,
+      "players_ideal_min": 6,
+      "players_ideal_max": 30,
+      "duration_min": 8,
+      "participation_expected": 1.0,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 1,
+      "content_source": "bank",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "vote": 12,
+        "klarifikasi": 15
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "siapa_nih",
+      "name": "Siapa Nih?",
+      "category": "kompetisi_kubu",
+      "mechanic_primary": "guess_who",
+      "mechanics": [
+        "guess_who",
+        "personal_fact",
+        "social_read"
+      ],
+      "description": "Semua menulis fakta rahasia tentang diri sendiri secara anonim, lalu menebak fakta itu milik siapa.",
+      "how_to_play": [
+        "Semua menulis satu fakta rahasia tentang diri sendiri.",
+        "Fakta muncul satu per satu, semua menebak pemiliknya.",
+        "Tebakan benar +3, pemilik fakta +1 per pemain yang tertipu."
+      ],
+      "players_min": 3,
+      "players_max": 30,
+      "players_ideal_min": 6,
+      "players_ideal_max": 20,
+      "duration_min": 12,
+      "participation_expected": 1.0,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 1,
+      "content_source": "player",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "nulis_fakta": 90,
+        "nebak": 20
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "tabu_kilat",
+      "name": "Tabu Kilat",
+      "category": "kompetisi_kubu",
+      "mechanic_primary": "word",
+      "mechanics": [
+        "word",
+        "describe",
+        "buzzer",
+        "team_score"
+      ],
+      "description": "Satu penjelas mendeskripsikan kata rahasia tanpa menyebut kata terlarang; kubu lawan memegang tombol BUZZ di HP.",
+      "how_to_play": [
+        "Penjelas dari kubu yang main melihat kata rahasia di HP-nya.",
+        "Kubunya menebak; benar = tap centang, susah = skip.",
+        "Satu orang kubu lawan memegang tombol BUZZ jika penjelas keceplosan kata terlarang.",
+        "60 detik per giliran, bergantian kubu."
+      ],
+      "players_min": 4,
+      "players_max": 40,
+      "players_ideal_min": 8,
+      "players_ideal_max": 30,
+      "duration_min": 12,
+      "participation_expected": 0.85,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "bank",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "giliran": 60
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    },
+    {
+      "game_id": "tarik_tambang",
+      "name": "Tarik Tambang",
+      "category": "klasik_fisik",
+      "mechanic_primary": "physical",
+      "mechanics": [
+        "physical",
+        "strength",
+        "team"
+      ],
+      "description": "Dua kubu menarik tambang sampai penanda melewati garis.",
+      "how_to_play": [
+        "Siapkan tambang dan garis tengah.",
+        "Kubu menarik saat aba-aba.",
+        "Penanda melewati garis = menang."
+      ],
+      "players_min": 8,
+      "players_max": 40,
+      "players_ideal_min": 10,
+      "players_ideal_max": 30,
+      "duration_min": 10,
+      "setup_min": 10,
+      "props": [
+        "tambang"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.9,
+      "team_based": true,
+      "physical_intensity": 2,
+      "conversation_depth": 0,
+      "content_source": "none",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": false,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "tebak_gambar_kertas",
+      "name": "Tebak Gambar Kertas",
+      "category": "klasik_kreatif",
+      "mechanic_primary": "drawing",
+      "mechanics": [
+        "drawing",
+        "guess",
+        "team_score"
+      ],
+      "description": "Wakil kubu menggambar kata rahasia di kertas/papan, kubunya menebak.",
+      "how_to_play": [
+        "Wakil kubu mengambil kata.",
+        "Gambar tanpa huruf/angka.",
+        "Kubu menebak dalam batas waktu."
+      ],
+      "players_min": 4,
+      "players_max": 30,
+      "players_ideal_min": 6,
+      "players_ideal_max": 16,
+      "duration_min": 15,
+      "setup_min": 5,
+      "props": [
+        "kertas besar",
+        "spidol"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.45,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "host",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": false,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "tebak_kata_dahi",
+      "name": "Tebak Kata di Dahi",
+      "category": "klasik_kreatif",
+      "mechanic_primary": "describe",
+      "mechanics": [
+        "describe",
+        "guess",
+        "spotlight"
+      ],
+      "description": "Kata ditempel di dahi pemain; pemain bertanya ya/tidak untuk menebak katanya.",
+      "how_to_play": [
+        "Tulis kata di sticky note, tempel di dahi.",
+        "Tanya ya/tidak bergiliran.",
+        "Tebak kata sendiri."
+      ],
+      "players_min": 3,
+      "players_max": 20,
+      "players_ideal_min": 4,
+      "players_ideal_max": 10,
+      "duration_min": 15,
+      "setup_min": 5,
+      "props": [
+        "sticky note",
+        "spidol"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.35,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "host",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": false,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "tebak_lagu",
+      "name": "Tebak Lagu",
+      "category": "klasik_musik",
+      "mechanic_primary": "music_guess",
+      "mechanics": [
+        "music_guess",
+        "buzzer",
+        "team_score"
+      ],
+      "description": "Potongan lagu diputar, kubu tercepat yang menebak judul mendapat poin.",
+      "how_to_play": [
+        "Host memutar potongan lagu.",
+        "Kubu berebut menjawab.",
+        "Jawaban benar dapat poin."
+      ],
+      "players_min": 4,
+      "players_max": 30,
+      "players_ideal_min": 6,
+      "players_ideal_max": 20,
+      "duration_min": 15,
+      "setup_min": 5,
+      "props": [
+        "speaker",
+        "playlist"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.45,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "host",
+      "customizable_from_material": false,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "teka_teki_silang_kelompok",
+      "name": "Teka-Teki Silang Kelompok",
+      "category": "klasik_trivia",
+      "mechanic_primary": "puzzle",
+      "mechanics": [
+        "puzzle",
+        "trivia",
+        "team"
+      ],
+      "description": "Kubu mengisi teka-teki silang cetak dalam batas waktu.",
+      "how_to_play": [
+        "Bagikan lembar TTS ke kubu.",
+        "Isi secepat mungkin.",
+        "Kubu dengan isian benar terbanyak menang."
+      ],
+      "players_min": 4,
+      "players_max": 30,
+      "players_ideal_min": 6,
+      "players_ideal_max": 20,
+      "duration_min": 25,
+      "setup_min": 10,
+      "props": [
+        "lembar TTS",
+        "pulpen"
+      ],
+      "needs_phone": false,
+      "realtime_scoring": false,
+      "participation_expected": 0.4,
+      "team_based": true,
+      "physical_intensity": 0,
+      "conversation_depth": 0,
+      "content_source": "host",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": false,
+      "default_timers_s": {}
+    },
+    {
+      "game_id": "undercover",
+      "name": "Undercover",
+      "category": "aksi_heboh",
+      "mechanic_primary": "social_deduction",
+      "mechanics": [
+        "social_deduction",
+        "hidden_role",
+        "word",
+        "voting"
+      ],
+      "description": "Mayoritas mendapat kata yang sama, beberapa penyusup mendapat kata mirip, satu pemain tanpa kata. Cari penyusupnya lewat petunjuk dan voting.",
+      "how_to_play": [
+        "Mayoritas dapat kata Warga, 1-3 orang dapat kata mirip, 1 orang layarnya kosong.",
+        "Bergantian menyebut satu kata petunjuk.",
+        "Diskusi, lalu vote di HP siapa yang dicurigai.",
+        "Pemain tanpa kata yang tertangkap boleh menebak kata Warga untuk menang."
+      ],
+      "players_min": 4,
+      "players_max": 20,
+      "players_ideal_min": 6,
+      "players_ideal_max": 14,
+      "duration_min": 15,
+      "participation_expected": 0.95,
+      "team_based": false,
+      "physical_intensity": 0,
+      "conversation_depth": 1,
+      "content_source": "bank",
+      "customizable_from_material": true,
+      "ai_assisted": false,
+      "indoor_ok": true,
+      "outdoor_ok": true,
+      "default_timers_s": {
+        "voting": 60
+      },
+      "needs_phone": true,
+      "realtime_scoring": true,
+      "props": [],
+      "setup_min": 1
+    }
+  ]
+}

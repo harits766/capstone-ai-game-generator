@@ -1,0 +1,32 @@
+{
+  "games": {
+    "rows": 35
+  },
+  "events": {
+    "raw_rows": 420,
+    "clean_rows": 420
+  },
+  "plays": {
+    "raw_rows": 1939,
+    "exact_duplicates_dropped": 19,
+    "unmapped_game_names": [],
+    "game_name_variants_fixed": 620,
+    "unparsed_timestamps": 0,
+    "duration_outliers_nulled": 23,
+    "n_active_capped": 19,
+    "clean_rows": 1920
+  },
+  "feedback": {
+    "raw_rows": 12980,
+    "duplicates_dropped": 254,
+    "orphans_dropped": 25,
+    "rating_invalid_or_missing": 493,
+    "fun_score_invalid_or_missing": 66,
+    "clean_rows": 12701
+  },
+  "trends": {
+    "raw_rows": 1104,
+    "missing_interest": 22,
+    "clean_rows": 1248
+  }
+}
