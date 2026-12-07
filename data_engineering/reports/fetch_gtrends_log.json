@@ -1,0 +1,6 @@
+{
+  "run_at": "2026-12-07T10:45:00+00:00",
+  "anchor": "kahoot",
+  "note": "Tarikan awal. Google Trends sempat memblokir IP GitHub Actions (HTTP 429) di run sore, jadi data awal diambil dari tarikan 7 Des 2026 siang (metode sama: batch 4 keyword + jangkar kahoot, geo=ID). jackbox dari run 13:55 UTC. Refresh Senin berikutnya akan menimpa dengan tarikan baru.",
+  "keywords": {"kahoot": "ok", "tebak kata": "ok", "family 100": "ok", "undercover game": "ok", "wavelength game": "ok", "codenames": "ok", "among us": "ok", "tebak gambar": "ok", "truth or dare": "ok", "jackbox": "ok"}
+}
