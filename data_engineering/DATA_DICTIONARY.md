@@ -1,6 +1,6 @@
 # Data Dictionary
 
-> ⚠️ **Semua data di folder ini sintetis (simulasi).** Aplikasi belum punya log pemakaian nyata, jadi data acara, sesi main, feedback, dan tren dibangkitkan oleh `scripts/generate_synthetic.py` dengan seed tetap (default 42). Perilaku pemain diturunkan dari atribut desain tiap game di katalog + noise acak (lihat [Asumsi simulasi](#asumsi-simulasi)). Skema tabel tren sama dengan output pipeline tren nyata, jadi nanti tinggal diganti.
+> ⚠️ **Semua data di folder ini sintetis (simulasi).** Aplikasi belum punya log pemakaian nyata, jadi data acara, sesi main, feedback, dan tren dibangkitkan oleh `scripts/generate_synthetic.py` dengan seed tetap (default 42). Perilaku pemain diturunkan dari atribut desain tiap game di katalog + noise acak (ringkasan di [Asumsi simulasi](#asumsi-simulasi), detail lengkap di [SYNTHESIS.md](SYNTHESIS.md)). Skema tabel tren sama dengan output pipeline tren nyata, jadi nanti tinggal diganti.
 
 Periode data: 5 Jan – 29 Nov 2026 (48 minggu). Region: Indonesia.
 

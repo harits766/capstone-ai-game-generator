@@ -2,7 +2,9 @@
 
 Lapisan data buat AI Game Generator: katalog game, dataset (sintetis), ETL, tabel fitur siap-ML, dan cek kualitas.
 
-> ⚠️ Dataset di sini **sintetis/simulasi** (belum ada log pemakaian nyata). Detail cara bangkitinnya ada di [DATA_DICTIONARY.md](DATA_DICTIONARY.md#asumsi-simulasi).
+> ⚠️ Dataset di sini **sintetis/simulasi** (belum ada log pemakaian nyata). Kenapa sintetis, gimana cara bangkitinnya, batasannya, dan jalur ganti ke data asli ada di **[SYNTHESIS.md](SYNTHESIS.md)**.
+
+**Batas peran:** Data Engineer *nyediain data* (katalog, dataset, ETL, tabel fitur, cek kualitas, dokumentasi). Folder ini **ga berisi model ML**. Bikin, latih, dan evaluasi model = tugas ML Engineer di branch `ml-engineer`.
 
 ## Isi folder
 
@@ -24,7 +26,8 @@ data_engineering/
 │   ├── validate.py
 │   └── render_catalog_md.py
 ├── run_pipeline.py
-├── DATA_DICTIONARY.md
+├── DATA_DICTIONARY.md         ← arti tiap kolom
+├── SYNTHESIS.md               ← kenapa sintetis, cara bikin, batasan, jalur data asli
 └── requirements.txt            ← cuma pandas + numpy
 ```
 
@@ -51,31 +54,38 @@ Hasilnya deterministik (seed 42), jadi CSV yang ke-commit = hasil run ini. `--se
 
 ## 🤝 Hand-off ke ML Engineer
 
-Mulai dari `data/features/`. Ga perlu nyentuh raw/clean kecuali mau fitur baru.
+### Yang lu terima
+| File | Isi | Pakai buat |
+|---|---|---|
+| `data/features/game_features.csv` | 35 baris, 1 per game: atribut katalog + agregat perilaku + fitur tren + target `engagement_score` | skor library Top-10, cold start game baru |
+| `data/features/play_features.csv` | ±1.900 baris, 1 per sesi: konteks acara + atribut game + tren minggu sebelumnya + target per sesi + kolom `split` | rekomendasi per konteks acara |
+| `data/features/feature_spec.json` | daftar kolom per peran: `id`, `categorical`, `numeric`, `target`, kolom jangan-dipakai, aturan split, `schema_version` | langsung jadi daftar `X` / `y` |
+| `data/clean/*.csv` | tabel bersih (games, events, plays, feedback, trends) | kalau butuh fitur baru |
 
-### 1. Skor library (Top-10)
-`game_features.csv` (35 baris). Target `engagement_score` (0–1) = gabungan rating (Bayesian), mau main lagi, selesai, minta ulang, dan porsi pemain aktif. Bobotnya di `feature_spec.json`.
+### Janji dari sisi data (kontrak)
+- **Skema stabil.** Nama & tipe kolom di `feature_spec.json` ga berubah tanpa naik `schema_version` + kabar di grup.
+- **Split waktu tetap**: train < 1 Sep 2026 ≤ valid < 1 Nov 2026 ≤ test. Jangan diacak.
+- **Fitur numerik ga ada NaN** (dicek `validate.py`). Target `avg_rating` bisa NaN kalau sesi itu ga ada yang ngisi feedback, filter dulu.
+- **Anti-leakage**: tren diambil dari minggu *sebelum* acara; kolom yang baru ketahuan setelah main ada di `post_play_do_not_use_as_feature`.
+- **Regenerate kapan aja**: `python data_engineering/run_pipeline.py` (hasil sama persis), atau `--seed N` buat replika lain.
 
-- Baseline paling simpel: urutkan `engagement_score`, ambil 10 teratas.
-- Kalau mau model: pakai atribut katalog (kolom `numeric`/`categorical` bagian atribut) buat **prediksi** `engagement_score`, berguna buat game baru yang belum punya data main (cold start, misalnya hasil chain desainer game dari GenAI).
-- ⚠️ Jangan masukin komponen target (rating_bayes, completion_rate, dst) sebagai fitur pas prediksi `engagement_score`, itu bocor.
+### Yang ML lakuin selanjutnya
+1. **Load** `play_features.csv`, ambil kolom dari `feature_spec.json`, one-hot kolom `categorical`.
+2. **Baseline**: rata-rata `avg_rating` per game dari split train → urutkan. Ini pembanding minimal.
+3. **Model rekomendasi per konteks**: latih model (regresi `avg_rating` / klasifikasi `completed` atau `replay_requested`) di train, tuning di valid, lapor di test. Bandingin sama baseline.
+4. **Library Top-10**: buat tiap tipe acara, skor semua game di katalog pakai model → ambil 10 teratas. Bandingin juga sama urutan `engagement_score` di `game_features.csv`.
+5. **Slot eksperimental**: dari game di luar Top-10, pilih yang `trend_momentum` paling tinggi (atau aturan eksplorasi lain).
+6. **Cold start**: model `engagement_score` dari atribut katalog aja (tanpa kolom perilaku) buat game baru dari GenAI.
+7. **Uji robust**: ulangi evaluasi di dataset `--seed` lain; hasil yang konsisten = pipeline sehat.
+8. **Laporan**: sebut jelas datanya sintetis + batasan dari SYNTHESIS.md bagian 3.
 
-### 2. Rekomendasi per konteks acara
-`play_features.csv` (1 baris per sesi). Fitur & target udah dipisah di `feature_spec.json`:
-- fitur: konteks acara (event_type, venue, n_participants, slot_order, jam) + atribut game + `trend_interest_prev_week`
-- target: `avg_rating` (regresi), `completed` / `replay_requested` (klasifikasi), `would_play_again_rate`, `active_ratio`
-- split waktu udah ada di kolom `split` (train < Sep, valid Sep–Okt, test Nov). Jangan diacak, biar evaluasinya jujur.
-- kolom di `post_play_do_not_use_as_feature` cuma ketahuan setelah game dimainin, jangan dipakai buat fitur.
-
-Pola pakainya: buat acara baru, isi konteksnya, skor semua game di katalog, urutkan → Top-N buat acara itu.
-
-### 3. Slot eksperimental
-Fitur tren di `game_features.csv`: `trend_momentum` (>1 = lagi naik), `trend_slope_12w`, `trend_level_last4w`. Cocok buat milih 1 game "lagi naik" di luar Top-10, atau buat bobot eksplorasi.
-
-### 4. Kalau butuh fitur tambahan
-Bilang aja, tambahinnya di `build_features.py` biar semua orang dapet versi yang sama. Abis ubah, jalanin `run_pipeline.py` dan pastiin `validate.py` 26/26 lolos.
+### Butuh fitur / kolom tambahan?
+Minta ke Data Engineer. Ditambahin di `build_features.py` biar semua orang pakai versi yang sama, terus `run_pipeline.py` harus tetap 26/26 lolos.
 
 ## Ganti ke data nyata nanti
+
+Detail sumber, mapping, dan kenapa belum bisa dipakai sekarang ada di [SYNTHESIS.md bagian 4](SYNTHESIS.md#4-jalur-ke-data-asli). Ringkasnya:
+
 
 - **Tren**: output pipeline tren nyata tinggal disimpan dengan kolom `week_start, keyword, region, interest` ke `data/raw/trends_weekly_raw.csv`, keyword-nya didaftarin di `catalog/trend_keywords.json`.
 - **Log aplikasi**: kalau app udah nyimpen sesi main & rating, ekspor ke format `play_logs_raw.csv` / `feedback_raw.csv` (kolomnya di DATA_DICTIONARY), terus skip langkah generate.

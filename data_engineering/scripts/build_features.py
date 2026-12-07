@@ -122,6 +122,7 @@ def main():
     pf.to_csv(FEAT / "play_features.csv", index=False)
 
     spec = {
+        "schema_version": "1.0",
         "game_features.csv": {
             "id": ["game_id", "name"],
             "categorical": CATALOG_CAT,

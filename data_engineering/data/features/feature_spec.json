@@ -1,4 +1,5 @@
 {
+  "schema_version": "1.0",
   "game_features.csv": {
     "id": [
       "game_id",
