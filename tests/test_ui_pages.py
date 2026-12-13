@@ -1,0 +1,181 @@
+"""Halaman Streamlit: jalan tanpa exception dan jujur soal bagian yang belum ada."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from core import config, pending
+from ui import state
+
+APP = str(Path(__file__).resolve().parents[1] / "app.py")
+ROOT = Path(__file__).resolve().parents[1]
+
+PAGES = ["Chat dengan Game Master", "Buat Manual", "Game Custom", "Tren", "Model"]
+
+
+def _page(label: str) -> AppTest:
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.run()
+    if label:
+        at.sidebar.radio(key="nav").set_value(label).run()
+    return at
+
+
+def _text(at: AppTest) -> str:
+    parts = [el.value for el in at.markdown]
+    parts += [el.value for el in at.caption]
+    parts += [el.value for el in at.warning]
+    parts += [el.value for el in at.info]
+    parts += [el.value for el in at.error]
+    parts += [el.value for el in at.success]
+    return "\n".join(str(p) for p in parts)
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_semua_halaman_render_tanpa_exception(page):
+    at = _page(page)
+    assert not at.exception, [e.value for e in at.exception]
+
+
+@pytest.mark.parametrize("page,owner,path", [
+    ("Tren", "Harits", "data/real/"),
+    ("Tren", "Raja Rafli", "models/"),
+    ("Model", "Raja Rafli", "models/"),
+    ("Chat dengan Game Master", "Aisyah", "agent/"),
+])
+def test_halaman_menyebut_belum_tersedia_pemilik_dan_path(page, owner, path):
+    text = _text(_page(page))
+    assert "belum tersedia" in text.lower()
+    assert owner in text
+    assert path in text
+
+
+def test_tren_dan_model_tidak_menampilkan_angka_karangan():
+    for page in ("Tren", "Model"):
+        at = _page(page)
+        assert not at.dataframe, f"{page} tidak boleh menampilkan tabel tanpa data asli"
+        assert not at.metric, f"{page} tidak boleh menampilkan metrik tanpa data asli"
+
+
+def test_chat_tidak_membuka_room_tanpa_agent():
+    at = _page("Chat dengan Game Master")
+    keys = [getattr(b, "key", None) for b in at.button]
+    assert "chat-open-room" not in keys
+    assert not at.chat_input
+    text = _text(at)
+    assert "Buat Manual" in text
+    assert "MISSING.md" in text
+
+
+def test_buat_manual_default_mekanik_terkonfirmasi_dan_tanpa_soal_bawaan():
+    at = _page("Buat Manual")
+    assert at.selectbox(key="manual-game").value == 0
+    games = state.playable_games()
+    assert games[0].mechanic not in config.ASSUMED_MECHANICS
+    assert at.radio(key="manual-source").value == "Tulis sendiri"
+    assert at.text_area(key="manual-questions-text").value in ("", None)
+    create = next(b for b in at.button if getattr(b, "key", None) == "manual-create")
+    assert create.disabled, "tanpa soal tulisan host, room tidak boleh bisa dibuka"
+
+
+def test_buat_manual_sumber_dokumen_menjelaskan_status_genai():
+    at = _page("Buat Manual")
+    at.radio(key="manual-source").set_value("Soal otomatis dari dokumen").run()
+    assert not at.exception, [e.value for e in at.exception]
+    text = _text(at)
+    assert "belum tersedia" in text.lower()
+    assert "Aisyah" in text
+
+
+def test_mekanik_asumsi_ditandai_di_pilihan_manual():
+    at = _page("Buat Manual")
+    options = at.selectbox(key="manual-game").options
+    rendered = " ".join(str(o) for o in options)
+    for mechanic in config.ASSUMED_MECHANICS:
+        assert mechanic in rendered
+    assert "belum dikonfirmasi PM" in rendered
+
+
+def test_game_custom_manual_lolos_aturan_kunci_dan_masuk_slot():
+    at = _page("Game Custom")
+    text = _text(at)
+    assert "belum tersedia" in text.lower() and "Aisyah" in text
+    at.text_input(key="custom-title").set_value("Kuis Bank Sampah").run()
+    at.text_area(key="custom-rules").set_value(
+        "Host membacakan soal.\nPeserta menjawab di HP.\nBenar dapat 100 poin.\n"
+        "Skor tertinggi menang."
+    ).run()
+    save = next(b for b in at.button if getattr(b, "key", None) == "custom-save")
+    assert not save.disabled
+    save.click().run()
+    slot = state.get_custom_slot().card
+    assert slot is not None and slot.is_custom
+    assert slot.mechanic == "quiz"
+    assert any(g.is_custom for g in state.playable_games())
+    state.get_custom_slot().clear()
+
+
+def test_game_custom_menolak_aturan_kurang_dari_empat():
+    at = _page("Game Custom")
+    at.text_input(key="custom-title").set_value("Game Kurang Aturan").run()
+    at.text_area(key="custom-rules").set_value("Aturan satu\nAturan dua").run()
+    save = next(b for b in at.button if getattr(b, "key", None) == "custom-save")
+    assert save.disabled
+    assert any("aturan" in w.value.lower() for w in at.warning)
+    assert state.get_custom_slot().card is None
+
+
+def test_sidebar_menyebut_jumlah_bagian_yang_belum_tersambung():
+    at = _page("")
+    sidebar_text = "\n".join(
+        [str(el.value) for el in at.sidebar.caption] + [str(el.value) for el in at.sidebar.markdown]
+    )
+    assert "Engine room" in sidebar_text
+    assert str(len(pending.ADAPTER_KEYS)) in sidebar_text
+
+
+def test_core_dan_engine_bebas_streamlit():
+    pattern = re.compile(r"^\s*(?:import|from)\s+streamlit", re.MULTILINE)
+    offenders = []
+    for folder in ("core", "engine"):
+        for path in (ROOT / folder).rglob("*.py"):
+            if pattern.search(path.read_text(encoding="utf-8")):
+                offenders.append(str(path.relative_to(ROOT)))
+    assert offenders == []
+
+
+def test_tidak_ada_import_langchain():
+    pattern = re.compile(r"^\s*(?:import|from)\s+langchain", re.MULTILINE)
+    offenders = []
+    for path in ROOT.rglob("*.py"):
+        if ".venv" in path.parts:
+            continue
+        if pattern.search(path.read_text(encoding="utf-8")):
+            offenders.append(str(path.relative_to(ROOT)))
+    assert offenders == []
+
+
+def test_tidak_ada_lagi_paket_mock():
+    assert not (ROOT / "mock").exists()
+    pattern = re.compile(r"^\s*(?:import|from)\s+mock\b", re.MULTILINE)
+    offenders = []
+    for path in ROOT.rglob("*.py"):
+        if ".venv" in path.parts:
+            continue
+        if pattern.search(path.read_text(encoding="utf-8")):
+            offenders.append(str(path.relative_to(ROOT)))
+    assert offenders == []
+
+
+def test_missing_md_mencatat_semua_bagian_kosong():
+    doc = (ROOT / "MISSING.md").read_text(encoding="utf-8")
+    for key in pending.ADAPTER_KEYS:
+        part = pending.missing(key)
+        assert part.owner in doc
+        assert part.paths[0] in doc
+        assert part.adapter in doc
+    for part in pending.DOC_ONLY_PARTS:
+        assert part.paths[0] in doc

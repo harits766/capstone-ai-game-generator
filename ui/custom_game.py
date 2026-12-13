@@ -1,0 +1,114 @@
+"""Halaman Game Custom: satu slot game custom yang lolos aturan kunci.
+
+Perancang otomatis dari ide bebas adalah bagian GenAI. Selama belum ada,
+host bisa mengisi slot custom secara manual; validasi aturan kunci (4-7 aturan,
+peran host + peserta, mekanik dari 5 mekanik engine) tetap dijalankan app.
+"""
+from __future__ import annotations
+
+import re
+
+import streamlit as st
+
+from core import config
+from core.contracts import GameCard, validate_custom_game
+from core.pending import PartUnavailable
+from ui import components as C
+from ui import state
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "custom"
+
+
+def _mechanic_options() -> list[str]:
+    confirmed = [m for m in config.MECHANICS if m not in config.ASSUMED_MECHANICS]
+    return confirmed + list(config.ASSUMED_MECHANICS)
+
+
+def _form(draft: GameCard | None) -> None:
+    options = _mechanic_options()
+    default = options.index(draft.mechanic) if draft is not None else 0
+    mechanic = st.selectbox(
+        "Mekanik engine", options=options, key="custom-mechanic", index=default,
+        format_func=C.mechanic_label,
+    )
+    if mechanic in config.ASSUMED_MECHANICS:
+        st.warning(
+            f"Mekanik `{mechanic}` belum dikonfirmasi PM. Aturan kunci mewajibkan mekanik "
+            "dari 5 mekanik engine; dua di antaranya masih usulan App Developer."
+        )
+    title = st.text_input("Judul game", key="custom-title", max_chars=60,
+                          value=draft.title if draft else "")
+    description = st.text_input("Deskripsi singkat", key="custom-desc", max_chars=200,
+                                value=draft.description if draft else "")
+    rules_text = st.text_area(
+        f"Aturan (satu per baris, wajib {config.CUSTOM_GAME_MIN_RULES}"
+        f"-{config.CUSTOM_GAME_MAX_RULES} aturan)",
+        key="custom-rules", height=170,
+        value="\n".join(draft.rules) if draft else "",
+    )
+    rules = tuple(r.strip() for r in rules_text.splitlines() if r.strip())
+    st.caption(
+        f"{len(rules)} aturan terbaca · peran wajib host + peserta (otomatis disertakan)"
+    )
+
+    if not title.strip():
+        st.info("Isi judul dulu untuk memeriksa aturan kunci.")
+        return
+    card = GameCard(
+        game_id=f"custom-{_slug(title)}", title=title.strip(), mechanic=mechanic,
+        description=description.strip() or title.strip(), rules=rules,
+        roles=("host", "peserta"), is_custom=True, tags=("custom",),
+    )
+    problems = validate_custom_game(card)
+    for problem in problems:
+        st.warning(problem)
+    if st.button("Simpan ke slot custom", key="custom-save", type="primary",
+                 disabled=bool(problems), width="stretch"):
+        state.get_custom_slot().set(card)
+        st.success(f"Game custom '{card.title}' tersimpan di slot custom.")
+        st.rerun()
+
+
+def render(services) -> None:
+    st.title("🧩 Game Custom")
+    st.caption("Satu slot game custom, wajib lolos aturan kunci sebelum bisa dipakai.")
+
+    slot = state.get_custom_slot().card
+    if slot is not None:
+        with st.container(border=True):
+            st.markdown(f"**Slot custom sekarang:** {slot.title} · {slot.mechanic}")
+            for rule in slot.rules:
+                st.markdown(f"- {rule}")
+            if st.button("Kosongkan slot", key="custom-clear"):
+                state.get_custom_slot().clear()
+                st.rerun()
+
+    draft: GameCard | None = st.session_state.get("custom-draft")
+    if not services.has("designer"):
+        C.missing_part_card(services.missing_part("designer"),
+                            what="Perancang game custom otomatis")
+        st.markdown(
+            "Sementara ini isi spesifikasinya sendiri di bawah. App memeriksa aturan kunci "
+            "yang sama seperti nanti: jumlah aturan, peran wajib, dan mekanik engine."
+        )
+    else:
+        idea = st.text_area("Ide game", key="custom-idea", height=120,
+                            placeholder="Kuis bank sampah dengan satu penyusup.")
+        if st.button("Rancang game", key="custom-design", type="primary", width="stretch",
+                     disabled=not idea.strip()):
+            try:
+                draft = services.designer.design(idea)
+                st.session_state["custom-draft"] = draft
+            except PartUnavailable as exc:
+                C.missing_part_card(exc.missing, what="Perancang game custom otomatis")
+            except Exception:
+                st.error(
+                    "Perancang game yang tersambung gagal memproses ide itu. "
+                    "Isi manual di bawah, atau laporkan ke pemilik modul (lihat MISSING.md)."
+                )
+
+    st.divider()
+    st.markdown("#### Spesifikasi game custom")
+    _form(draft)

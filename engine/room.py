@@ -1,0 +1,270 @@
+"""State machine room. Tanpa import streamlit."""
+from __future__ import annotations
+
+import random
+import secrets
+import time
+import uuid
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any
+
+from core import config
+from core.contracts import Question, RoomSpec, ValidationError
+
+
+class Phase(str, Enum):
+    LOBBY = "lobby"
+    BRIEF = "brief"
+    QUESTION = "question"
+    ANSWER = "answer"
+    REVEAL = "reveal"
+    SCORE = "score"
+    FINAL = "final"
+
+    @property
+    def label(self) -> str:
+        return {
+            "lobby": "Lobby", "brief": "Aturan main", "question": "Soal",
+            "answer": "Menjawab", "reveal": "Pembahasan", "score": "Skor",
+            "final": "Selesai",
+        }[self.value]
+
+
+@dataclass
+class Player:
+    id: str
+    name: str
+    score: int = 0
+    alive: bool = True
+    team: int | None = None
+    connected: bool = True
+    correct_rounds: int = 0
+
+    @property
+    def team_name(self) -> str:
+        if self.team is None:
+            return ""
+        return config.KUBU_TEAM_NAMES[self.team % len(config.KUBU_TEAM_NAMES)]
+
+
+@dataclass
+class RoundResult:
+    round_no: int
+    question: Question
+    counts: list[int]
+    deltas: dict[str, int]
+    eliminated: list[str] = field(default_factory=list)
+    saboteur_id: str | None = None
+    note: str = ""
+
+    @property
+    def correct_count(self) -> int:
+        return self.counts[self.question.answer_index] if self.counts else 0
+
+
+class Room:
+    """Satu sesi permainan. Semua transisi fase lewat version (compare-and-set)."""
+
+    def __init__(self, code: str, host_token: str, spec: RoomSpec, now: float, rng_seed: int | None = None):
+        self.code = code
+        self.host_token = host_token
+        self.spec = spec
+        self.created_at = now
+        self.last_activity = now
+        self.started_at: float | None = None
+        self.phase = Phase.LOBBY
+        self.round_no = 0
+        self.version = 0
+        self.deadline: float | None = None
+        self.players: dict[str, Player] = {}
+        self.answers: dict[str, int] = {}
+        self.answer_times: dict[str, float] = {}
+        self.saboteur_id: str | None = None
+        self.results: list[RoundResult] = []
+        self.team_totals: dict[int, float] = {}
+        self.rng = random.Random(rng_seed if rng_seed is not None else secrets.randbits(32))
+        from engine.mechanics import build_mechanic
+
+        self.mechanic = build_mechanic(spec.game.mechanic)
+        self.mechanic.setup(self)
+
+    # ------------------------------------------------------------- helpers
+    @property
+    def total_rounds(self) -> int:
+        return self.spec.rounds
+
+    @property
+    def game_title(self) -> str:
+        return self.spec.title or self.spec.game.title
+
+    def question(self) -> Question:
+        return self.spec.questions[self.round_no - 1]
+
+    def alive_players(self) -> list[Player]:
+        return [p for p in self.players.values() if p.alive]
+
+    def seconds_left(self, now: float) -> int:
+        if self.deadline is None:
+            return 0
+        return max(0, int(round(self.deadline - now)))
+
+    def is_host(self, token: str) -> bool:
+        return bool(token) and secrets.compare_digest(token, self.host_token)
+
+    def _touch(self, now: float) -> None:
+        self.last_activity = now
+
+    def _go(self, phase: Phase, now: float, seconds: float | None) -> None:
+        self.phase = phase
+        self.deadline = None if seconds is None else now + seconds
+        self.version += 1
+        self._touch(now)
+
+    # -------------------------------------------------------------- joining
+    def join(self, name: str, now: float) -> Player:
+        name = (name or "").strip()[: config.MAX_NAME_LENGTH]
+        if not name:
+            raise ValidationError("Nama tidak boleh kosong.")
+        if self.phase is not Phase.LOBBY:
+            raise ValidationError("Game sudah berjalan, tidak bisa ikut sekarang.")
+        if len(self.players) >= min(self.spec.max_players, config.MAX_PLAYERS):
+            raise ValidationError("Room sudah penuh.")
+        if any(p.name.lower() == name.lower() for p in self.players.values()):
+            raise ValidationError("Nama itu sudah dipakai. Pilih nama lain.")
+        player = Player(id=uuid.uuid4().hex[:12], name=name)
+        self.players[player.id] = player
+        self._touch(now)
+        return player
+
+    # ------------------------------------------------------------ lifecycle
+    def start(self, now: float, expected_version: int | None = None) -> None:
+        self._check_version(expected_version)
+        if self.phase is not Phase.LOBBY:
+            raise ValidationError("Game sudah dimulai.")
+        needed = max(config.MIN_PLAYERS, getattr(self.mechanic, "min_players", config.MIN_PLAYERS))
+        if len(self.players) < needed:
+            raise ValidationError(
+                f"Mekanik {self.mechanic.label} butuh minimal {needed} peserta untuk mulai "
+                f"(sekarang {len(self.players)})."
+            )
+        self.started_at = now
+        self.mechanic.setup(self, start=True)
+        self._begin_round(1, now)
+        self._go(Phase.BRIEF, now, config.BRIEF_SECONDS)
+
+    def _begin_round(self, round_no: int, now: float) -> None:
+        self.round_no = round_no
+        self.answers = {}
+        self.answer_times = {}
+        self.mechanic.prepare_round(self)
+        self.deadline = now + config.QUESTION_READ_SECONDS
+
+    def _check_version(self, expected_version: int | None) -> None:
+        if expected_version is not None and expected_version != self.version:
+            raise ValidationError("State room sudah berubah, muat ulang halaman.")
+
+    # -------------------------------------------------------------- answers
+    def can_submit(self, player_id: str, now: float) -> bool:
+        if self.phase is not Phase.ANSWER:
+            return False
+        if self.deadline is not None and now > self.deadline + 2:  # toleransi jaringan
+            return False
+        player = self.players.get(player_id)
+        if player is None or not player.alive:
+            return False
+        if player_id in self.answers:
+            return False
+        return self.mechanic.can_submit(self, player)
+
+    def submit(self, player_id: str, option_index: int, now: float) -> None:
+        if not self.can_submit(player_id, now):
+            raise ValidationError("Jawaban tidak bisa dikirim sekarang.")
+        q = self.question()
+        if not 0 <= option_index < len(q.options):
+            raise ValidationError("Pilihan tidak valid.")
+        self.answers[player_id] = option_index
+        self.answer_times[player_id] = now
+        self._touch(now)
+        eligible = [p for p in self.alive_players() if self.mechanic.can_submit(self, p)]
+        if eligible and all(p.id in self.answers for p in eligible):
+            self._advance_from_answer(now)
+
+    # ------------------------------------------------------------ advancing
+    def advance(self, now: float, expected_version: int | None = None) -> None:
+        """Pindah satu fase, boleh sebelum deadline (dipakai host)."""
+        self._check_version(expected_version)
+        self._step(now, forced=True)
+
+    def tick(self, now: float) -> bool:
+        """Maju otomatis selama deadline lewat. True bila fase berubah."""
+        changed = False
+        guard = 0
+        while guard < 200:
+            guard += 1
+            if self.phase in (Phase.LOBBY, Phase.FINAL):
+                break
+            if self.deadline is None or now < self.deadline:
+                break
+            self._step(now, forced=False)
+            changed = True
+        if (self.phase is not Phase.FINAL and self.started_at is not None
+                and now - self.started_at > config.MAX_SESSION_SECONDS):
+            self._go(Phase.FINAL, now, None)
+            changed = True
+        return changed
+
+    def _step(self, now: float, forced: bool) -> None:
+        if self.phase is Phase.LOBBY:
+            self.start(now)
+        elif self.phase is Phase.BRIEF:
+            self._go(Phase.QUESTION, now, config.QUESTION_READ_SECONDS)
+        elif self.phase is Phase.QUESTION:
+            self._go(Phase.ANSWER, now, self.spec.seconds_per_round)
+        elif self.phase is Phase.ANSWER:
+            self._advance_from_answer(now)
+        elif self.phase is Phase.REVEAL:
+            self._go(Phase.SCORE, now, config.SCORE_SECONDS)
+        elif self.phase is Phase.SCORE:
+            if self.round_no >= self.total_rounds or self.mechanic.is_finished(self):
+                self._go(Phase.FINAL, now, None)
+            else:
+                self._begin_round(self.round_no + 1, now)
+                self._go(Phase.QUESTION, now, config.QUESTION_READ_SECONDS)
+        else:
+            return
+        if forced:
+            self._touch(now)
+
+    def _advance_from_answer(self, now: float) -> None:
+        result = self.mechanic.score_round(self)
+        self.results.append(result)
+        self._go(Phase.REVEAL, now, config.REVEAL_SECONDS)
+
+    def end(self, now: float, expected_version: int | None = None) -> None:
+        self._check_version(expected_version)
+        self._go(Phase.FINAL, now, None)
+
+    # ------------------------------------------------------------- reading
+    def leaderboard(self) -> list[Player]:
+        return sorted(self.players.values(), key=lambda p: (-p.score, p.name.lower()))
+
+    def team_leaderboard(self) -> list[tuple[str, float]]:
+        return sorted(
+            ((config.KUBU_TEAM_NAMES[t], round(v, 1)) for t, v in self.team_totals.items()),
+            key=lambda x: -x[1],
+        )
+
+    def answered_count(self) -> int:
+        return len(self.answers)
+
+    def counts(self, question: Question) -> list[int]:
+        counts = [0] * len(question.options)
+        for idx in self.answers.values():
+            if 0 <= idx < len(counts):
+                counts[idx] += 1
+        return counts
+
+
+def now_epoch() -> float:
+    return time.time()
