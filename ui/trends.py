@@ -1,73 +1,102 @@
-"""Halaman Tren: menampilkan data tren bila sudah ada, atau status jujur bila belum.
+"""Halaman Tren: data tren asli dari Data Engineer + library 5 game + 1 slot custom.
 
-Halaman ini tidak membuat angka sendiri. Grafik butuh data/real/ dari Harits,
-ranking Top-10 butuh models/ dari Raja, nama game butuh katalog dari Okta.
+Grafik membaca data_engineering/data/features/trend_panel.csv (Wikipedia
+Pageviews + Google Trends Indonesia). Tidak ada angka buatan. Skor/ranking
+hanya tampil bila model ML sudah tersambung; tanpa itu tabel hanya memuat data
+tren mentah, bukan ranking.
 """
 from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
 
+from core import config
 from core.pending import PartUnavailable
+from engine import trend_data
 from ui import components as C
 from ui import state
 
 
-def _series(services):
-    if not services.has("trends"):
-        return None, services.missing_part("trends")
-    try:
-        return services.trends.weekly_series(), None
-    except PartUnavailable as exc:
-        return None, exc.missing
+def _series(services, metric: str):
+    """Adapter `trends` (bila ada) lebih dulu; kalau tidak, file Data Engineer."""
+    if services.has("trends"):
+        try:
+            return services.trends.weekly_series(), None
+        except PartUnavailable as exc:
+            return None, exc.missing
+    if trend_data.available():
+        return trend_data.weekly_series(metric), None
+    return None, services.missing_part("trends")
 
 
-def _chart(series: dict[str, list[tuple[str, float]]]) -> None:
+def _chart(series: dict[str, list[tuple[str, float]]], caption: str) -> None:
     if not series:
         st.info("Sumber data tren sudah tersambung, tetapi belum mengirim deret mingguan.")
         return
-    index = [week for week, _ in next(iter(series.values()))]
-    frame = pd.DataFrame({title: [v for _, v in points] for title, points in series.items()},
-                         index=index)
+    frame = pd.DataFrame({
+        title: pd.Series({week: v for week, v in points}) for title, points in series.items()
+    }).sort_index()
     st.line_chart(frame, height=280)
-    st.caption("Indeks minat mingguan dari sumber data yang tersambung.")
+    st.caption(caption)
+
+
+def _summary_table() -> None:
+    rows = trend_data.latest_summary()
+    if not rows:
+        return
+    table = [
+        {
+            "Game": r.title,
+            "Minggu": r.week,
+            "Wikipedia (kunjungan)": int(r.wiki_views),
+            "Δ vs minggu lalu": "-" if r.wiki_change_pct is None else f"{r.wiki_change_pct:+.0f}%",
+            "Google Trends ID": round(r.gtrends, 1),
+        }
+        for r in rows
+    ]
+    st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
+    st.caption("Data tren mentah, bukan ranking. Skor dan ranking dihitung model ML.")
 
 
 def render(services) -> None:
     st.title("📈 Tren Game")
-    st.caption("Minat tiap game per minggu dan ranking library Top-10.")
+    st.caption(f"Minat tiap game per minggu untuk library {config.LIBRARY_SIZE} game "
+               f"+ {config.CUSTOM_SLOTS} slot custom.")
 
     st.markdown("#### Grafik minat mingguan")
-    series, missing_trends = _series(services)
+    metric = st.radio("Sumber data", list(trend_data.METRICS), key="trend-metric",
+                      format_func=trend_data.METRICS.get, horizontal=False)
+    series, missing_trends = _series(services, metric)
     if missing_trends is not None:
         C.missing_part_card(missing_trends, what="Data tren mingguan")
     else:
-        _chart(series)
+        _chart(series, trend_data.METRICS[metric])
 
-    st.markdown("#### Library Top-10")
-    games, missing_rank = state.ranked_games(10)
+    st.markdown(f"#### Library {config.LIBRARY_SIZE} game + {config.CUSTOM_SLOTS} custom")
+    _summary_table()
+
+    games, missing_rank = state.ranked_games(config.LIBRARY_SIZE)
     if missing_rank is not None:
-        C.missing_part_card(missing_rank, what="Ranking library Top-10")
-    elif not games:
-        st.info("Ranking sudah tersambung, tetapi belum mengembalikan game.")
-    else:
+        C.missing_part_note(missing_rank)
+    elif games:
         rows = [
             {"Game": g.title, "Mekanik": g.mechanic, "Skor": round(g.score, 3),
              "Tren": round(g.trend_delta, 3), "Custom": "ya" if g.is_custom else ""}
             for g in games
         ]
+        st.markdown("**Skor dari model ML**")
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
-    catalog, missing_catalog = state.catalog_games()
-    if missing_catalog is not None:
-        st.markdown("#### Katalog game")
-        C.missing_part_card(missing_catalog, what="Katalog 15 game")
-    elif catalog:
-        with st.expander(f"Katalog game ({len(catalog)})"):
-            for card in catalog:
-                C.game_card(card)
+    library = state.library_games()
+    if library:
+        with st.expander(f"Katalog library ({len(library)} game)"):
+            for g in library:
+                st.markdown(f"**{g.name}** · {g.players_min}-{g.players_max} pemain · "
+                            f"±{g.duration_min} menit\n\n{g.description}")
 
     slot = state.get_custom_slot().card
-    if slot is not None:
-        st.markdown("#### Slot game custom")
+    st.markdown("#### Slot game custom")
+    if slot is None:
+        st.caption("Slot custom masih kosong. Isi lewat halaman Game Custom.")
+    else:
         C.game_card(slot)

@@ -1,4 +1,4 @@
-"""Bagian tim lain yang belum ada: status jujur, bukan data tiruan.
+﻿"""Bagian tim lain yang belum ada: status jujur, bukan data tiruan.
 
 Aplikasi App Developer (Rhama) tidak boleh mengarang hasil kerja peran lain.
 Setiap kemampuan milik peran lain diwakili satu adapter kosong di sini:
@@ -117,7 +117,7 @@ MISSING_PARTS: dict[str, MissingPart] = {
     ),
     "ranker": MissingPart(
         key="ranker",
-        title="Ranking library Top-10 dan metrik model",
+        title="Ranking library (5 game) dan metrik model",
         owner=_RAJA[0],
         role=_RAJA[1],
         paths=("models/",),
@@ -127,7 +127,7 @@ MISSING_PARTS: dict[str, MissingPart] = {
             "dan model daya tarik (ROC-AUC)."
         ),
         adapter="core.adapters.GameRanker -> build_overrides()['ranker']",
-        blocks=("Halaman Tren (bagian Top-10)", "Halaman Model"),
+        blocks=("Skor ranking di halaman Tren", "Halaman Model"),
         next_step=(
             "Latih model tren dan model daya tarik, simpan di models/, lalu ekspos skor library."
         ),
@@ -150,7 +150,7 @@ MISSING_PARTS: dict[str, MissingPart] = {
     ),
     "catalog": MissingPart(
         key="catalog",
-        title="Katalog 15 game",
+        title="Katalog game",
         owner=_OKTA[0],
         role=_OKTA[1],
         paths=("docs/catalog.md",),
@@ -161,7 +161,7 @@ MISSING_PARTS: dict[str, MissingPart] = {
         adapter="core.adapters.GameCatalog -> build_overrides()['catalog']",
         blocks=("Pilihan game di halaman Buat Manual", "Halaman Tren"),
         next_step=(
-            "Tulis katalog 15 game beserta mekanik dan tag jenis acara, lalu ekspos ke adapter."
+            "Tulis Katalog game beserta mekanik dan tag jenis acara, lalu ekspos ke adapter."
         ),
     ),
 }
@@ -179,7 +179,7 @@ DOC_ONLY_PARTS: tuple[MissingPart, ...] = (
         owner=_OKTA[0],
         role=_OKTA[1],
         paths=("docs/GROUND_TRUTH.md",),
-        expects="Catatan mingguan apakah Top-10 STABIL atau BERUBAH.",
+        expects="Catatan mingguan apakah ranking library STABIL atau BERUBAH.",
         adapter="(tidak dipanggil app)",
         blocks=(),
         next_step="Tulis catatan mingguan setelah data Senin masuk.",

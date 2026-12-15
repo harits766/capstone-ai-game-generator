@@ -1,6 +1,6 @@
-"""Kontrak data bersama antara App, GenAI, dan ML.
+﻿"""Kontrak data bersama antara App, GenAI, dan ML.
 
-Bagian GenAI (agent, chain soal, desainer game) dan ML (ranking Top-10)
+Bagian GenAI (agent, chain soal, desainer game) dan ML (ranking library)
 mengembalikan objek dari modul ini. Tidak boleh import streamlit.
 """
 from __future__ import annotations
@@ -58,7 +58,7 @@ class Question:
 
 @dataclass(frozen=True)
 class GameCard:
-    """Satu game di library Top-10 atau slot game custom."""
+    """Satu game di library 5 game atau slot game custom."""
 
     game_id: str
     title: str

@@ -1,4 +1,4 @@
-"""Batas sistem AI Game Generator: satu sumber konstanta.
+﻿"""Batas sistem AI Game Generator: satu sumber konstanta.
 
 Semua angka berasal dari Project Plan Capstone DSGA, Bagian 2 (batas sistem),
 kecuali yang ditandai ASUMSI (durasi fase pendukung dan interval polling).
@@ -28,7 +28,7 @@ MAX_ACTIVE_ROOMS = 20
 CUSTOM_GAME_MIN_RULES = 4
 CUSTOM_GAME_MAX_RULES = 7
 CUSTOM_GAME_REQUIRED_ROLES = ("host", "peserta")
-LIBRARY_TOP_N = 10
+LIBRARY_SIZE = 5  # 5 game library (data_engineering/catalog) + 1 slot custom
 CUSTOM_SLOTS = 1
 
 # --- Mekanik engine ---
