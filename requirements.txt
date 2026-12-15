@@ -1,0 +1,6 @@
+# Dependensi yang benar-benar dipakai app (bagian App Developer).
+# Parser dokumen PDF/DOCX/TXT adalah bagian GenAI: pemilik modul itu yang
+# menambahkan dependensinya sendiri (mis. python-docx, pypdf) saat disambungkan.
+streamlit==1.68.0
+qrcode[pil]==8.2
+pandas==3.1.2

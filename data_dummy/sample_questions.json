@@ -1,0 +1,7 @@
+[
+  {"prompt": "Ibu kota Indonesia?", "options": ["Jakarta", "Bandung", "Surabaya", "Medan"], "answer_index": 0},
+  {"prompt": "Pancasila punya berapa sila?", "options": ["4", "5", "6", "7"], "answer_index": 1},
+  {"prompt": "Hasil dari 7 x 8?", "options": ["54", "56", "58", "64"], "answer_index": 1},
+  {"prompt": "Planet terdekat dari Matahari?", "options": ["Venus", "Bumi", "Merkurius", "Mars"], "answer_index": 2},
+  {"prompt": "Bahasa pemrograman yang dipakai Streamlit?", "options": ["Java", "Python", "Go", "PHP"], "answer_index": 1}
+]
