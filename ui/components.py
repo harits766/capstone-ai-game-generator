@@ -14,8 +14,13 @@ from engine.catalog import mechanic_hint
 from engine.store import PlayerView, RoomView
 
 MECHANIC_ICON = {
-    "quiz": "🧠", "survival": "💀", "kubu": "⚔️", "sabotage": "🕵️", "speed": "⚡",
+    "quiz": "🧠", "survival": "💀", "kubu": "⚔️", "kuis": "⚡",
     "tabu": "🤐", "frekuensi": "📻", "undercover": "🎭", "gelombang": "🌊",
+}
+MECHANIC_NAME = {
+    "quiz": "Kuis", "survival": "Survival", "kubu": "Kubu", "kuis": "Kuis Kilat",
+    "tabu": "Tabu Kilat", "frekuensi": "Satu Frekuensi", "undercover": "Undercover",
+    "gelombang": "Gelombang Pikiran",
 }
 
 
@@ -36,11 +41,9 @@ def qr_image(url: str) -> io.BytesIO:
 
 
 def mechanic_label(mechanic: str) -> str:
-    """Nama mekanik + penanda bila mekanik itu belum dikonfirmasi PM."""
+    """Ikon + nama mekanik."""
     icon = MECHANIC_ICON.get(mechanic, "🎲")
-    if mechanic in config.ASSUMED_MECHANICS:
-        return f"{icon} {mechanic} (belum dikonfirmasi PM)"
-    return f"{icon} {mechanic}"
+    return f"{icon} {MECHANIC_NAME.get(mechanic, mechanic)}"
 
 
 def game_card(card: GameCard, show_rules: bool = False) -> None:
@@ -57,8 +60,6 @@ def game_card(card: GameCard, show_rules: bool = False) -> None:
             bits.append("belum diberi skor ranking")
         st.caption(" · ".join(bits))
         st.write(card.description)
-        if card.mechanic in config.ASSUMED_MECHANICS:
-            st.caption("⚠️ Mekanik ini belum dikonfirmasi PM (tidak disebut Project Plan).")
         if show_rules and card.rules:
             for rule in card.rules:
                 st.markdown(f"- {rule}")
@@ -129,7 +130,8 @@ def scoreboard(players: Iterable[PlayerView], title: str = "Papan skor",
 def timer(view: RoomView) -> None:
     if view.deadline is None:
         return
-    total = view.seconds_per_round if view.phase.value in ("answer",) else max(view.seconds_left, 1)
+    total = (view.step_seconds or view.seconds_per_round) if view.phase.value == "answer" \
+        else max(view.seconds_left, 1)
     fraction = min(1.0, max(0.0, view.seconds_left / max(1, total)))
     st.progress(fraction, text=f"⏱ {fmt_clock(view.seconds_left)}")
 
@@ -169,6 +171,45 @@ def question_block(view: RoomView, show_answer: bool = False, key: str = "q") ->
                 st.caption(result.note)
 
 
+def panel_block(panel) -> None:
+    """Judul + baris info panel peserta (game library versi solo)."""
+    with st.container(border=True):
+        if panel.title:
+            st.markdown(f"### {panel.title}")
+        for line in panel.lines:
+            if line:
+                st.markdown(line)
+
+
+def board_block(view: RoomView) -> None:
+    """Layar host untuk game library versi solo."""
+    board = view.board
+    if board is None:
+        return
+    with st.container(border=True):
+        if board.title:
+            st.markdown(f"### {board.title}")
+        for line in board.lines:
+            st.markdown(f"- {line}")
+
+
+def result_block(view: RoomView) -> None:
+    """Pembahasan ronde untuk game tanpa pilihan ganda."""
+    result = view.last_result
+    if result is None:
+        return
+    with st.container(border=True):
+        if result.note:
+            st.markdown(f"### {result.note}")
+        for line in result.lines:
+            st.markdown(f"- {line}")
+
+
+def team_scores(view: RoomView) -> None:
+    if view.has_teams and view.team_totals:
+        st.markdown(" · ".join(f"**{name}** {total:g}" for name, total in view.team_totals))
+
+
 def chip(text: str) -> str:
     return f"`{text}`"
 
@@ -183,4 +224,5 @@ def role_hint(mechanic: str) -> str:
 
 __all__ = ["MECHANIC_ICON", "fmt_clock", "qr_image", "game_card", "mechanic_label", "share_links",
            "missing_part_card", "missing_part_note", "player_roster", "scoreboard", "timer",
-           "phase_bar", "question_block", "chip", "role_hint", "config"]
+           "phase_bar", "question_block", "panel_block", "board_block", "result_block", "team_scores",
+           "chip", "role_hint", "config", "MECHANIC_NAME"]

@@ -133,14 +133,23 @@ def test_soal_tanpa_llm_pakai_isian_dari_materi():
 # ------------------------------------------------------------------ konten game
 def test_konten_undercover_divalidasi_dan_cadangan_bank():
     batch = ItemBatch(items=[
-        ItemLLM(prompt="Kata mana?", options=["Teh", "Kopi", "Susu", "Jus"], answer_index=1, secret="Teh"),
-        ItemLLM(prompt="Kata mana?", options=["A", "B", "C", "D"], answer_index=1, secret="Z"),
+        ItemLLM(prompt="Undercover", options=["Teh", "Kopi"], answer_index=1),
+        ItemLLM(prompt="Undercover", options=["A", "B", "C", "D"], answer_index=1),  # bukan 2 kata
     ])
     chain = GameContentChain(FakeRouter([batch]))
     qs = chain.generate("undercover", 4, "kantin")
     assert len(qs) == 4
-    assert qs[0].secret == "Teh" and chain.last_report["llm"] == 1 and chain.last_report["bank"] == 3
-    assert all(q.secret in q.options for q in qs)
+    assert qs[0].options == ("Teh", "Kopi") and chain.last_report["llm"] == 1 and chain.last_report["bank"] == 3
+    assert all(len(q.options) == 2 for q in qs)
+
+
+def test_konten_gelombang_dan_frekuensi_dinormalisasi():
+    batch = ItemBatch(items=[ItemLLM(prompt="x", options=["Dingin", "Panas"], answer_index=0)])
+    q = GameContentChain(FakeRouter([batch])).generate("gelombang_pikiran", 3)[0]
+    assert q.prompt == "Dingin ↔ Panas"
+    batch = ItemBatch(items=[ItemLLM(prompt="Sebut 1 jajanan pasar", options=["Klepon", "Onde"], answer_index=0)])
+    q = GameContentChain(FakeRouter([batch])).generate("satu_frekuensi", 3)[0]
+    assert q.prompt == "Sebut 1 jajanan pasar" and q.options == ("jawaban bebas", "diketik di HP")
 
 
 def test_konten_tanpa_llm_dari_bank():
@@ -150,8 +159,8 @@ def test_konten_tanpa_llm_dari_bank():
 
 # ------------------------------------------------------------------ desainer
 def test_desainer_memperbaiki_sekali_sampai_lolos_aturan_kunci():
-    bad = DesainGame(title="Rebutan", mechanic="speed", description="d", rules=["a", "b"])
-    good = DesainGame(title="Rebutan Sirah", mechanic="speed", description="d",
+    bad = DesainGame(title="Rebutan", mechanic="kuis", description="d", rules=["a", "b"])
+    good = DesainGame(title="Rebutan Sirah", mechanic="kuis", description="d",
                       rules=["Host membacakan tema.", "Peserta menjawab di HP.", "Cepat dapat bonus.",
                              "Skor diumumkan host."])
     router = FakeRouter([bad, good])
@@ -164,7 +173,8 @@ def test_desainer_tanpa_llm_template_lolos_aturan_kunci():
     for idea in ("game tim lawan tim", "ada penyusup rahasia", "siapa salah gugur", "kuis biasa"):
         card = CustomGameChain(LLMRouter({})).design(idea)
         assert validate_custom_game(card) == [], idea
-    assert offline.template_custom_game("ada penyusup").mechanic == "sabotage"
+    assert offline.template_custom_game("ada penyusup").mechanic == "undercover"
+    assert offline.template_custom_game("rebutan cepat").mechanic == "kuis"
 
 
 # ------------------------------------------------------------------ agent
@@ -252,3 +262,41 @@ def test_agent_langchain_menjalankan_tool_sampai_room_siap(services, monkeypatch
     assert reply.text.startswith("Undercover siap")
     assert reply.room_spec.game.game_id == "undercover" and reply.room_spec.rounds == 5
     assert reply.room_spec.max_players == 10
+
+
+# ------------------------------------------------------------------ guardrail (sama dengan solo)
+def test_guardrail_topik_di_luar_game_tidak_membuat_room(services):
+    reply = services.agent.reply("buatin kode python buat scraping dong", [], "", None)
+    assert reply.room_spec is None and "cuma bisa bantu urusan game" in reply.text
+    reply = services.agent.reply("halo", [], "", None)
+    assert reply.room_spec is None and reply.tool_calls == ["guardrail"]
+
+
+def test_guardrail_kuota_pesan_ai_per_jam():
+    from agent import guardrails
+    log: list[float] = []
+    for i in range(guardrails.AI_MSGS_PER_HOUR):
+        assert guardrails.session_limited(log, now=1000.0 + i) == ""
+    assert "per jam" in guardrails.session_limited(log, now=1100.0)
+    assert guardrails.session_limited(log, now=1000.0 + 3700) == ""  # jendela 1 jam bergeser
+
+
+def test_guardrail_kuota_habis_pakai_planner_cadangan():
+    from agent.game_master import GameMaster
+    from agent import guardrails
+
+    class _Router(FakeRouter):
+        def chat_models(self, temperature=0.3):
+            return [("x", object())]
+
+    gm = GameMaster(_Router([]))
+    log = [0.0] * guardrails.AI_MSGS_PER_HOUR
+    import time as _t
+    log[:] = [_t.time()] * guardrails.AI_MSGS_PER_HOUR
+    reply = gm.reply("kajian 12 orang 20 menit", [], "", None, ai_log=log)
+    assert reply.offline and "Mode hemat" in reply.text
+
+
+def test_guardrail_pesan_dipotong():
+    from agent import guardrails
+    assert len(guardrails.clip("a" * 5000)) == guardrails.MAX_CHAT_CHARS

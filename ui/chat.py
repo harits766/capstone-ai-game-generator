@@ -108,13 +108,17 @@ def render(services) -> None:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
-    message = st.chat_input("Contoh: kajian 20 orang, 25 menit, materi di dokumen")
+    message = st.chat_input("Contoh: kajian 20 orang, 25 menit, materi di dokumen", max_chars=1000)
     if message:
         history.append({"role": "user", "content": message})
         with st.chat_message("user"):
             st.markdown(message)
         try:
-            reply = services.agent.reply(message, history, document_text, profile)
+            try:
+                reply = services.agent.reply(message, history, document_text, profile,
+                                             ai_log=st.session_state.setdefault("ai-log", []))
+            except TypeError:  # adapter lama tanpa kuota per sesi
+                reply = services.agent.reply(message, history, document_text, profile)
         except PartUnavailable as exc:
             C.missing_part_card(exc.missing, what="Game Master")
             return

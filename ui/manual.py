@@ -66,8 +66,12 @@ def _questions_from_document(services, rounds: int) -> list[Question]:
         return []
 
 
-def _preview(questions: list[Question]) -> None:
+def _preview(questions: list[Question], mechanic: str = "") -> None:
     if not questions:
+        return
+    if mechanic in game_content.LINE_FORMAT:
+        with st.expander(f"Lihat {len(questions)} item yang akan dipakai"):
+            st.code(game_content.to_lines(mechanic, questions), language=None)
         return
     with st.expander(f"Lihat {len(questions)} soal yang akan dipakai"):
         for i, q in enumerate(questions, start=1):
@@ -91,9 +95,7 @@ def _pick_game(services):
     def label(i: int) -> str:
         card = games[i]
         icon = C.MECHANIC_ICON.get(card.mechanic, "🎲")
-        suffix = (" · belum dikonfirmasi PM"
-                  if card.mechanic in config.ASSUMED_MECHANICS else "")
-        return f"{icon} {card.title} · {card.mechanic}{suffix}"
+        return f"{icon} {card.title} · {card.mechanic}"
 
     index = st.selectbox(
         "Game / mekanik", options=list(range(len(games))), key="manual-game",
@@ -153,25 +155,19 @@ def _pick_library() -> game_library.LibraryGame | None:
     return choice
 
 
-_BANK_HELP = {
-    "tabu": "Opsi = kata rahasia + pengecoh, nomor = kata rahasia, #kata terlarang.",
-    "frekuensi": "Pertanyaan pendapat; tidak ada jawaban benar (nomor bebas, isi 1).",
-    "undercover": "Opsi = kata warga + kata penyusup + pengecoh, nomor = kata PENYUSUP, #kata WARGA.",
-    "gelombang": "Soal = spektrum, opsi = posisi berurutan kiri ke kanan, nomor = target, #contoh petunjuk.",
-}
+_ITEM_NAME = {"kuis": "soal", "tabu": "kartu", "frekuensi": "pertanyaan",
+              "undercover": "pasang kata", "gelombang": "spektrum"}
 
 
 def _content_bank_button(library_game, rounds: int) -> None:
-    """Game library selain Kuis Kilat main dengan kata/pertanyaan khusus dari bank konten."""
-    if library_game is None or not library_game.uses_content_bank:
+    """Isi konten dari bank bawaan (sama dengan bank versi solo)."""
+    if library_game is None or not game_content.available(library_game.game_id):
         return
-    st.caption(f"Format {library_game.name}: {_BANK_HELP.get(library_game.mechanic, '')}")
-    if not game_content.available(library_game.game_id):
-        return
-    if st.button(f"Isi dari bank konten {library_game.name} ({rounds} ronde acak)",
+    item = _ITEM_NAME.get(library_game.mechanic, "item")
+    if st.button(f"Isi dari bank {library_game.name} ({rounds} {item} acak)",
                  key="manual-fill-bank"):
         picked = game_content.sample(library_game.game_id, rounds)
-        st.session_state["manual-questions-text"] = game_content.to_manual_text(picked)
+        st.session_state["manual-questions-text"] = game_content.to_lines(library_game.mechanic, picked)
 
 
 def render(services) -> None:
@@ -181,11 +177,6 @@ def render(services) -> None:
     library_game = _pick_library()
     game = library_game.to_card() if library_game is not None else _pick_game(services)
     st.caption(game.description)
-    if game.mechanic in config.ASSUMED_MECHANICS:
-        st.warning(
-            f"Mekanik `{game.mechanic}` adalah usulan App Developer, belum dikonfirmasi PM. "
-            "Project Plan hanya menamai kuis, survival, dan kubu."
-        )
     with st.expander("Aturan main mekanik ini"):
         for rule in game.rules:
             st.markdown(f"- {rule}")
@@ -196,7 +187,9 @@ def render(services) -> None:
 
     title = st.text_input("Nama sesi (opsional)", key="manual-title", max_chars=60,
                           placeholder=game.title)
-    rounds = st.slider("Jumlah ronde", config.MIN_ROUNDS, config.MAX_ROUNDS, 3, key="manual-rounds")
+    item = _ITEM_NAME.get(game.mechanic, "ronde")
+    rounds = st.slider(f"Jumlah {item}" + (" (1 giliran ±5 kartu)" if game.mechanic == "tabu" else ""),
+                       config.MIN_ROUNDS, config.MAX_ROUNDS, 3, key="manual-rounds")
     seconds = st.slider("Detik per ronde", config.MIN_SECONDS_PER_ROUND,
                         config.MAX_SECONDS_PER_ROUND, 20, key="manual-seconds")
     max_players = st.slider("Maks peserta", config.MIN_PLAYERS, config.MAX_PLAYERS,
@@ -219,12 +212,17 @@ def render(services) -> None:
         _content_bank_button(library_game, rounds)
         if st.button("Isi soal contoh (DUMMY, hanya untuk uji alur)", key="manual-fill-sample"):
             st.session_state["manual-questions-text"] = specs.sample_questions_text()
+        line_format = game_content.LINE_FORMAT.get(game.mechanic)
         raw = st.text_area(
-            "Satu soal per baris: Soal? | opsi 1 | opsi 2 | opsi 3 | opsi 4 | nomor jawaban "
-            "| #info rahasia (opsional)",
-            key="manual-questions-text", height=180, placeholder=_PLACEHOLDER,
+            f"Satu item per baris: {line_format}" if line_format else
+            "Satu soal per baris: Soal? | opsi 1 | opsi 2 | opsi 3 | opsi 4 | nomor jawaban",
+            key="manual-questions-text", height=180,
+            placeholder="" if line_format else _PLACEHOLDER,
         )
-        questions, errors = specs.parse_manual_questions(raw)
+        if line_format:
+            questions, errors = game_content.parse_lines(game.mechanic, raw)
+        else:
+            questions, errors = specs.parse_manual_questions(raw)
         for err in errors:
             st.error(err)
         if not raw.strip():
@@ -233,7 +231,7 @@ def render(services) -> None:
                 "pilihan di kolom terakhir."
             )
 
-    _preview(questions)
+    _preview(questions, game.mechanic)
 
     problems = []
     if len(questions) < config.MIN_ROUNDS:

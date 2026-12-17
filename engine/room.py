@@ -55,11 +55,12 @@ class RoundResult:
     counts: list[int]
     deltas: dict[str, int]
     eliminated: list[str] = field(default_factory=list)
-    saboteur_id: str | None = None
     note: str = ""
     # Pilihan yang ditandai ✅ saat pembahasan. None = answer_index soal.
     # Satu Frekuensi memakai pilihan mayoritas karena tidak ada jawaban benar.
     reveal_index: int | None = None
+    # Rincian pembahasan untuk game tanpa pilihan ganda (tebakan, voting, log kartu).
+    lines: tuple[str, ...] = ()
 
     @property
     def correct_count(self) -> int:
@@ -68,6 +69,38 @@ class RoundResult:
     @property
     def highlight_index(self) -> int:
         return self.question.answer_index if self.reveal_index is None else self.reveal_index
+
+
+@dataclass(frozen=True)
+class Panel:
+    """Tampilan HP satu peserta untuk game yang inputnya bukan pilihan ganda.
+
+    kind: text | slider | vote | direction | actions | wait.
+    options: pasangan (nilai, label) untuk vote/direction/actions.
+    arg: dikirim balik bersama aksi (mis. nomor kartu Tabu) supaya ketukan ganda tidak dobel.
+    """
+
+    kind: str
+    title: str = ""
+    lines: tuple[str, ...] = ()
+    options: tuple[tuple[str, str], ...] = ()
+    done: bool = False
+    value: Any = None
+    arg: int | None = None
+
+
+@dataclass(frozen=True)
+class Board:
+    """Tampilan host (layar laptop) untuk game yang inputnya bukan pilihan ganda."""
+
+    title: str = ""
+    lines: tuple[str, ...] = ()
+    # Aksi host yang tersedia sekarang: (aksi, label). Aksi "merge" memakai merge_options.
+    actions: tuple[tuple[str, str], ...] = ()
+    merge_options: tuple[tuple[str, str], ...] = ()
+
+
+INPUT_KINDS = ("text", "slider", "vote", "direction")
 
 
 class Room:
@@ -87,7 +120,11 @@ class Room:
         self.players: dict[str, Player] = {}
         self.answers: dict[str, int] = {}
         self.answer_times: dict[str, float] = {}
-        self.saboteur_id: str | None = None
+        # Input non-pilihan-ganda (teks, slider, voting) untuk langkah berjalan.
+        self.inputs: dict[str, Any] = {}
+        # Langkah di dalam fase ANSWER (mis. Gelombang Pikiran: clue -> tebak -> curi).
+        self.step = ""
+        self.step_seconds = spec.seconds_per_round
         # Pesan rahasia per peserta untuk ronde berjalan (peran pemandu/penyusup).
         self.notes: dict[str, str] = {}
         self.results: list[RoundResult] = []
@@ -101,14 +138,14 @@ class Room:
     # ------------------------------------------------------------- helpers
     @property
     def total_rounds(self) -> int:
-        return self.spec.rounds
+        return self.mechanic.total_rounds(self)
 
     @property
     def game_title(self) -> str:
         return self.spec.title or self.spec.game.title
 
     def question(self) -> Question:
-        return self.spec.questions[self.round_no - 1]
+        return self.mechanic.question(self)
 
     def alive_players(self) -> list[Player]:
         return [p for p in self.players.values() if p.alive]
@@ -167,7 +204,9 @@ class Room:
         self.answers = {}
         self.answer_times = {}
         self.notes = {}
+        self.inputs = {}
         self.mechanic.prepare_round(self)
+        self.step = self.mechanic.first_step(self)
         self.deadline = now + config.QUESTION_READ_SECONDS
 
     def _check_version(self, expected_version: int | None) -> None:
@@ -230,9 +269,10 @@ class Room:
         elif self.phase is Phase.BRIEF:
             self._go(Phase.QUESTION, now, config.QUESTION_READ_SECONDS)
         elif self.phase is Phase.QUESTION:
-            self._go(Phase.ANSWER, now, self.spec.seconds_per_round)
+            self.step_seconds = self.mechanic.answer_seconds(self)
+            self._go(Phase.ANSWER, now, self.step_seconds)
         elif self.phase is Phase.ANSWER:
-            self._advance_from_answer(now)
+            self._finish_step(now)
         elif self.phase is Phase.REVEAL:
             self._go(Phase.SCORE, now, config.SCORE_SECONDS)
         elif self.phase is Phase.SCORE:
@@ -245,6 +285,64 @@ class Room:
             return
         if forced:
             self._touch(now)
+
+    # ------------------------------------------------ input non-pilihan-ganda
+    def can_input(self, player_id: str, now: float) -> bool:
+        if self.phase is not Phase.ANSWER:
+            return False
+        if self.deadline is not None and now > self.deadline + 2:
+            return False
+        player = self.players.get(player_id)
+        if player is None or not player.alive:
+            return False
+        if self.mechanic.input_kind(self, player) not in INPUT_KINDS:
+            return False
+        return player_id not in self.inputs or self.mechanic.allow_change(self)
+
+    def send_input(self, player_id: str, value: Any, now: float) -> None:
+        """Kirim jawaban teks / nilai slider / pilihan voting untuk langkah berjalan."""
+        if not self.can_input(player_id, now):
+            raise ValidationError("Input tidak bisa dikirim sekarang.")
+        player = self.players[player_id]
+        self.inputs[player_id] = self.mechanic.accept(self, player, value)
+        self.answer_times[player_id] = now
+        self._touch(now)
+        if self.mechanic.step_done(self):
+            self._finish_step(now)
+
+    def act(self, player_id: str, action: str, now: float, arg: int | None = None) -> None:
+        """Aksi instan peserta (Tabu Kilat: BENER / SKIP / BUZZ)."""
+        if self.phase is not Phase.ANSWER:
+            raise ValidationError("Aksi tidak bisa dilakukan sekarang.")
+        player = self.players.get(player_id)
+        if player is None:
+            raise ValidationError("Peserta tidak ditemukan.")
+        self.mechanic.act(self, player, action, now, arg)
+        self._touch(now)
+
+    def host_act(self, action: str, payload: Any, now: float,
+                 expected_version: int | None = None) -> None:
+        """Aksi host khusus game (gabung jawaban Satu Frekuensi, vonis tebakan Mr. White)."""
+        self._check_version(expected_version)
+        if self.phase is not Phase.ANSWER:
+            raise ValidationError("Aksi host tidak tersedia di fase ini.")
+        if self.mechanic.host_act(self, action, payload, now):
+            self._finish_step(now)
+        self._touch(now)
+
+    def _finish_step(self, now: float) -> None:
+        """Akhiri langkah berjalan: lanjut ke langkah berikutnya atau ke pembahasan."""
+        nxt = self.mechanic.next_step(self, now)
+        if nxt is None:
+            self._advance_from_answer(now)
+            return
+        self.step, seconds = nxt
+        self.inputs = {}
+        self.answer_times = {}
+        self.step_seconds = seconds
+        self.deadline = now + seconds
+        self.version += 1
+        self._touch(now)
 
     def _advance_from_answer(self, now: float) -> None:
         result = self.mechanic.score_round(self)

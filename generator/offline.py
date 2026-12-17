@@ -65,10 +65,13 @@ def cloze_questions(text: str, n: int, topic: str = "", seed: int | None = 7) ->
 
 
 _MECHANIC_WORDS = {
+    "undercover": ("penyusup", "mata-mata", "pengkhianat", "bohong", "rahasia", "undercover", "detektif"),
+    "tabu": ("jelasin", "menjelaskan", "tebak kata", "tabu", "terlarang", "charades"),
+    "gelombang": ("spektrum", "skala", "slider", "cenayang", "telepati", "posisi"),
+    "frekuensi": ("kompak", "sama", "mayoritas", "satu frekuensi", "sehati", "survei"),
+    "kuis": ("cepat", "kilat", "balapan", "speed", "rebutan", "kuis"),
     "survival": ("gugur", "bertahan", "eliminasi", "survival", "terakhir"),
     "kubu": ("tim", "kubu", "kelompok", "regu", "lawan"),
-    "sabotage": ("penyusup", "mata-mata", "pengkhianat", "bohong", "rahasia"),
-    "speed": ("cepat", "kilat", "balapan", "speed", "rebutan"),
 }
 
 

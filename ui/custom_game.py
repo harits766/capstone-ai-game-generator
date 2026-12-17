@@ -2,7 +2,8 @@
 
 Perancang otomatis dari ide bebas adalah bagian GenAI. Selama belum ada,
 host bisa mengisi slot custom secara manual; validasi aturan kunci (4-7 aturan,
-peran host + peserta, mekanik dari 5 mekanik engine) tetap dijalankan app.
+peran host + peserta, game dasar dari mekanik engine, aturan pendek tanpa kode/link)
+tetap dijalankan app. Seperti versi solo, game dasar boleh salah satu dari 5 game library.
 """
 from __future__ import annotations
 
@@ -22,23 +23,18 @@ def _slug(text: str) -> str:
 
 
 def _mechanic_options() -> list[str]:
-    confirmed = [m for m in config.MECHANICS if m not in config.ASSUMED_MECHANICS]
-    return confirmed + list(config.ASSUMED_MECHANICS)
+    """5 game library dulu (seperti versi solo), lalu mekanik umum quiz/survival/kubu."""
+    return list(config.LIBRARY_MECHANICS) + list(config.MECHANICS)
 
 
 def _form(draft: GameCard | None) -> None:
     options = _mechanic_options()
     default = options.index(draft.mechanic) if draft is not None else 0
     mechanic = st.selectbox(
-        "Mekanik engine", options=options, key="custom-mechanic", index=default,
+        "Game dasar", options=options, key="custom-mechanic", index=default,
         format_func=C.mechanic_label,
     )
-    if mechanic in config.ASSUMED_MECHANICS:
-        st.warning(
-            f"Mekanik `{mechanic}` belum dikonfirmasi PM. Aturan kunci mewajibkan mekanik "
-            "dari 5 mekanik engine; dua di antaranya masih usulan App Developer."
-        )
-    title = st.text_input("Judul game", key="custom-title", max_chars=60,
+    title = st.text_input("Judul game", key="custom-title", max_chars=config.CUSTOM_GAME_MAX_TITLE_CHARS,
                           value=draft.title if draft else "")
     description = st.text_input("Deskripsi singkat", key="custom-desc", max_chars=200,
                                 value=draft.description if draft else "")

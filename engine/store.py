@@ -13,7 +13,7 @@ from typing import Any, Callable
 
 from core import config
 from core.contracts import Question, RoomSpec, ValidationError
-from engine.room import Phase, Room, RoundResult
+from engine.room import Board, Panel, Phase, Room, RoundResult
 
 FINISHED_RETENTION_SECONDS = 10 * 60
 
@@ -53,13 +53,19 @@ class RoomView:
     alive_count: int = 0
     team_totals: list[tuple[str, float]] = field(default_factory=list)
     last_result: RoundResult | None = None
-    saboteur_id: str | None = None
     # Peran rahasia ronde ini: pesan per peserta dan peserta yang tidak menjawab
     # (pemandu Tabu Kilat/Gelombang Pikiran, penyusup Undercover).
     notes: dict[str, str] = field(default_factory=dict)
     spectators: tuple[str, ...] = ()
     rules: tuple[str, ...] = ()
     is_finished: bool = False
+    # Game library versi solo: input teks/slider/voting/tombol per peserta + layar host.
+    uses_choices: bool = True
+    has_teams: bool = False
+    step: str = ""
+    step_seconds: int = 0
+    panels: dict[str, Panel] = field(default_factory=dict)
+    board: Board | None = None
 
 
 class RoomStore:
@@ -156,13 +162,29 @@ class RoomStore:
             alive_count=len(room.alive_players()),
             team_totals=room.team_leaderboard(),
             last_result=room.results[-1] if room.results else None,
-            saboteur_id=room.saboteur_id,
             notes=dict(room.notes) if q is not None else {},
             spectators=tuple(p.id for p in room.alive_players()
                              if q is not None and not room.mechanic.can_submit(room, p)),
             rules=tuple(room.spec.game.rules),
             is_finished=room.phase is Phase.FINAL,
+            uses_choices=room.mechanic.uses_choices,
+            has_teams=room.mechanic.has_teams,
+            step=room.step,
+            step_seconds=room.step_seconds,
+            panels=self._panels(room, q),
+            board=room.mechanic.board(room) if q is not None and not room.mechanic.uses_choices else None,
         )
+
+    @staticmethod
+    def _panels(room: Room, q: Question | None) -> dict[str, Panel]:
+        if q is None or room.mechanic.uses_choices or room.phase not in (Phase.QUESTION, Phase.ANSWER):
+            return {}
+        out: dict[str, Panel] = {}
+        for p in room.players.values():
+            panel = room.mechanic.panel(room, p)
+            if panel is not None:
+                out[p.id] = panel
+        return out
 
     # --------------------------------------------------------------- actions
     def join(self, code: str, name: str, now: float | None = None) -> tuple[RoomView, str]:
@@ -205,6 +227,32 @@ class RoomStore:
         with self._lock:
             room = self._get(code)
             room.submit(player_id, option_index, now)
+            return self._snapshot(room, now)
+
+    def send(self, code: str, player_id: str, value: Any, now: float | None = None) -> RoomView:
+        """Input teks / slider / voting / arah untuk game library versi solo."""
+        now = self._now(now)
+        with self._lock:
+            room = self._get(code)
+            room.send_input(player_id, value, now)
+            return self._snapshot(room, now)
+
+    def act(self, code: str, player_id: str, action: str, arg: int | None = None,
+            now: float | None = None) -> RoomView:
+        """Tombol instan peserta (Tabu Kilat: BENER / SKIP / BUZZ)."""
+        now = self._now(now)
+        with self._lock:
+            room = self._get(code)
+            room.act(player_id, action, now, arg)
+            return self._snapshot(room, now)
+
+    def host_act(self, code: str, host_token: str, action: str, payload: Any = None,
+                 version: int | None = None, now: float | None = None) -> RoomView:
+        now = self._now(now)
+        with self._lock:
+            room = self._get(code)
+            self._require_host(room, host_token)
+            room.host_act(action, payload, now, version)
             return self._snapshot(room, now)
 
     def set_connected(self, code: str, player_id: str, connected: bool) -> None:

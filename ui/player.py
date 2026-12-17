@@ -70,24 +70,30 @@ def _body(store: RoomStore, code: str, pid: str | None) -> None:
         for rule in view.rules:
             st.markdown(f"- {rule}")
         st.caption(f"{view.total_rounds} ronde · {view.seconds_per_round} detik per ronde")
+    elif view.phase == Phase.QUESTION and not view.uses_choices:
+        _panel(store, code, view, pid)
     elif view.phase == Phase.QUESTION:
         _secret_note(view, pid)
         C.question_block(view, show_answer=False)
         st.caption("Jawaban dibuka sebentar lagi...")
+    elif view.phase == Phase.ANSWER and not view.uses_choices:
+        _panel(store, code, view, pid)
     elif view.phase == Phase.ANSWER:
         _answer(store, code, view, me, pid)
     elif view.phase == Phase.REVEAL:
-        C.question_block(view, show_answer=True)
+        if view.uses_choices:
+            C.question_block(view, show_answer=True)
+        else:
+            C.result_block(view)
         result = view.last_result
         if result is not None:
             delta = result.deltas.get(pid, 0)
             st.success(f"+{delta} poin ronde ini") if delta else st.warning("0 poin ronde ini")
             if not me.alive:
                 st.error("Kamu gugur di ronde ini.")
-            if result.saboteur_id and result.saboteur_id == pid:
-                st.info("Kamu penyusup ronde ini.")
     elif view.phase == Phase.SCORE:
-        C.scoreboard(view.players[:3], title="Puncak sementara", show_team=view.mechanic == "kubu")
+        C.scoreboard(view.players[:3], title="Puncak sementara", show_team=view.has_teams)
+        C.team_scores(view)
         st.caption(f"Ronde {view.round_no}/{view.total_rounds} selesai · "
                    f"{len(view.players)} peserta")
     elif view.phase == Phase.FINAL:
@@ -111,16 +117,10 @@ def _answer(store: RoomStore, code: str, view: RoomView, me: PlayerView, pid: st
     if q is None:
         return
     _secret_note(view, pid)
-    if pid in view.spectators and view.saboteur_id != pid:
+    if pid in view.spectators:
         st.caption("Kamu tidak menjawab ronde ini. Bantu kubumu secara lisan sampai timer habis.")
         st.caption(f"{view.answered_count}/{view.alive_count - len(view.spectators)} "
                    "peserta sudah menjawab")
-        return
-    if view.saboteur_id == pid:
-        st.warning(f"🕵️ Kamu penyusup ronde ini. Jawaban benar: **{q.answer}**. "
-                   "Jangan tekan apa pun, cukup menyesatkan peserta lain secara lisan.")
-        C.question_block(view, show_answer=True)
-        st.caption("Penyusup tidak mengirim jawaban. Poin didapat bila mayoritas peserta lain salah.")
         return
     if me.answered:
         st.success("Jawaban terkirim. Tunggu peserta lain atau timer habis.")
@@ -136,6 +136,61 @@ def _answer(store: RoomStore, code: str, view: RoomView, me: PlayerView, pid: st
                 st.warning(str(exc))
             st.rerun()
     st.caption(f"{view.answered_count}/{view.alive_count} peserta sudah menjawab")
+
+
+def _send(store: RoomStore, code: str, pid: str, value) -> None:
+    try:
+        store.send(code, pid, value)
+    except ValidationError as exc:
+        st.warning(str(exc))
+    st.rerun()
+
+
+def _panel(store: RoomStore, code: str, view: RoomView, pid: str) -> None:
+    """Tampilan HP game library versi solo: teks, slider, voting, arah, tombol aksi."""
+    panel = view.panels.get(pid)
+    if panel is None:
+        st.info("Tunggu sebentar...")
+        return
+    C.panel_block(panel)
+    key = f"{code}-{view.round_no}-{view.step}"
+    if panel.kind == "wait" or view.phase != Phase.ANSWER:
+        return
+    if panel.kind == "text":
+        if panel.done:
+            return
+        with st.form(f"text-{key}", clear_on_submit=True, border=False):
+            value = st.text_input("Jawaban", key=f"txt-{key}", max_chars=60,
+                                  label_visibility="collapsed", placeholder="Ketik di sini...")
+            if st.form_submit_button("Kirim", type="primary", width="stretch"):
+                _send(store, code, pid, value)
+    elif panel.kind == "slider":
+        value = st.slider("Posisi", 0, 100, int(panel.value if panel.value is not None else 50),
+                          key=f"sl-{key}")
+        label = "🔒 Ubah tebakan" if panel.done else "🔒 Kunci tebakan"
+        if st.button(label, key=f"slb-{key}", type="primary", width="stretch"):
+            _send(store, code, pid, value)
+        if panel.done:
+            st.caption(f"Tebakan kamu: {panel.value}. Boleh digeser lagi sampai semua kunci.")
+    elif panel.kind in ("vote", "direction"):
+        if panel.done:
+            chosen = dict(panel.options).get(panel.value, panel.value)
+            st.success(f"Pilihan kamu: {chosen}. Tunggu yang lain...")
+            return
+        for value, label in panel.options:
+            if st.button(label, key=f"opt-{key}-{value}", width="stretch"):
+                _send(store, code, pid, value)
+    elif panel.kind == "actions":
+        cols = st.columns(len(panel.options))
+        for col, (action, label) in zip(cols, panel.options):
+            with col:
+                if st.button(label, key=f"act-{key}-{panel.arg}-{action}", width="stretch",
+                             type="primary" if action in ("ok", "buzz") else "secondary"):
+                    try:
+                        store.act(code, pid, action, arg=panel.arg)
+                    except ValidationError as exc:
+                        st.warning(str(exc))
+                    st.rerun()
 
 
 def render(store: RoomStore, code: str, pid: str | None) -> None:

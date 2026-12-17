@@ -91,7 +91,6 @@ def test_room_manual_memakai_mekanik_engine_default_kuis(host_app):
     _, code, _ = host_app
     view = state.get_store().view(code)
     assert view.mechanic == "quiz"
-    assert view.mechanic not in config.ASSUMED_MECHANICS
     assert view.total_rounds == 3
     assert view.question is None  # belum mulai
 

@@ -17,7 +17,7 @@ def test_semua_game_library_playable_dan_memakai_timer_katalog():
     assert all(g.playable for g in games.values())
     assert games["kuis_kilat"].default_seconds == 15
     card = games["kuis_kilat"].to_card()
-    assert card.mechanic in config.MECHANICS
+    assert card.mechanic == "kuis" and card.mechanic in config.LIBRARY_MECHANICS
     assert not games["kuis_kilat"].uses_content_bank
     for gid in ("tabu_kilat", "satu_frekuensi", "undercover", "gelombang_pikiran"):
         card = games[gid].to_card()

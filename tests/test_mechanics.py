@@ -84,45 +84,10 @@ def test_kubu_membagi_dua_tim_dan_skor_tim(store, clock):
     assert all(total == 100.0 for _, total in view.team_totals)
 
 
-def test_speed_bonus_untuk_yang_cepat(store, clock):
-    room, ids = _start(store, clock, mechanic="speed", n_players=3, seconds=20)
-    view = _to_answer(store, clock, room.code, room.host_token)
-    q = view.question
-    store.submit(room.code, ids[0], q.answer_index, now=clock())
-    clock.advance(5)
-    store.submit(room.code, ids[1], q.answer_index, now=clock())
-    store.submit(room.code, ids[2], (q.answer_index + 1) % 4, now=clock())
-    view = store.view(room.code, now=clock())
-    scores = {p.id: p.score for p in view.players}
-    assert scores[ids[0]] > scores[ids[1]] > 0
-    assert scores[ids[2]] == 0
-
-
-def test_sabotage_butuh_3_peserta(store, clock):
-    room = store.create_room(make_spec("sabotage"), now=clock())
-    store.join(room.code, "A", now=clock())
-    store.join(room.code, "B", now=clock())
-    with pytest.raises(ValidationError):
-        store.start(room.code, room.host_token, now=clock())
-
-
-def test_sabotage_penyusup_dapat_poin_bila_mayoritas_salah(store, clock):
-    room, ids = _start(store, clock, mechanic="sabotage", n_players=4)
-    view = _to_answer(store, clock, room.code, room.host_token)
-    sab = view.saboteur_id
-    assert sab in ids
-    for pid in ids:
-        if pid != sab:
-            _answer(store, clock, room.code, pid, view.question, correct=False)
-    # penyusup tidak bisa submit, jadi tunggu host menutup jawaban
-    store.advance(room.code, room.host_token, now=clock())
-    view = store.view(room.code, now=clock())
-    assert {p.id: p.score for p in view.players}[sab] == config.SABOTEUR_POINTS
-
-
 def test_registry_mekanik_lengkap():
-    assert set(config.MECHANICS) == {"quiz", "survival", "kubu", "sabotage", "speed"}
-    for name in config.MECHANICS:
+    assert set(config.MECHANICS) == {"quiz", "survival", "kubu"}
+    assert "sabotage" not in config.ALL_MECHANICS and "speed" not in config.ALL_MECHANICS
+    for name in config.ALL_MECHANICS:
         assert build_mechanic(name).name == name
     with pytest.raises(ValueError):
         build_mechanic("tidak-ada")

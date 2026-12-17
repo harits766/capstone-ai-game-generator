@@ -15,11 +15,12 @@ from core.contracts import GameCard
 CATALOG_PATH = Path(__file__).resolve().parent.parent / "data_engineering" / "catalog" / "games_catalog.json"
 
 # game_id katalog -> mekanik engine. Game yang tidak ada di sini hanya ditampilkan
-# dan belum bisa dibuka sebagai room. Kuis Kilat memakai mekanik umum "speed";
-# 4 game lain punya mekanik khusus (engine/mechanics/tabu.py, frekuensi.py,
-# undercover.py, gelombang.py) dan bank konten bawaan (engine/content/).
+# dan belum bisa dibuka sebagai room. Kelima game punya mekanik sendiri dengan
+# aturan yang sama seperti versi solo Sigmagenk Arena (engine/mechanics/kuis.py,
+# tabu.py, frekuensi.py, undercover.py, gelombang.py) dan bank konten bawaan
+# (engine/content/, diambil dari bank solo).
 PLAYABLE_MECHANIC = {
-    "kuis_kilat": "speed",
+    "kuis_kilat": "kuis",
     "tabu_kilat": "tabu",
     "satu_frekuensi": "frekuensi",
     "undercover": "undercover",
@@ -61,7 +62,7 @@ class LibraryGame:
     @property
     def uses_content_bank(self) -> bool:
         """True bila game butuh kata/pertanyaan khusus dari bank konten, bukan soal materi."""
-        return self.mechanic in config.LIBRARY_MECHANICS
+        return self.mechanic in config.LIBRARY_MECHANICS and self.mechanic != "kuis"
 
     def to_card(self) -> GameCard:
         if self.mechanic is None:
@@ -70,7 +71,7 @@ class LibraryGame:
 
         # Aturan room = aturan mekanik engine (itu yang benar-benar dijalankan);
         # cara main katalog tetap tampil di halaman Buat Manual.
-        rules = build_mechanic(self.mechanic).rules if self.uses_content_bank else self.how_to_play
+        rules = build_mechanic(self.mechanic).rules
         return GameCard(
             game_id=self.game_id,
             title=self.name,
