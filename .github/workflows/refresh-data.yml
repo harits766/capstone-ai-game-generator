@@ -1,12 +1,16 @@
 name: Refresh data mingguan (Data Engineer)
 
 # Tiap Senin narik Wikipedia Pageviews + Google Trends ID, jalanin ETL + fitur + validasi,
-# lalu buka Pull Request ke main berisi data baru. Ga push langsung ke main.
-# Workflow ini cuma ngumpulin & nyiapin data. Ga ada model, ranking, atau rekomendasi.
+# latih ulang model ML (models/artifacts) pakai data baru, lalu buka Pull Request ke main
+# dan langsung merge kalau validasi + tes lolos. Dulu PR-nya dibiarkan terbuka, jadi data
+# di main (dan di app) macet di minggu 2026-11-30 walau workflow-nya sukses.
 on:
   schedule:
     - cron: "0 1 * * 1"   # Senin 08:00 WIB
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/refresh-data.yml"]   # jalan sekali tiap workflow ini diubah
 
 permissions:
   contents: write
@@ -26,21 +30,28 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r data_engineering/requirements.txt
+      - run: pip install -r data_engineering/requirements.txt -r requirements.txt pytest
       - name: Tarik data + ETL + fitur + validasi
         run: python data_engineering/run_pipeline.py
-      - name: Buka PR data baru ke main
+      - name: Latih ulang model ML pakai data baru
+        run: python -m models.train
+      - name: Tes
+        run: python -m pytest -q
+      - name: Buka PR data baru ke main lalu merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data_engineering/data data_engineering/reports data_engineering/catalog/GAME_CATALOG.md
+          git add data_engineering/data data_engineering/reports data_engineering/catalog/GAME_CATALOG.md models/artifacts
           if git diff --cached --quiet; then echo "Ga ada data baru"; exit 0; fi
-          BR="data-refresh/$(date -u +%F)"
+          DAY="$(date -u +%F)"
+          BR="data-refresh/$DAY-${GITHUB_RUN_ID}"
           git checkout -b "$BR"
-          git commit -m "data: refresh mingguan $(date -u +%F)"
+          git commit -m "data: refresh mingguan $DAY + latih ulang model"
           git push -u origin "$BR"
-          gh pr create --base main --head "$BR" \
-            --title "data: refresh mingguan $(date -u +%F)" \
-            --body "Refresh otomatis Wikipedia Pageviews + Google Trends ID. Cek \`data_engineering/reports/validation_report.json\` sebelum merge."
+          URL=$(gh pr create --base main --head "$BR" \
+            --title "data: refresh mingguan $DAY" \
+            --body "Refresh otomatis Wikipedia Pageviews + Google Trends ID, model ML dilatih ulang. Validasi dan tes sudah lolos di workflow ini; cek \`data_engineering/reports/validation_report.json\`.")
+          echo "PR: $URL"
+          gh pr merge "$URL" --merge --delete-branch
