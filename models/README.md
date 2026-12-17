@@ -66,3 +66,17 @@ kecocokan  = rata-rata(pemain, durasi, jenis acara); pemain di luar batas → sk
   untuk sinyal ini baseline naif yang terpilih. Model tren efektif dari Wikipedia.
 - Wikipedia & BGG = minat global, bukan khusus Indonesia (lihat DATA_DICTIONARY).
 - Bobot skor adalah keputusan desain, bukan hasil latih; dicatat di `model_report.json`.
+
+## Retrain dari feedback pengguna
+
+- Sumber: `feedback.csv` di branch `data` (form akhir game di HP peserta + layar host).
+- Workflow mingguan mengambil file itu sebelum `python -m models.train`. Admin juga punya tombol
+  **Retrain sekarang** di halaman Feedback & Alert.
+- `models/feedback.py::train` melatih **model feedback** → `artifacts/feedback_model.json`:
+  - kepuasan per game = rata-rata (tepat−1)/4, (seru−1)/4, % mau main lagi;
+  - di-shrink ke rata-rata semua game (empirical Bayes, prior setara 10 feedback), jadi
+    2-3 rating ekstrem tidak bisa melempar ranking;
+  - game dipakai kalau feedback-nya ≥ 5, model aktif kalau total ≥ 10;
+  - korelasi Spearman skor model vs kepuasan dicatat (ranking ML sejalan dengan pengguna?).
+- Ranking: `skor = (1 − w) × skor model + w × kepuasan`, `w = 20% × n / (n + 20)`. Feedback live
+  dipakai kalau terbaca; kalau tidak, pakai model feedback hasil retrain.

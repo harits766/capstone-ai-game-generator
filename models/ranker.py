@@ -56,6 +56,10 @@ class LibraryRanker:
         self.feedback_source = None
         self._report = json.loads((self.dir / common.MODEL_REPORT.name)
                                   .read_text(encoding="utf-8"))
+        fb_path = self.dir / common.FEEDBACK_MODEL.name
+        # Model feedback hasil retrain (models.feedback.train); kosong bila belum pernah dilatih.
+        self.feedback_model: dict[str, Any] = (json.loads(fb_path.read_text(encoding="utf-8"))
+                                               if fb_path.exists() else {})
 
     # ------------------------------------------------------------ GameRanker
     def top_games(self, profile: EventProfile | None = None, n: int = 10) -> list[GameCard]:
@@ -116,13 +120,16 @@ class LibraryRanker:
 
     def _feedback_summary(self) -> dict[str, dict]:
         """Ringkasan feedback pengguna (models.feedback). Kosong bila sumber belum disambung."""
+        trained = self.feedback_model.get("per_game") or {}
+        prior = self.feedback_model.get("prior")
         if self.feedback_source is None:
-            return {}
+            return trained
         try:
-            return feedback.per_game(self.feedback_source())
+            live = feedback.per_game(self.feedback_source(), prior=prior)
         except Exception:
-            log.exception("feedback tidak bisa dibaca, ranking pakai skor model saja")
-            return {}
+            log.exception("feedback live tidak bisa dibaca, pakai model feedback hasil retrain")
+            return trained
+        return live or trained
 
     @property
     def data_week(self) -> str:

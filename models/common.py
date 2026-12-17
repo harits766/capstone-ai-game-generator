@@ -17,6 +17,7 @@ TREND_MODEL = ARTIFACTS_DIR / "trend_model.joblib"
 APPEAL_MODEL = ARTIFACTS_DIR / "appeal_model.joblib"
 LIBRARY_SCORES = ARTIFACTS_DIR / "library_scores.csv"
 MODEL_REPORT = ARTIFACTS_DIR / "model_report.json"
+FEEDBACK_MODEL = ARTIFACTS_DIR / "feedback_model.json"
 
 SEED = 42
 

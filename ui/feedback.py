@@ -62,6 +62,48 @@ def _alerts(alerts) -> None:
         box(f"{_ICON.get(a.level, '')} **{a.judul}**\n\n{a.detail}\n\n**Saran:** {a.saran}")
 
 
+def _retrain_block(services, df) -> None:
+    """Model feedback hasil retrain + tombol latih ulang sekarang."""
+    st.markdown("#### 🧠 Retrain model dari feedback")
+    ranker = services.ranker if services.has("ranker") else None
+    fm = getattr(ranker, "feedback_model", None) or {}
+    if fm:
+        c = st.columns(4)
+        c[0].metric("Status model feedback", "Aktif" if fm.get("status") == "aktif" else "Belum aktif",
+                    help=fm.get("status"))
+        c[1].metric("Feedback dipakai latih", fm.get("n_total", 0))
+        c[2].metric("Prior kepuasan", "-" if fm.get("prior") is None else fm["prior"])
+        rho = fm.get("spearman_model_vs_kepuasan")
+        c[3].metric("Spearman model vs pengguna", "-" if rho is None else rho,
+                    help="Seberapa sejalan urutan skor ML dengan kepuasan pengguna (-1..1)")
+        st.caption(f"Dilatih {fm.get('trained_at', '-')}: {fm.get('status')}. Game butuh minimal "
+                   f"{fm.get('min_per_game')} feedback; model aktif mulai {fm.get('min_total')} feedback.")
+    else:
+        st.caption("Model feedback belum pernah dilatih.")
+    if st.button("🧠 Retrain sekarang pakai feedback terbaru", key="fb-retrain", width="stretch"):
+        from core import feedback as core_feedback
+        from models import train
+
+        try:
+            core_feedback.LOCAL_PATH.parent.mkdir(parents=True, exist_ok=True)
+            if len(df):
+                df.to_csv(core_feedback.LOCAL_PATH, index=False)
+            with st.spinner("Melatih ulang model tren, daya tarik, dan feedback (±30 detik)..."):
+                report = train.main()
+        except Exception as exc:  # jangan sampai admin crash
+            st.error(f"Retrain gagal: {type(exc).__name__}")
+            return
+        state.get_services.clear()
+        st.session_state["fb-retrain-done"] = report.get("feedback_model", {})
+        st.rerun()
+    done = st.session_state.pop("fb-retrain-done", None)
+    if done is not None:
+        st.success(f"Retrain selesai · model feedback: {done.get('status')} · {done.get('n_total', 0)} feedback.")
+    st.caption("Retrain dari tombol ini berlaku di app admin sampai di-reboot. Retrain permanen jalan otomatis "
+               "tiap Senin (GitHub Actions): data baru + feedback dari branch `data`, lalu hasilnya di-merge ke "
+               "main dan dipakai app host.")
+
+
 def render(services) -> None:
     from models import monitoring
 
@@ -90,6 +132,8 @@ def render(services) -> None:
 
     st.markdown("#### Alert & rekomendasi")
     _alerts(result["alerts"])
+
+    _retrain_block(services, df)
 
     games = m.get("feedback_per_game") or {}
     st.markdown("#### Feedback per game (ikut menggeser ranking ML)")

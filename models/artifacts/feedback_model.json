@@ -1,0 +1,34 @@
+{
+  "trained_at": "2026-12-17",
+  "n_total": 14,
+  "prior_k": 10,
+  "min_per_game": 5,
+  "min_total": 10,
+  "per_game": {
+    "satu_frekuensi": {
+      "n": 8,
+      "tepat": 4.38,
+      "seru": 4.0,
+      "main_lagi": 1.0,
+      "akurasi": 1.0,
+      "kepuasan": 0.8604,
+      "kepuasan_mentah": 0.8646,
+      "bobot": 0.0571,
+      "judul": "Satu Frekuensi"
+    },
+    "undercover": {
+      "n": 5,
+      "tepat": 4.2,
+      "seru": 4.0,
+      "main_lagi": 1.0,
+      "akurasi": 1.0,
+      "kepuasan": 0.8547,
+      "kepuasan_mentah": 0.85,
+      "bobot": 0.04,
+      "judul": "Undercover"
+    }
+  },
+  "prior": 0.8571,
+  "spearman_model_vs_kepuasan": null,
+  "status": "aktif"
+}
