@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -14,6 +15,20 @@ APP = str(Path(__file__).resolve().parents[1] / "app.py")
 ROOT = Path(__file__).resolve().parents[1]
 
 PAGES = ["Chat dengan Game Master", "Buat Manual", "Game Custom", "Tren", "Model"]
+
+
+@pytest.fixture(autouse=True)
+def _tanpa_integrations(monkeypatch):
+    """Halaman diuji dalam keadaan tanpa bagian peran lain (status "belum tersedia").
+
+    Tampilan setelah integrations.py tersambung diuji di test_ui_integrated.py.
+    """
+    import streamlit as st
+
+    monkeypatch.setitem(sys.modules, "integrations", None)
+    st.cache_resource.clear()
+    yield
+    st.cache_resource.clear()
 
 
 def _page(label: str) -> AppTest:

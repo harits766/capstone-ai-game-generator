@@ -1,4 +1,4 @@
-﻿# MISSING.md — isi kosong yang siap diisi
+# MISSING.md — isi kosong yang siap diisi
 
 Daftar bagian yang **belum ada** di repo ini, per peran. Bagian App Developer
 (Rhama) sudah jalan: engine room, router `app.py`, tampilan host dan peserta di
@@ -84,6 +84,9 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
 ## Raja Rafli — ML Engineer
 
 ### 5. Ranking library (5 game) dan metrik model → `ranker`
+
+> **Status: SELESAI (branch `ml-engineer`).** `models/ranker.py` → `LibraryRanker`, disambung di
+> `integrations.py`. Cara latih ulang dan rincian model ada di [models/README.md](models/README.md).
 - **File/modul:** `models/`
 - **Adapter:** `core.adapters.GameRanker -> build_overrides()['ranker']`
 - **Bentuk data:**

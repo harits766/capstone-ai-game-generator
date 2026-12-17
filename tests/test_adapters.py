@@ -35,7 +35,7 @@ class StubGenerator:
 
 
 # ------------------------------------------------------------------ pending
-def test_tanpa_integrasi_semua_bagian_tim_lain_kosong():
+def test_tanpa_integrasi_semua_bagian_tim_lain_kosong(no_integrations):
     services = build_services({})
     assert isinstance(services, Services)
     assert set(services.missing) == set(pending.ADAPTER_KEYS)
@@ -45,7 +45,7 @@ def test_tanpa_integrasi_semua_bagian_tim_lain_kosong():
         assert services.has(key) is False
 
 
-def test_api_key_saja_tidak_membuat_genai_tersedia():
+def test_api_key_saja_tidak_membuat_genai_tersedia(no_integrations):
     services = build_services({"GEMINI_API_KEY": "x", "OPENAI_API_KEY": "y"})
     assert services.has("agent") is False
     assert services.missing_part("agent").owner == "Aisyah"
@@ -63,7 +63,7 @@ def test_setiap_bagian_kosong_menjelaskan_pemilik_dan_file(key):
     assert part.paths[0] in part.status_line()
 
 
-def test_adapter_kosong_menolak_dengan_part_unavailable():
+def test_adapter_kosong_menolak_dengan_part_unavailable(no_integrations):
     services = build_services({})
     with pytest.raises(PartUnavailable) as exc:
         services.ranker.top_games(None, 10)

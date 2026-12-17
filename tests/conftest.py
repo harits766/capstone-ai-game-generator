@@ -51,3 +51,11 @@ def store(clock: FakeClock) -> RoomStore:
 @pytest.fixture
 def rng() -> random.Random:
     return random.Random(42)
+
+
+@pytest.fixture
+def no_integrations(monkeypatch):
+    """Matikan integrations.py: uji keadaan app sebelum peran lain tersambung."""
+    import sys
+
+    monkeypatch.setitem(sys.modules, "integrations", None)
