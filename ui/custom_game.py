@@ -27,22 +27,45 @@ def _mechanic_options() -> list[str]:
     return list(config.LIBRARY_MECHANICS) + list(config.MECHANICS)
 
 
+def fill_form(card: GameCard) -> None:
+    """Isi form spesifikasi dengan hasil rancangan.
+
+    Widget ber-key menyimpan nilainya sendiri di session_state, jadi argumen value=
+    diabaikan setelah render pertama. Tanpa ini hasil AI tidak pernah tampil di form.
+    """
+    options = _mechanic_options()
+    st.session_state["custom-mechanic"] = card.mechanic if card.mechanic in options else options[0]
+    st.session_state["custom-title"] = card.title[: config.CUSTOM_GAME_MAX_TITLE_CHARS]
+    st.session_state["custom-desc"] = (card.description or "")[:200]
+    st.session_state["custom-rules"] = "\n".join(card.rules)
+
+
+def _draft_card(draft: GameCard, source: str) -> None:
+    with st.container(border=True):
+        st.markdown(f"**✨ Hasil rancangan:** {draft.title} · {C.mechanic_label(draft.mechanic)}")
+        if draft.description:
+            st.caption(draft.description)
+        for rule in draft.rules:
+            st.markdown(f"- {rule}")
+        if source:
+            st.caption(f"Dirancang oleh: {source}. Sudah diisi ke form di bawah; cek, ubah kalau perlu, "
+                       "lalu Simpan ke slot custom.")
+
+
 def _form(draft: GameCard | None) -> None:
     options = _mechanic_options()
-    default = options.index(draft.mechanic) if draft is not None else 0
+    if draft is not None and "custom-title" not in st.session_state:
+        fill_form(draft)
     mechanic = st.selectbox(
-        "Game dasar", options=options, key="custom-mechanic", index=default,
+        "Game dasar", options=options, key="custom-mechanic",
         format_func=C.mechanic_label,
     )
-    title = st.text_input("Judul game", key="custom-title", max_chars=config.CUSTOM_GAME_MAX_TITLE_CHARS,
-                          value=draft.title if draft else "")
-    description = st.text_input("Deskripsi singkat", key="custom-desc", max_chars=200,
-                                value=draft.description if draft else "")
+    title = st.text_input("Judul game", key="custom-title", max_chars=config.CUSTOM_GAME_MAX_TITLE_CHARS)
+    description = st.text_input("Deskripsi singkat", key="custom-desc", max_chars=200)
     rules_text = st.text_area(
         f"Aturan (satu per baris, wajib {config.CUSTOM_GAME_MIN_RULES}"
         f"-{config.CUSTOM_GAME_MAX_RULES} aturan)",
         key="custom-rules", height=170,
-        value="\n".join(draft.rules) if draft else "",
     )
     rules = tuple(r.strip() for r in rules_text.splitlines() if r.strip())
     st.caption(
@@ -107,8 +130,11 @@ def render(services) -> None:
         if st.button("Rancang game", key="custom-design", type="primary", width="stretch",
                      disabled=not idea.strip()):
             try:
-                draft = services.designer.design(idea)
+                with st.spinner("AI lagi ngerancang game dari idemu... (bisa sampai ±30 detik)"):
+                    draft = services.designer.design(idea)
                 st.session_state["custom-draft"] = draft
+                st.session_state["custom-draft-source"] = getattr(services.designer, "last_source", "")
+                fill_form(draft)
             except PartUnavailable as exc:
                 C.missing_part_card(exc.missing, what="Perancang game custom otomatis")
             except Exception:
@@ -116,6 +142,8 @@ def render(services) -> None:
                     "Perancang game yang tersambung gagal memproses ide itu. "
                     "Isi manual di bawah, atau laporkan ke pemilik modul (lihat MISSING.md)."
                 )
+        if draft is not None:
+            _draft_card(draft, st.session_state.get("custom-draft-source", ""))
 
     st.divider()
     st.markdown("#### Spesifikasi game custom")
