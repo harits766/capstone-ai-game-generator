@@ -100,3 +100,16 @@ def test_admin_feedback_dan_alert():
 def test_chip_kategori_game_sudah_dihapus():
     at = _page("Buat Game")
     assert not any("Slot custom" in m.value or "gamechips" in m.value for m in at.markdown)
+
+
+def test_chat_prompt_tampil_dan_proses_agent_terlihat():
+    at = _page("Buat Game")
+    at.chat_input[0].set_value("arisan 8 orang 15 menit").run()
+    assert not at.exception, [e.value for e in at.exception]
+    roles = [m.name for m in at.chat_message]
+    assert roles[:2] == ["user", "assistant"]
+    assert at.chat_message[0].markdown[0].value == "arisan 8 orang 15 menit"
+    proses = [e for e in at.expander if "Proses Game Master" in e.label]
+    assert proses, "langkah proses agent harus bisa dibuka di bawah jawaban"
+    text = "\n".join(m.value for m in proses[0].markdown)
+    assert "guardrail" in text and "planner cadangan" in text and "Siapkan room" in text

@@ -37,12 +37,22 @@ class GameMasterSession:
     room_spec: RoomSpec | None = None
     tool_calls: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    # Dipanggil tiap tool jalan (nama tool), buat status proses di UI chat.
+    listener: Any = None
+
+    def _log(self, name: str) -> None:
+        self.tool_calls.append(name)
+        if self.listener is not None:
+            try:
+                self.listener(name)
+            except Exception:  # UI rusak jangan bikin agent gagal
+                pass
 
     # ------------------------------------------------------------ tool 1
     def atur_profil_acara(self, players: int | None = None, duration_minutes: int | None = None,
                           event_type: str | None = None, mode: str | None = None,
                           topic: str | None = None) -> dict:
-        self.tool_calls.append("atur_profil_acara")
+        self._log("atur_profil_acara")
         p = self.profile
         changes: dict[str, Any] = {}
         if players:
@@ -65,7 +75,7 @@ class GameMasterSession:
 
     # ------------------------------------------------------------ tool 2
     def rekomendasi_game(self, n: int = 3) -> dict:
-        self.tool_calls.append("rekomendasi_game")
+        self._log("rekomendasi_game")
         if self.ranker is None:
             return {"error": "Ranking ML belum tersambung."}
         ranked = self.ranker.rank(self.profile)
@@ -84,7 +94,7 @@ class GameMasterSession:
 
     # ------------------------------------------------------------ tool 3
     def cek_tren(self, game_id: str) -> dict:
-        self.tool_calls.append("cek_tren")
+        self._log("cek_tren")
         try:
             from engine import trend_data
             rows = [r for r in trend_data.latest_summary() if r.game_id == game_id]
@@ -106,7 +116,7 @@ class GameMasterSession:
 
     # ------------------------------------------------------------ tool 4
     def baca_dokumen(self, query: str = "") -> dict:
-        self.tool_calls.append("baca_dokumen")
+        self._log("baca_dokumen")
         if not self.document_text:
             return {"ada_dokumen": False, "catatan": "Host belum mengunggah materi."}
         chunks = top_chunks(self.document_text, query or self.profile.topic, k=3)
@@ -116,7 +126,7 @@ class GameMasterSession:
     # ------------------------------------------------------------ tool 5
     def buat_soal(self, game_id: str = "kuis_kilat", rounds: int | None = None,
                   topic: str | None = None) -> dict:
-        self.tool_calls.append("buat_soal")
+        self._log("buat_soal")
         rounds = config.clamp(int(rounds or self.default_rounds()), config.MIN_ROUNDS, config.MAX_ROUNDS)
         topic = topic or self.profile.topic
         if game_id == "kuis_kilat" or game_id.startswith("custom"):
@@ -134,7 +144,7 @@ class GameMasterSession:
 
     # ------------------------------------------------------------ tool 6
     def rancang_game_custom(self, idea: str) -> dict:
-        self.tool_calls.append("rancang_game_custom")
+        self._log("rancang_game_custom")
         from core.contracts import validate_custom_game
 
         if self.designer is None:
@@ -149,7 +159,7 @@ class GameMasterSession:
     # ------------------------------------------------------------ tool 7
     def siapkan_room(self, game_id: str, rounds: int | None = None,
                      seconds_per_round: int | None = None, max_players: int | None = None) -> dict:
-        self.tool_calls.append("siapkan_room")
+        self._log("siapkan_room")
         card = self._card(game_id)
         if card is None:
             return {"error": f"Game '{game_id}' tidak dikenal atau belum bisa dimainkan."}
