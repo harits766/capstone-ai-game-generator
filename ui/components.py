@@ -97,7 +97,8 @@ def missing_part_note(part: MissingPart) -> None:
 def share_links(code: str, host_token: str | None, from_state) -> None:
     player = from_state.room_url(code)
     with st.container(border=True):
-        st.markdown(f"### Room `{code}`")
+        st.markdown(f'<div class="muted">KODE ROOM</div><div class="code">{code}</div>',
+                    unsafe_allow_html=True)
         col_qr, col_links = st.columns([1, 1.3])
         with col_qr:
             st.image(qr_image(player), caption="Peserta scan QR ini", width="stretch")

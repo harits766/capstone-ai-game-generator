@@ -16,7 +16,7 @@ from engine import catalog as engine_catalog
 from engine import game_content
 from engine import library as game_library
 from ui import components as C
-from ui import specs, state
+from ui import specs, state, theme
 
 _MANUAL = "Tulis sendiri"
 _DOCUMENT = "Soal otomatis dari dokumen"
@@ -171,8 +171,8 @@ def _content_bank_button(library_game, rounds: int) -> None:
 
 
 def render(services) -> None:
-    st.title("🛠️ Buat Manual")
-    st.caption("Buka room tanpa menunggu bagian AI: mekanik engine + soal tulisan host.")
+    theme.hero("🛠️ Buat Manual", "Buka room tanpa AI: pilih game library atau mekanik engine, "
+                                  "isi konten sendiri atau dari bank bawaan.")
 
     library_game = _pick_library()
     game = library_game.to_card() if library_game is not None else _pick_game(services)

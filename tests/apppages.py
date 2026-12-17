@@ -8,7 +8,7 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "app.py")
 ADMIN_APP = str(ROOT / "admin_app.py")
-ADMIN_PAGES = ("Status", "Tren", "Model")
+ADMIN_PAGES = ("Status", "Tren", "Ground Truth", "Model")
 TEST_PASSWORD = "uji-admin"
 
 

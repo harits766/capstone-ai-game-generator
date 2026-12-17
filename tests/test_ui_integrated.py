@@ -41,7 +41,7 @@ def test_halaman_tren_menampilkan_skor_ml():
 
 
 def test_chat_game_master_planner_cadangan_menyiapkan_room():
-    at = _page("Chat dengan Game Master")
+    at = _page("Buat Game")
     assert not at.exception, [e.value for e in at.exception]
     assert at.chat_input, "agent tersambung: kolom chat harus muncul"
     at.chat_input[0].set_value("arisan 8 orang 15 menit").run()
@@ -56,3 +56,35 @@ def test_chat_game_master_planner_cadangan_menyiapkan_room():
 def test_game_custom_dirancang_tanpa_llm():
     at = _page("Game Custom")
     assert not at.exception, [e.value for e in at.exception]
+
+
+def test_buat_game_seperti_solo_contoh_prompt_dan_form_cepat():
+    at = _page("Buat Game")
+    assert any("AI Game Generator" in m.value for m in at.markdown)  # hero
+    next(b for b in at.button if getattr(b, "key", None) == "chat-ex-1").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert "chat-open-room" in [getattr(b, "key", None) for b in at.button]
+    next(b for b in at.button if getattr(b, "key", None) == "chat-reset").click().run()
+    assert not at.chat_message
+
+
+def test_buat_game_tolak_topik_di_luar_game():
+    at = _page("Buat Game")
+    at.chat_input[0].set_value("buatin kode python buat scraping dong").run()
+    assert not at.exception
+    assert "chat-open-room" not in [getattr(b, "key", None) for b in at.button]
+    assert any("urusan game" in m.value for m in at.markdown)
+
+
+def test_admin_ground_truth():
+    at = _page("Ground Truth")
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("Verdict" in s.value for s in at.success) or at.error
+
+
+def test_ground_truth_dari_data_asli():
+    from models import ground_truth
+    snap = ground_truth.snapshot()
+    assert snap["verdict"] in ("STABIL", "BERUBAH") and len(snap["top3"].split(", ")) == 3
+    assert 0 <= snap["overlap"] <= 3 and snap["integrity_ok"]
+    assert "GROUND TRUTH" in ground_truth.to_markdown(snap)

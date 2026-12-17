@@ -14,7 +14,7 @@ from ui import state
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 ROOT = Path(__file__).resolve().parents[1]
 
-PAGES = ["Chat dengan Game Master", "Buat Manual", "Game Custom", "Tren", "Model"]
+PAGES = ["Buat Game", "Buat Manual", "Game Custom", "Tren", "Model"]
 
 
 @pytest.fixture(autouse=True)
@@ -57,7 +57,7 @@ def test_semua_halaman_render_tanpa_exception(page):
 @pytest.mark.parametrize("page,owner,path", [
     ("Tren", "Raja Rafli", "models/"),
     ("Model", "Raja Rafli", "models/"),
-    ("Chat dengan Game Master", "Aisyah", "agent/"),
+    ("Buat Game", "Aisyah", "agent/"),
 ])
 def test_halaman_menyebut_belum_tersedia_pemilik_dan_path(page, owner, path):
     text = _text(_page(page))
@@ -85,7 +85,7 @@ def test_tren_memakai_data_asli_5_game_tanpa_ranking_karangan():
 
 
 def test_chat_tidak_membuka_room_tanpa_agent():
-    at = _page("Chat dengan Game Master")
+    at = _page("Buat Game")
     keys = [getattr(b, "key", None) for b in at.button]
     assert "chat-open-room" not in keys
     assert not at.chat_input

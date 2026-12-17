@@ -12,9 +12,82 @@ from core.adapters import load_document
 from core.contracts import EventProfile, ValidationError
 from core.pending import PartUnavailable
 from ui import components as C
-from ui import state
+from ui import state, theme
 
 _HISTORY = "chat_history"
+_EXAMPLES = (
+    "Kajian 15 orang, 30 menit, topik literasi digital",
+    "Arisan keluarga 12 orang, 20 menit, bikin yang seru",
+    "Game apa yang lagi rame minggu ini?",
+    "Bikin ide game baru buat kelas 30 siswa",
+)
+
+
+def _material(services) -> str:
+    """Langkah 1 seperti app solo: materi sendiri (upload / tempel teks) atau ide dari sistem."""
+    theme.step("1 · Kontennya mau dari mana?")
+    src = st.segmented_control("Sumber konten", ["📄 Materi sendiri", "💡 Ide dari sistem"],
+                               default="💡 Ide dari sistem", key="chat-src", label_visibility="collapsed")
+    if src != "📄 Materi sendiri":
+        st.session_state.pop("chat-document-text", None)
+        st.caption("Tulis aja topik/ide acaranya di chat. Game Master yang nyari game dan bikin kontennya.")
+        return ""
+    col_up, col_txt = st.columns([3, 2])
+    with col_up:
+        text = _document_upload(services)
+    with col_txt:
+        pasted = st.text_area("...atau tempel teks materi", height=110, key="chat-doc-paste",
+                              max_chars=20_000)
+        if st.button("Pakai teks", key="chat-doc-use", width="stretch") and pasted.strip():
+            st.session_state["chat-document-text"] = pasted.strip()
+            text = pasted.strip()
+    if text:
+        cols = st.columns([4, 1])
+        cols[0].success(f"📄 Materi siap · {len(text):,} karakter")
+        if cols[1].button("Hapus", key="chat-doc-clear", width="stretch"):
+            st.session_state.pop("chat-document-text", None)
+            st.rerun()
+    else:
+        st.caption("Belum ada materi. Upload atau tempel dulu, nanti soalnya dibikin dari situ.")
+    return text
+
+
+def _quick_form(services, document_text: str, profile: EventProfile) -> None:
+    """Form cepat tanpa chat (seperti app solo): parameter acara -> Game Master siapkan room."""
+    with st.form("chat-quick"):
+        c1, c2, c3 = st.columns(3)
+        players = c1.number_input("Jumlah pemain", 2, 30, 12)
+        duration = c2.selectbox("Durasi main (menit)", [10, 15, 20, 30, 45, 60], index=2)
+        event = c3.selectbox("Jenis acara", ["kajian", "kelas", "sosialisasi", "arisan"])
+        topic = st.text_input("Topik (opsional)", placeholder="mis. literasi digital")
+        go = st.form_submit_button("Cari game & siapkan room", type="primary", width="stretch")
+    if go:
+        msg = f"{event} {players} orang, {duration} menit" + (f", topik {topic}" if topic.strip() else "")
+        _ask(services, msg, document_text, profile)
+
+
+def _ask(services, message: str, document_text: str, profile: EventProfile) -> None:
+    history: list[dict[str, str]] = st.session_state.setdefault(_HISTORY, [])
+    history.append({"role": "user", "content": message})
+    try:
+        try:
+            reply = services.agent.reply(message, history, document_text, profile,
+                                         ai_log=st.session_state.setdefault("ai-log", []))
+        except TypeError:  # adapter lama tanpa kuota per sesi
+            reply = services.agent.reply(message, history, document_text, profile)
+    except PartUnavailable as exc:
+        C.missing_part_card(exc.missing, what="Game Master")
+        return
+    except Exception:
+        st.error(
+            "Agent yang tersambung gagal menjawab. Pesanmu tidak hilang; coba lagi, "
+            "atau laporkan ke pemilik modul agent (lihat MISSING.md)."
+        )
+        return
+    history.append({"role": "assistant", "content": reply.text})
+    st.session_state[_HISTORY] = history
+    st.session_state["last-reply"] = reply
+    st.rerun()
 
 
 def _document_upload(services) -> str:
@@ -85,7 +158,10 @@ def _open_room(spec) -> None:
 
 
 def render(services) -> None:
-    st.title("💬 Game Master")
+    theme.hero("🎲 AI Game Generator",
+               "Cerita acaranya, kasih materi kalau ada. Game Master milih game yang lagi naik daun, "
+               "bikin kontennya, terus buka room buat HP peserta.")
+    theme.game_chips()
 
     if not services.has("agent"):
         st.caption("Status bagian GenAI di halaman ini.")
@@ -99,40 +175,30 @@ def render(services) -> None:
         _document_upload(services)
         return
 
-    st.caption("Ceritakan acaramu. Agent memilih game dan menyiapkan soal dari dokumen.")
-    document_text = _document_upload(services)
+    document_text = _material(services)
     profile: EventProfile = st.session_state.get("profile", EventProfile())
+    theme.step("2 · Ceritain acaranya ke Game Master")
 
     history: list[dict[str, str]] = st.session_state.setdefault(_HISTORY, [])
+    if not history:
+        cols = st.columns(2)
+        for i, example in enumerate(_EXAMPLES):
+            if cols[i % 2].button(example, key=f"chat-ex-{i}", width="stretch"):
+                _ask(services, example, document_text, profile)
     for msg in history:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
     message = st.chat_input("Contoh: kajian 20 orang, 25 menit, materi di dokumen", max_chars=1000)
     if message:
-        history.append({"role": "user", "content": message})
-        with st.chat_message("user"):
-            st.markdown(message)
-        try:
-            try:
-                reply = services.agent.reply(message, history, document_text, profile,
-                                             ai_log=st.session_state.setdefault("ai-log", []))
-            except TypeError:  # adapter lama tanpa kuota per sesi
-                reply = services.agent.reply(message, history, document_text, profile)
-        except PartUnavailable as exc:
-            C.missing_part_card(exc.missing, what="Game Master")
-            return
-        except Exception:
-            st.error(
-                "Agent yang tersambung gagal menjawab. Pesanmu tidak hilang; coba lagi, "
-                "atau laporkan ke pemilik modul agent (lihat MISSING.md)."
-            )
-            return
-        history.append({"role": "assistant", "content": reply.text})
-        st.session_state[_HISTORY] = history
-        st.session_state["last-reply"] = reply
-        with st.chat_message("assistant"):
-            st.markdown(reply.text)
+        with st.spinner("Mikir + manggil tools..."):
+            _ask(services, message, document_text, profile)
+    if history and st.button("Mulai chat baru", key="chat-reset"):
+        st.session_state[_HISTORY] = []
+        st.session_state.pop("last-reply", None)
+        st.rerun()
+    with st.expander("⚡ Ga mau chat? Pakai form cepat"):
+        _quick_form(services, document_text, profile)
 
     reply = st.session_state.get("last-reply")
     if reply is None:

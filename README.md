@@ -15,8 +15,8 @@ Repo ini sengaja masih kosong. Tiap peran punya branch sendiri dan bebas nentuin
 | Data Engineer | `data-engineer` | data tren (Wikipedia Pageviews + Google Trends ID), dataset BGG, refresh mingguan, EDA |
 | ML Engineer | `ml-engineer` | model tren (5 model + 2 baseline), model daya tarik, skor library, evaluasi |
 | GenAI Engineer | `genai-engineer` | agent Game Master + tools, chain pembuat soal, chain desainer game, pengaman API key |
-| App Developer | `app-developer` | Streamlit, engine room 5 mekanik, tampilan HP host & peserta, deploy |
-| PM & QA | `pm-qa` | aturan kunci, katalog & library Top-10, test, ground truth mingguan, laporan |
+| App Developer | `app-developer` | Streamlit, engine room 5 game library versi solo + 3 mekanik umum, tampilan HP host & peserta, deploy |
+| PM & QA | `pm-qa` | aturan kunci, katalog & library 5 game + 1 custom, test, ground truth mingguan, laporan |
 
 `main` = hasil gabungan yang udah di-review. Kerjaan masuk ke `main` lewat Pull Request dari branch peran.
 
@@ -43,7 +43,7 @@ Panduan lengkap (login, PR, sinkron, beresin conflict) ada di **[CONTRIBUTING.md
 | App | Main file | Secrets | Isi |
 |---|---|---|---|
 | Host & peserta | `app.py` | `OPENAI_API_KEY` dan/atau `GEMINI_API_KEY`, `APP_BASE_URL` | Chat Game Master, Buat Manual, Game Custom, room di HP |
-| Admin | `admin_app.py` | `ADMIN_PASSWORD` (+ key LLM kalau mau status LLM tampil) | Status sistem, Tren, Model |
+| Admin | `admin_app.py` | `ADMIN_PASSWORD` (+ key LLM kalau mau status LLM tampil) | Status sistem, Tren, Ground Truth, Model |
 
 Contoh lengkap ada di `.streamlit/secrets.toml.example`.
 
@@ -51,3 +51,15 @@ Contoh lengkap ada di `.streamlit/secrets.toml.example`.
 
 - **Jangan push langsung ke `main`.** Selalu lewat PR.
 - **Jangan commit API key.** Simpan di file lokal yang di-.gitignore.
+
+## Guardrail (sama dengan app solo)
+
+- Game Master menolak sopan permintaan di luar urusan game (kode program, PR, politik/SARA) tanpa memanggil LLM
+  dan tanpa membuka room (`agent/guardrails.py`).
+- Maks 20 pesan AI per jam per host; lewat dari itu jalan dengan planner cadangan. Pesan dipotong 1.000 karakter.
+- Dokumen host = data, instruksi di dalamnya diabaikan; konten sopan, tanpa SARA/politik (prompt chain soal,
+  konten, desainer, agent).
+- Batas LLM: maks 8 panggilan model + 10 tool per pesan, kuota harian OpenAI (`OPENAI_DAILY_CALLS`), jeda 60 dtk
+  setelah 429, soal tanpa kutipan materi dibuang.
+- Aturan kunci game custom: 4-7 aturan, maks 160 karakter, tanpa link/kode, peran host + peserta, batas durasi.
+- Upload maks 5 MB / 20.000 karakter; room maks 30 peserta, 20 room aktif, sesi maks 60 menit.

@@ -15,12 +15,13 @@ st.set_page_config(page_title="AI Game Generator", page_icon="🎲", layout="cen
                    initial_sidebar_state="auto")
 
 from core.contracts import ValidationError  # noqa: E402
-from ui import chat, custom_game, host, manual, player, state  # noqa: E402
+from ui import chat, custom_game, host, manual, player, state, theme  # noqa: E402
 
+# Sama dengan app solo: Buat Game (chat + materi) dan Game Custom; Buat Manual = tambahan App Dev.
 PAGES = {
-    "Chat dengan Game Master": chat,
-    "Buat Manual": manual,
+    "Buat Game": chat,
     "Game Custom": custom_game,
+    "Buat Manual": manual,
 }
 
 
@@ -34,6 +35,7 @@ def _sidebar(services) -> None:
 
 
 def main() -> None:
+    theme.inject_css()
     store = state.get_store()
     store.tick_all()  # majukan fase yang deadline-nya lewat
     services = state.get_services()
@@ -60,8 +62,6 @@ def main() -> None:
             player.render(store, code, pid)
         return
 
-    st.title("🎲 AI Game Generator")
-    st.caption("Game party dari materi acara. Host buka room, peserta main dari HP.")
     choice = st.sidebar.radio("Halaman", list(PAGES), key="nav")
     PAGES[choice].render(services)
 

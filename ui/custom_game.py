@@ -15,7 +15,7 @@ from core import config
 from core.contracts import GameCard, validate_custom_game
 from core.pending import PartUnavailable
 from ui import components as C
-from ui import state
+from ui import state, theme
 
 
 def _slug(text: str) -> str:
@@ -68,8 +68,20 @@ def _form(draft: GameCard | None) -> None:
 
 
 def render(services) -> None:
-    st.title("🧩 Game Custom")
-    st.caption("Satu slot game custom, wajib lolos aturan kunci sebelum bisa dipakai.")
+    theme.hero("🧪 Game Custom (slot ke-6)",
+               "Rancang game sendiri (atau minta AI) di atas salah satu mesin game. Wajib lolos aturan kunci, "
+               "lalu masuk slot custom dan bisa dibuka di Buat Manual.")
+    with st.expander("📏 Aturan kunci"):
+        st.markdown(
+            f"- {config.CUSTOM_GAME_MIN_RULES}-{config.CUSTOM_GAME_MAX_RULES} aturan main, maks "
+            f"{config.CUSTOM_GAME_MAX_RULE_CHARS} karakter/aturan, tanpa link atau kode\n"
+            "- Wajib ada peran **host** dan **peserta**\n"
+            "- Game dasar: Kuis Kilat, Tabu Kilat, Satu Frekuensi, Undercover, Gelombang Pikiran "
+            "(atau quiz/survival/kubu)\n"
+            f"- Pemain {config.MIN_PLAYERS}-{config.MAX_PLAYERS}, ronde {config.MIN_ROUNDS}-{config.MAX_ROUNDS}, "
+            f"{config.MIN_SECONDS_PER_ROUND}-{config.MAX_SECONDS_PER_ROUND} dtk/ronde, total maks "
+            f"{config.MAX_SESSION_SECONDS // 60} menit"
+        )
 
     slot = state.get_custom_slot().card
     if slot is not None:
