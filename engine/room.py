@@ -5,7 +5,7 @@ import random
 import secrets
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from typing import Any
 
@@ -117,6 +117,9 @@ class Room:
         self.round_no = 0
         self.version = 0
         self.deadline: float | None = None
+        # Jeda host: sisa detik timer saat dijeda + kapan mulai dijeda.
+        self.paused_left: float | None = None
+        self.paused_at: float | None = None
         self.players: dict[str, Player] = {}
         self.answers: dict[str, int] = {}
         self.answer_times: dict[str, float] = {}
@@ -150,7 +153,13 @@ class Room:
     def alive_players(self) -> list[Player]:
         return [p for p in self.players.values() if p.alive]
 
+    @property
+    def paused(self) -> bool:
+        return self.paused_left is not None
+
     def seconds_left(self, now: float) -> int:
+        if self.paused_left is not None:
+            return max(0, int(round(self.paused_left)))
         if self.deadline is None:
             return 0
         return max(0, int(round(self.deadline - now)))
@@ -161,7 +170,12 @@ class Room:
     def _touch(self, now: float) -> None:
         self.last_activity = now
 
+    def _unpause(self) -> None:
+        self.paused_left = None
+        self.paused_at = None
+
     def _go(self, phase: Phase, now: float, seconds: float | None) -> None:
+        self._unpause()
         self.phase = phase
         self.deadline = None if seconds is None else now + seconds
         self.version += 1
@@ -215,7 +229,7 @@ class Room:
 
     # -------------------------------------------------------------- answers
     def can_submit(self, player_id: str, now: float) -> bool:
-        if self.phase is not Phase.ANSWER:
+        if self.phase is not Phase.ANSWER or self.paused:
             return False
         if self.deadline is not None and now > self.deadline + 2:  # toleransi jaringan
             return False
@@ -247,6 +261,8 @@ class Room:
 
     def tick(self, now: float) -> bool:
         """Maju otomatis selama deadline lewat. True bila fase berubah."""
+        if self.paused:
+            return False
         changed = False
         guard = 0
         while guard < 200:
@@ -288,7 +304,7 @@ class Room:
 
     # ------------------------------------------------ input non-pilihan-ganda
     def can_input(self, player_id: str, now: float) -> bool:
-        if self.phase is not Phase.ANSWER:
+        if self.phase is not Phase.ANSWER or self.paused:
             return False
         if self.deadline is not None and now > self.deadline + 2:
             return False
@@ -314,6 +330,8 @@ class Room:
         """Aksi instan peserta (Tabu Kilat: BENER / SKIP / BUZZ)."""
         if self.phase is not Phase.ANSWER:
             raise ValidationError("Aksi tidak bisa dilakukan sekarang.")
+        if self.paused:
+            raise ValidationError("Game lagi dijeda host.")
         player = self.players.get(player_id)
         if player is None:
             raise ValidationError("Peserta tidak ditemukan.")
@@ -337,6 +355,7 @@ class Room:
             self._advance_from_answer(now)
             return
         self.step, seconds = nxt
+        self._unpause()
         self.inputs = {}
         self.answer_times = {}
         self.step_seconds = seconds
@@ -348,6 +367,61 @@ class Room:
         result = self.mechanic.score_round(self)
         self.results.append(result)
         self._go(Phase.REVEAL, now, config.REVEAL_SECONDS)
+
+    # ------------------------------------------------------ kontrol waktu host
+    def pause(self, now: float, expected_version: int | None = None) -> None:
+        """Bekukan timer fase berjalan. Peserta tidak bisa menjawab selama dijeda."""
+        self._check_version(expected_version)
+        if self.phase in (Phase.LOBBY, Phase.FINAL) or self.deadline is None:
+            raise ValidationError("Tidak ada timer yang bisa dijeda sekarang.")
+        if self.paused:
+            raise ValidationError("Game sudah dijeda.")
+        self.paused_left = max(0.0, self.deadline - now)
+        self.paused_at = now
+        self.version += 1
+        self._touch(now)
+
+    def resume(self, now: float, expected_version: int | None = None) -> None:
+        """Lanjutkan timer dari sisa detik saat dijeda."""
+        self._check_version(expected_version)
+        if not self.paused:
+            raise ValidationError("Game tidak sedang dijeda.")
+        gap = max(0.0, now - (self.paused_at or now))
+        self.deadline = now + max(1.0, self.paused_left or 0.0)
+        # Waktu jeda tidak dihitung: geser waktu jawab (poin kecepatan Kuis) dan batas sesi.
+        self.answer_times = {pid: t + gap for pid, t in self.answer_times.items()}
+        if self.started_at is not None:
+            self.started_at += gap
+        self._unpause()
+        self.version += 1
+        self._touch(now)
+
+    def add_time(self, seconds: int, now: float, expected_version: int | None = None) -> None:
+        """Tambah (positif) atau kurangi (negatif) sisa waktu fase berjalan."""
+        self._check_version(expected_version)
+        if self.phase in (Phase.LOBBY, Phase.FINAL) or self.deadline is None:
+            raise ValidationError("Tidak ada timer yang bisa diubah sekarang.")
+        seconds = int(seconds)
+        if not -config.MAX_SECONDS_PER_ROUND <= seconds <= config.MAX_SECONDS_PER_ROUND or seconds == 0:
+            raise ValidationError("Perubahan waktu tidak valid.")
+        if self.paused:
+            self.paused_left = max(1.0, (self.paused_left or 0.0) + seconds)
+        else:
+            self.deadline = max(now + 1, self.deadline + seconds)
+        if self.phase is Phase.ANSWER:
+            self.step_seconds = max(1, self.step_seconds + seconds)
+        self.version += 1
+        self._touch(now)
+
+    def set_round_seconds(self, seconds: int, now: float, expected_version: int | None = None) -> None:
+        """Ubah durasi jawab per ronde untuk langkah/ronde berikutnya."""
+        self._check_version(expected_version)
+        if self.phase is Phase.FINAL:
+            raise ValidationError("Game sudah selesai.")
+        seconds = config.clamp(int(seconds), config.MIN_SECONDS_PER_ROUND, config.MAX_SECONDS_PER_ROUND)
+        self.spec = replace(self.spec, seconds_per_round=seconds)
+        self.version += 1
+        self._touch(now)
 
     def end(self, now: float, expected_version: int | None = None) -> None:
         self._check_version(expected_version)

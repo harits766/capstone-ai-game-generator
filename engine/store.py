@@ -68,6 +68,7 @@ class RoomView:
     step_seconds: int = 0
     panels: dict[str, Panel] = field(default_factory=dict)
     board: Board | None = None
+    paused: bool = False
 
 
 class RoomStore:
@@ -176,6 +177,7 @@ class RoomStore:
             step=room.step,
             step_seconds=room.step_seconds,
             panels=self._panels(room, q),
+            paused=room.paused,
             board=room.mechanic.board(room) if q is not None and not room.mechanic.uses_choices else None,
         )
 
@@ -257,6 +259,25 @@ class RoomStore:
             room = self._get(code)
             self._require_host(room, host_token)
             room.host_act(action, payload, now, version)
+            return self._snapshot(room, now)
+
+    def control(self, code: str, host_token: str, action: str, value: int = 0,
+                version: int | None = None, now: float | None = None) -> RoomView:
+        """Kontrol waktu host: pause, resume, add_time (detik +/-), round_seconds."""
+        now = self._now(now)
+        with self._lock:
+            room = self._get(code)
+            self._require_host(room, host_token)
+            if action == "pause":
+                room.pause(now, version)
+            elif action == "resume":
+                room.resume(now, version)
+            elif action == "add_time":
+                room.add_time(value, now, version)
+            elif action == "round_seconds":
+                room.set_round_seconds(value, now, version)
+            else:
+                raise ValidationError("Kontrol host tidak dikenal.")
             return self._snapshot(room, now)
 
     def set_connected(self, code: str, player_id: str, connected: bool) -> None:

@@ -72,6 +72,63 @@ def _host_actions(store: RoomStore, code: str, token: str, view: RoomView) -> No
             st.rerun()
 
 
+ADD_STEPS = ((-10, "−10 dtk"), (10, "+10 dtk"), (30, "+30 dtk"))
+
+
+def _control(store: RoomStore, code: str, token: str, view: RoomView, action: str,
+             value: int = 0) -> None:
+    try:
+        store.control(code, token, action, value, version=view.version)
+    except ValidationError as exc:
+        st.warning(str(exc))
+    st.rerun()
+
+
+def time_controls(store: RoomStore, code: str, token: str, view: RoomView) -> None:
+    """Jeda/lanjut dan tambah/kurangi sisa waktu fase berjalan."""
+    if view.phase in (Phase.LOBBY, Phase.FINAL) or view.deadline is None:
+        return
+    cols = st.columns([1.4, 1, 1, 1])
+    if view.paused:
+        if cols[0].button("▶ Lanjutkan", key=f"resume-{code}", type="primary", width="stretch"):
+            _control(store, code, token, view, "resume")
+    elif cols[0].button("⏸ Jeda", key=f"pause-{code}", width="stretch"):
+        _control(store, code, token, view, "pause")
+    for col, (delta, label) in zip(cols[1:], ADD_STEPS):
+        if col.button(label, key=f"add-{code}-{delta}", width="stretch"):
+            _control(store, code, token, view, "add_time", delta)
+
+
+def duration_setting(store: RoomStore, code: str, token: str, view: RoomView) -> None:
+    """Atur durasi jawab per ronde untuk ronde/langkah berikutnya."""
+    if view.phase == Phase.FINAL:
+        return
+    c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
+    secs = c1.number_input("Durasi jawab per ronde (detik)", min_value=config.MIN_SECONDS_PER_ROUND,
+                           max_value=config.MAX_SECONDS_PER_ROUND, step=5,
+                           value=int(view.seconds_per_round), key=f"dur-{code}")
+    if c2.button("Simpan durasi", key=f"dur-save-{code}", width="stretch",
+                 disabled=int(secs) == int(view.seconds_per_round)):
+        _control(store, code, token, view, "round_seconds", int(secs))
+    st.caption("Berlaku mulai ronde atau langkah berikutnya. Untuk ronde yang sedang jalan, "
+               "pakai tombol +/− detik di atas.")
+
+
+def nav_menu(code: str) -> None:
+    """Balik ke chatbot / halaman lain tanpa mematikan room."""
+    with st.popover("☰ Menu", width="content"):
+        st.caption("Room tetap jalan. Balik lagi lewat tombol 'Room aktif' di sidebar.")
+        if st.button("💬 Kembali ke chatbot", key=f"nav-chat-{code}", width="stretch"):
+            state.go_page("Buat Game")
+            st.rerun()
+        if st.button("🧩 Game Custom", key=f"nav-custom-{code}", width="stretch"):
+            state.go_page("Game Custom")
+            st.rerun()
+        if st.button("📝 Buat Manual", key=f"nav-manual-{code}", width="stretch"):
+            state.go_page("Buat Manual")
+            st.rerun()
+
+
 def _host_body(store: RoomStore, code: str, token: str) -> None:
     try:
         view = store.view(code)
@@ -84,6 +141,9 @@ def _host_body(store: RoomStore, code: str, token: str) -> None:
 
     C.phase_bar(view)
     C.timer(view)
+    time_controls(store, code, token, view)
+    if view.paused:
+        st.info("⏸ Game dijeda. Peserta belum bisa menjawab sampai kamu tekan Lanjutkan.")
 
     if view.phase == Phase.LOBBY:
         _lobby(store, code, token, view)
@@ -128,6 +188,7 @@ def _host_body(store: RoomStore, code: str, token: str) -> None:
         _final(view)
 
     with st.expander("Kontrol host"):
+        duration_setting(store, code, token, view)
         if view.phase != Phase.FINAL:
             if st.button("Akhiri game sekarang", key=f"end-{code}"):
                 try:
@@ -157,7 +218,10 @@ def _final(view: RoomView) -> None:
 
 
 def render(store: RoomStore, code: str, token: str) -> None:
-    st.markdown(f"### 🎛️ Host · room `{code}`")
+    head, menu = st.columns([4, 1], vertical_alignment="center")
+    head.markdown(f"### 🎛️ Host · room `{code}`")
+    with menu:
+        nav_menu(code)
 
     @st.fragment(run_every=config.POLL_SECONDS)
     def live() -> None:
@@ -166,8 +230,8 @@ def render(store: RoomStore, code: str, token: str) -> None:
         _host_body(store, code, token)
 
     live()
-    if st.button("Keluar dari room", key=f"leave-host-{code}"):
-        state.clear_room_params()
+    if st.button("🏠 Kembali ke beranda", key=f"leave-host-{code}"):
+        state.go_page("Buat Game")
         st.rerun()
 
 

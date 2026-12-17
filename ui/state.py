@@ -170,3 +170,22 @@ def set_param(key: str, value: str | None) -> None:
 def clear_room_params() -> None:
     for key in ("room", "host", "pid"):
         set_param(key, None)
+
+
+def go_page(page: str | None = None) -> None:
+    """Keluar dari tampilan room ke halaman app (default: chatbot Buat Game).
+
+    Room tetap jalan di server; host bisa balik lewat tombol 'Room aktif' di sidebar.
+    """
+    clear_room_params()
+    if page:
+        st.session_state["nav"] = page
+
+
+def hosted_rooms() -> list[tuple[str, str]]:
+    """Room yang dibuka host di sesi browser ini: (kode, token)."""
+    out = []
+    for key, token in st.session_state.items():
+        if isinstance(key, str) and key.startswith("host-token-") and token:
+            out.append((key.removeprefix("host-token-"), token))
+    return sorted(out)
