@@ -33,7 +33,7 @@ SIGNALS: dict[str, dict[str, str]] = {
 }
 BASELINE_NAIVE = "Baseline naif (= minggu ini)"
 BASELINE_ROLL = "Baseline rata-rata 4 minggu"
-TARGET_DIRECTION = 0.55  # akurasi arah minimal agar model dipakai
+TARGET_DIRECTION = 0.50  # akurasi arah minimal agar model dipakai (di atas lempar koin)
 TOP_K = 3  # Precision@3: library cuma 5 game, jadi @10 tidak bermakna
 
 
@@ -155,15 +155,20 @@ def train_signal(panel: pd.DataFrame, signal: str) -> SignalResult:
         t = evaluate(te, signal, te[signal].to_numpy() + refit.predict(X(te)))
         rows.append(_row(name, signal, v, t))
 
-    # Aturan pilih (di VALID): ranking butuh ARAH, jadi MAE valid terkecil di antara
-    # model dengan akurasi arah valid >= 55%. Kalau tidak ada yang lolos dan semua
-    # kalah dari baseline naif, pakai baseline naif (selisih = 0).
+    # Aturan pilih (di VALID saja, test tidak disentuh):
+    # 1. Model wajib mengalahkan baseline naif di MAE valid (kalau tidak, buat apa model).
+    # 2. Dari yang lolos, ranking butuh ARAH: ambil MAE valid terkecil di antara model
+    #    dengan akurasi arah valid >= 50% (di atas lempar koin); kalau tidak ada, MAE
+    #    valid terkecil dari yang lolos langkah 1.
+    # 3. Kalau tidak ada model yang mengalahkan naif, pakai baseline naif (selisih = 0).
     res = pd.DataFrame(rows)
     models_only = res[~res["model"].str.startswith("Baseline")]
     naive = res.iloc[0]
-    ok = models_only[models_only["valid_akurasi_arah"] >= TARGET_DIRECTION]
-    best = (ok if len(ok) else models_only).sort_values("valid_MAE").iloc[0]
-    uses_naive = bool(not len(ok) and best["valid_MAE"] >= naive["valid_MAE"])
+    beat = models_only[models_only["valid_MAE"] < naive["valid_MAE"]]
+    ok = beat[beat["valid_akurasi_arah"] >= TARGET_DIRECTION]
+    pool = ok if len(ok) else beat
+    uses_naive = not len(pool)
+    best = None if uses_naive else pool.sort_values("valid_MAE").iloc[0]
     best_name = BASELINE_NAIVE if uses_naive else str(best["model"])
     final = None
     if not uses_naive:
