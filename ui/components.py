@@ -15,6 +15,7 @@ from engine.store import PlayerView, RoomView
 
 MECHANIC_ICON = {
     "quiz": "🧠", "survival": "💀", "kubu": "⚔️", "sabotage": "🕵️", "speed": "⚡",
+    "tabu": "🤐", "frekuensi": "📻", "undercover": "🎭", "gelombang": "🌊",
 }
 
 
@@ -150,8 +151,12 @@ def question_block(view: RoomView, show_answer: bool = False, key: str = "q") ->
         return
     with st.container(border=True):
         st.markdown(f"### {q.prompt}")
+        highlight = q.answer_index
+        result = view.last_result
+        if show_answer and result is not None and result.question.prompt == q.prompt:
+            highlight = result.highlight_index
         for i, option in enumerate(q.options):
-            prefix = "✅ " if show_answer and i == q.answer_index else ""
+            prefix = "✅ " if show_answer and i == highlight else ""
             st.markdown(f"- {prefix}**{chr(65 + i)}.** {option}")
         if show_answer:
             if view.last_result is not None and view.last_result.question.prompt == q.prompt:
@@ -160,6 +165,8 @@ def question_block(view: RoomView, show_answer: bool = False, key: str = "q") ->
                     f"{chr(65 + i)} {c} ({c * 100 // total}%)" for i, c in enumerate(view.counts)))
             if q.explanation:
                 st.info(q.explanation)
+            if result is not None and result.question.prompt == q.prompt and result.note:
+                st.caption(result.note)
 
 
 def chip(text: str) -> str:

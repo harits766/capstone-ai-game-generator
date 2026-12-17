@@ -1,4 +1,4 @@
-"""Adapter antara App (bagian Rhama) dan bagian GenAI/ML/Data/PM.
+﻿"""Adapter antara App (bagian Rhama) dan bagian GenAI/ML/Data/PM.
 
 App hanya bergantung pada Protocol di bawah. Implementasi default-nya adalah
 adapter kosong di core/pending.py yang menolak dengan keterangan pemilik dan
@@ -47,7 +47,7 @@ class QuestionGenerator(Protocol):
 @runtime_checkable
 class GameRanker(Protocol):
     def top_games(self, profile: EventProfile | None = None, n: int = 10) -> list[GameCard]:
-        """Ranking library Top-N, sudah disesuaikan dengan jenis acara."""
+        """Ranking library (5 game), sudah disesuaikan dengan jenis acara."""
 
     def model_report(self) -> dict[str, Any]:
         """Metrik model (MAE, akurasi arah, Precision@10, ROC-AUC) + metadata."""
@@ -62,7 +62,7 @@ class TrendSource(Protocol):
 @runtime_checkable
 class GameCatalog(Protocol):
     def games(self) -> list[GameCard]:
-        """Katalog game resmi (15 game) dari PM."""
+        """Katalog game resmi dari PM (opsional; library 5 game sudah dibaca dari data_engineering/catalog)."""
 
 
 @runtime_checkable

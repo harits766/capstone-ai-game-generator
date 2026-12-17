@@ -83,7 +83,7 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
 
 ## Raja Rafli — ML Engineer
 
-### 5. Ranking library Top-10 dan metrik model → `ranker`
+### 5. Ranking library (5 game) dan metrik model → `ranker`
 - **File/modul:** `models/`
 - **Adapter:** `core.adapters.GameRanker -> build_overrides()['ranker']`
 - **Bentuk data:**
@@ -100,7 +100,7 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
       "updated": "YYYY-MM-DD"
     }
     ```
-- **Yang tertahan:** halaman Model seluruhnya, bagian Top-10 di halaman Tren.
+- **Yang tertahan:** halaman Model seluruhnya, skor ranking di halaman Tren.
 - **Langkah:** latih model tren + model daya tarik, simpan di `models/`,
   ekspos skor library.
 
@@ -121,19 +121,18 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
 
 ## Okta — PM & QA
 
-### 7. Katalog 15 game → `catalog`
+### 7. Katalog tambahan → `catalog` (opsional)
 - **File/modul:** `docs/catalog.md` (atau sumber lain yang dibaca adapter)
 - **Adapter:** `core.adapters.GameCatalog -> build_overrides()['catalog']`
 - **Bentuk data:** `games() -> list[GameCard]`: `game_id`, `title`,
   `mechanic` (salah satu dari 5 mekanik engine), `description`, `rules`,
   `tags` jenis acara (`kajian`, `kelas`, `sosialisasi`, `arisan`).
-- **Yang tertahan:** pilihan game di halaman Buat Manual (sementara memakai
-  mekanik engine), daftar katalog di halaman Tren.
+- **Catatan:** library 5 game sudah dibaca dari `data_engineering/catalog/games_catalog.json`; adapter ini hanya bila PM menambah katalog sendiri.
 
 ### 8. Dokumen ground truth mingguan
 - **File:** `docs/GROUND_TRUTH.md`
 - **Adapter:** tidak dipanggil app.
-- **Isi:** catatan mingguan apakah Top-10 STABIL atau BERUBAH.
+- **Isi:** catatan mingguan apakah ranking library STABIL atau BERUBAH.
 
 ---
 
@@ -151,6 +150,12 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
 
 ## Yang sudah jalan tanpa bagian lain (bagian Rhama)
 
+- Mekanik khusus 4 game library (17 Des): `tabu` (Tabu Kilat), `frekuensi` (Satu
+  Frekuensi), `undercover` (Undercover), `gelombang` (Gelombang Pikiran), di
+  `engine/mechanics/`. Semua tetap memakai alur ronde pilihan ganda, ditambah peran
+  rahasia per ronde (`Room.notes`, `RoomView.spectators`, `Question.secret`). Bank
+  konten bawaan 15 item per game di `engine/content/` (tombol "Isi dari bank konten"
+  di Buat Manual). Kelima game library sekarang bisa dibuka sebagai room.
 - Engine room 5 mekanik: `quiz`, `survival`, `kubu` (sesuai dokumen) +
   `sabotage`, `speed` (ditandai belum dikonfirmasi PM).
 - State machine `lobby → brief → question → answer → reveal → score → final`

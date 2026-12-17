@@ -71,6 +71,7 @@ def _body(store: RoomStore, code: str, pid: str | None) -> None:
             st.markdown(f"- {rule}")
         st.caption(f"{view.total_rounds} ronde · {view.seconds_per_round} detik per ronde")
     elif view.phase == Phase.QUESTION:
+        _secret_note(view, pid)
         C.question_block(view, show_answer=False)
         st.caption("Jawaban dibuka sebentar lagi...")
     elif view.phase == Phase.ANSWER:
@@ -98,9 +99,22 @@ def _body(store: RoomStore, code: str, pid: str | None) -> None:
         st.warning("Kamu sudah gugur. Tetap nonton sampai selesai.")
 
 
+def _secret_note(view: RoomView, pid: str) -> None:
+    """Info rahasia peran ronde ini (pemandu / kata Undercover). Hanya di HP pemiliknya."""
+    note = view.notes.get(pid)
+    if note:
+        st.warning(note)
+
+
 def _answer(store: RoomStore, code: str, view: RoomView, me: PlayerView, pid: str) -> None:
     q = view.question
     if q is None:
+        return
+    _secret_note(view, pid)
+    if pid in view.spectators and view.saboteur_id != pid:
+        st.caption("Kamu tidak menjawab ronde ini. Bantu kubumu secara lisan sampai timer habis.")
+        st.caption(f"{view.answered_count}/{view.alive_count - len(view.spectators)} "
+                   "peserta sudah menjawab")
         return
     if view.saboteur_id == pid:
         st.warning(f"🕵️ Kamu penyusup ronde ini. Jawaban benar: **{q.answer}**. "

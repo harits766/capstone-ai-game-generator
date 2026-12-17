@@ -57,10 +57,17 @@ class RoundResult:
     eliminated: list[str] = field(default_factory=list)
     saboteur_id: str | None = None
     note: str = ""
+    # Pilihan yang ditandai ✅ saat pembahasan. None = answer_index soal.
+    # Satu Frekuensi memakai pilihan mayoritas karena tidak ada jawaban benar.
+    reveal_index: int | None = None
 
     @property
     def correct_count(self) -> int:
-        return self.counts[self.question.answer_index] if self.counts else 0
+        return self.counts[self.highlight_index] if self.counts else 0
+
+    @property
+    def highlight_index(self) -> int:
+        return self.question.answer_index if self.reveal_index is None else self.reveal_index
 
 
 class Room:
@@ -81,6 +88,8 @@ class Room:
         self.answers: dict[str, int] = {}
         self.answer_times: dict[str, float] = {}
         self.saboteur_id: str | None = None
+        # Pesan rahasia per peserta untuk ronde berjalan (peran pemandu/penyusup).
+        self.notes: dict[str, str] = {}
         self.results: list[RoundResult] = []
         self.team_totals: dict[int, float] = {}
         self.rng = random.Random(rng_seed if rng_seed is not None else secrets.randbits(32))
@@ -157,6 +166,7 @@ class Room:
         self.round_no = round_no
         self.answers = {}
         self.answer_times = {}
+        self.notes = {}
         self.mechanic.prepare_round(self)
         self.deadline = now + config.QUESTION_READ_SECONDS
 

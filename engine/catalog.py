@@ -1,6 +1,6 @@
-"""Kartu game dari mekanik engine sendiri (milik bagian App Developer).
+﻿"""Kartu game dari mekanik engine sendiri (milik bagian App Developer).
 
-Ini BUKAN katalog 15 game milik PM dan bukan hasil ranking ML. Isinya hanya
+Ini BUKAN katalog library 5 game (lihat engine/library.py) dan bukan hasil ranking ML. Isinya hanya
 mekanik yang benar-benar sudah jalan di engine, supaya host tetap bisa membuka
 room untuk menguji mesin permainan sebelum katalog dan ranking tersedia.
 

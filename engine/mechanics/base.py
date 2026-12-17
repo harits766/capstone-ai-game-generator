@@ -58,7 +58,7 @@ class BaseMechanic:
         return eliminated
 
     def result(self, room: Room, deltas: dict[str, int], eliminated: list[str],
-               note: str = "") -> RoundResult:
+               note: str = "", reveal_index: int | None = None) -> RoundResult:
         q = room.question()
         return RoundResult(
             round_no=room.round_no,
@@ -68,6 +68,7 @@ class BaseMechanic:
             eliminated=eliminated,
             saboteur_id=room.saboteur_id,
             note=note,
+            reveal_index=reveal_index,
         )
 
     # --------------------------------------------------------------- scoring

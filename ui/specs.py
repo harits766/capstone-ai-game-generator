@@ -35,6 +35,9 @@ def build_spec(game: GameCard, questions: list[Question], seconds: int, max_play
 def parse_manual_questions(raw: str) -> tuple[list[Question], list[str]]:
     """Format satu baris: Soal? | opsi A | opsi B | opsi C | opsi D | nomor jawaban (1-4).
 
+    Kolom tambahan opsional di akhir yang diawali # adalah info rahasia untuk peran
+    khusus (kata terlarang Tabu Kilat, kata warga Undercover, contoh petunjuk
+    Gelombang Pikiran): `... | 2 | #sholat, kubah, imam`.
     Baris kosong diabaikan. Mengembalikan (soal valid, daftar error).
     """
     questions: list[Question] = []
@@ -44,6 +47,9 @@ def parse_manual_questions(raw: str) -> tuple[list[Question], list[str]]:
         if not line:
             continue
         parts = [p.strip() for p in line.split("|")]
+        secret = ""
+        if parts and parts[-1].startswith("#"):
+            secret = parts.pop()[1:].strip()
         if len(parts) < 4:
             errors.append(f"Baris {lineno}: format kurang, pisahkan dengan |.")
             continue
@@ -57,7 +63,8 @@ def parse_manual_questions(raw: str) -> tuple[list[Question], list[str]]:
             errors.append(f"Baris {lineno}: soal kosong.")
             continue
         try:
-            questions.append(Question(prompt, options, answer_index, source="ditulis host"))
+            questions.append(Question(prompt, options, answer_index, source="ditulis host",
+                                      secret=secret))
         except ValidationError as exc:
             errors.append(f"Baris {lineno}: {exc}")
     return questions, errors

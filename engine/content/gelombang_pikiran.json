@@ -1,0 +1,21 @@
+{
+  "game_id": "gelombang_pikiran",
+  "format": "prompt = spektrum, options = 5 posisi berurutan kiri ke kanan, answer_index = target, secret = contoh petunjuk",
+  "items": [
+    {"prompt": "Dingin ↔ Panas", "options": ["Sangat dingin", "Dingin", "Sedang", "Panas", "Sangat panas"], "answer_index": 3, "secret": "kopi tubruk"},
+    {"prompt": "Murah ↔ Mahal", "options": ["Sangat murah", "Murah", "Sedang", "Mahal", "Sangat mahal"], "answer_index": 1, "secret": "gorengan"},
+    {"prompt": "Sehat ↔ Tidak sehat", "options": ["Sangat sehat", "Sehat", "Biasa", "Kurang sehat", "Tidak sehat"], "answer_index": 3, "secret": "mi instan tengah malam"},
+    {"prompt": "Mudah ↔ Sulit", "options": ["Sangat mudah", "Mudah", "Sedang", "Sulit", "Sangat sulit"], "answer_index": 4, "secret": "hafal 30 juz"},
+    {"prompt": "Santai ↔ Menegangkan", "options": ["Sangat santai", "Santai", "Biasa", "Tegang", "Sangat tegang"], "answer_index": 3, "secret": "sidang skripsi"},
+    {"prompt": "Jarang ↔ Sering", "options": ["Hampir tidak pernah", "Jarang", "Kadang", "Sering", "Setiap hari"], "answer_index": 4, "secret": "buka WhatsApp"},
+    {"prompt": "Kecil ↔ Besar", "options": ["Sangat kecil", "Kecil", "Sedang", "Besar", "Sangat besar"], "answer_index": 2, "secret": "kucing"},
+    {"prompt": "Membosankan ↔ Seru", "options": ["Sangat membosankan", "Membosankan", "Biasa", "Seru", "Sangat seru"], "answer_index": 1, "secret": "antre di bank"},
+    {"prompt": "Lambat ↔ Cepat", "options": ["Sangat lambat", "Lambat", "Sedang", "Cepat", "Sangat cepat"], "answer_index": 0, "secret": "siput"},
+    {"prompt": "Kuno ↔ Modern", "options": ["Sangat kuno", "Kuno", "Netral", "Modern", "Sangat modern"], "answer_index": 3, "secret": "QRIS"},
+    {"prompt": "Manis ↔ Pahit", "options": ["Sangat manis", "Manis", "Tawar", "Pahit", "Sangat pahit"], "answer_index": 0, "secret": "es teh warung"},
+    {"prompt": "Pendek ↔ Panjang", "options": ["Sangat pendek", "Pendek", "Sedang", "Panjang", "Sangat panjang"], "answer_index": 4, "secret": "antrean sembako"},
+    {"prompt": "Sepi ↔ Ramai", "options": ["Sangat sepi", "Sepi", "Biasa", "Ramai", "Sangat ramai"], "answer_index": 4, "secret": "pasar malam Ramadan"},
+    {"prompt": "Tidak penting ↔ Sangat penting", "options": ["Tidak penting", "Kurang penting", "Biasa", "Penting", "Sangat penting"], "answer_index": 4, "secret": "sholat lima waktu"},
+    {"prompt": "Ringan ↔ Berat", "options": ["Sangat ringan", "Ringan", "Sedang", "Berat", "Sangat berat"], "answer_index": 1, "secret": "tas kosong"}
+  ]
+}

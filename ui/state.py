@@ -1,4 +1,4 @@
-"""State global Streamlit: store room, layanan (adapter), dan helper URL.
+﻿"""State global Streamlit: store room, layanan (adapter), dan helper URL.
 
 Satu proses Streamlit Cloud = satu RoomStore di st.cache_resource.
 """
@@ -48,6 +48,13 @@ def get_custom_slot() -> CustomSlot:
     return CustomSlot()
 
 
+def library_games():
+    """5 game library dari katalog Data Engineer (data_engineering/catalog)."""
+    from engine.library import load_library
+
+    return load_library()
+
+
 def catalog_games() -> tuple[list[GameCard], MissingPart | None]:
     """Katalog game dari PM. Kosong selama adapter katalog belum tersedia."""
     services = get_services()
@@ -59,7 +66,7 @@ def catalog_games() -> tuple[list[GameCard], MissingPart | None]:
         return [], exc.missing
 
 
-def ranked_games(n: int = 10) -> tuple[list[GameCard], MissingPart | None]:
+def ranked_games(n: int = 5) -> tuple[list[GameCard], MissingPart | None]:
     """Ranking Top-N dari ML. Kosong selama model belum tersedia."""
     services = get_services()
     if not services.has("ranker"):

@@ -1,4 +1,4 @@
-"""Halaman Streamlit: jalan tanpa exception dan jujur soal bagian yang belum ada."""
+﻿"""Halaman Streamlit: jalan tanpa exception dan jujur soal bagian yang belum ada."""
 from __future__ import annotations
 
 import re
@@ -41,7 +41,6 @@ def test_semua_halaman_render_tanpa_exception(page):
 
 
 @pytest.mark.parametrize("page,owner,path", [
-    ("Tren", "Harits", "data/real/"),
     ("Tren", "Raja Rafli", "models/"),
     ("Model", "Raja Rafli", "models/"),
     ("Chat dengan Game Master", "Aisyah", "agent/"),
@@ -53,11 +52,22 @@ def test_halaman_menyebut_belum_tersedia_pemilik_dan_path(page, owner, path):
     assert path in text
 
 
-def test_tren_dan_model_tidak_menampilkan_angka_karangan():
-    for page in ("Tren", "Model"):
-        at = _page(page)
-        assert not at.dataframe, f"{page} tidak boleh menampilkan tabel tanpa data asli"
-        assert not at.metric, f"{page} tidak boleh menampilkan metrik tanpa data asli"
+def test_model_tidak_menampilkan_angka_karangan():
+    at = _page("Model")
+    assert not at.dataframe, "Model tidak boleh menampilkan tabel tanpa data asli"
+    assert not at.metric, "Model tidak boleh menampilkan metrik tanpa data asli"
+
+
+def test_tren_memakai_data_asli_5_game_tanpa_ranking_karangan():
+    from engine import trend_data
+
+    at = _page("Tren")
+    summary = trend_data.latest_summary()
+    assert len(summary) == 5  # 5 game library, bukan Top-10/15 game
+    assert len(at.dataframe) == 1  # hanya tabel data tren mentah, tanpa tabel skor ranking
+    text = _text(at)
+    assert "5 game" in text and "1 slot custom" in text
+    assert "Top-10" not in text and "15 game" not in text
 
 
 def test_chat_tidak_membuka_room_tanpa_agent():
