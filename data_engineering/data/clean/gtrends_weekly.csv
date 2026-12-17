@@ -1,110 +1,110 @@
 week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
-2024-12-02,ctx_among_us,among us,20261217-1,5.0,40.0,9.359
-2024-12-09,ctx_among_us,among us,20261217-1,6.0,36.0,11.231
-2024-12-16,ctx_among_us,among us,20261217-1,6.0,31.0,11.231
-2024-12-23,ctx_among_us,among us,20261217-1,6.0,16.0,11.231
-2024-12-30,ctx_among_us,among us,20261217-1,7.0,15.0,13.103
-2025-01-06,ctx_among_us,among us,20261217-1,6.0,46.0,11.231
-2025-01-13,ctx_among_us,among us,20261217-1,5.0,63.0,9.359
-2025-01-20,ctx_among_us,among us,20261217-1,5.0,62.0,9.359
-2025-01-27,ctx_among_us,among us,20261217-1,6.0,27.0,11.231
-2025-02-03,ctx_among_us,among us,20261217-1,6.0,69.0,11.231
-2025-02-10,ctx_among_us,among us,20261217-1,5.0,72.0,9.359
-2025-02-17,ctx_among_us,among us,20261217-1,5.0,70.0,9.359
-2025-02-24,ctx_among_us,among us,20261217-1,6.0,48.0,11.231
-2025-03-03,ctx_among_us,among us,20261217-1,6.0,30.0,11.231
-2025-03-10,ctx_among_us,among us,20261217-1,6.0,41.0,11.231
-2025-03-17,ctx_among_us,among us,20261217-1,5.0,48.0,9.359
-2025-03-24,ctx_among_us,among us,20261217-1,6.0,16.0,11.231
-2025-03-31,ctx_among_us,among us,20261217-1,6.0,6.0,11.231
-2025-04-07,ctx_among_us,among us,20261217-1,5.0,25.0,9.359
-2025-04-14,ctx_among_us,among us,20261217-1,4.0,38.0,7.487
-2025-04-21,ctx_among_us,among us,20261217-1,5.0,46.0,9.359
-2025-04-28,ctx_among_us,among us,20261217-1,5.0,45.0,9.359
-2025-05-05,ctx_among_us,among us,20261217-1,7.0,52.0,13.103
-2025-05-12,ctx_among_us,among us,20261217-1,10.0,40.0,18.718
-2025-05-19,ctx_among_us,among us,20261217-1,7.0,58.0,13.103
-2025-05-26,ctx_among_us,among us,20261217-1,8.0,38.0,14.974
-2025-06-02,ctx_among_us,among us,20261217-1,7.0,25.0,13.103
-2025-06-09,ctx_among_us,among us,20261217-1,7.0,25.0,13.103
-2025-06-16,ctx_among_us,among us,20261217-1,10.0,25.0,18.718
-2025-06-23,ctx_among_us,among us,20261217-1,10.0,19.0,18.718
-2025-06-30,ctx_among_us,among us,20261217-1,9.0,17.0,16.846
-2025-07-07,ctx_among_us,among us,20261217-1,6.0,25.0,11.231
-2025-07-14,ctx_among_us,among us,20261217-1,6.0,49.0,11.231
-2025-07-21,ctx_among_us,among us,20261217-1,5.0,73.0,9.359
-2025-07-28,ctx_among_us,among us,20261217-1,5.0,76.0,9.359
-2025-08-04,ctx_among_us,among us,20261217-1,5.0,84.0,9.359
-2025-08-11,ctx_among_us,among us,20261217-1,5.0,82.0,9.359
-2025-08-18,ctx_among_us,among us,20261217-1,4.0,80.0,7.487
-2025-08-25,ctx_among_us,among us,20261217-1,5.0,100.0,9.359
-2025-09-01,ctx_among_us,among us,20261217-1,6.0,81.0,11.231
-2025-09-08,ctx_among_us,among us,20261217-1,6.0,91.0,11.231
-2025-09-15,ctx_among_us,among us,20261217-1,5.0,96.0,9.359
-2025-09-22,ctx_among_us,among us,20261217-1,4.0,89.0,7.487
-2025-09-29,ctx_among_us,among us,20261217-1,5.0,85.0,9.359
-2025-10-06,ctx_among_us,among us,20261217-1,4.0,96.0,7.487
-2025-10-13,ctx_among_us,among us,20261217-1,4.0,92.0,7.487
-2025-10-20,ctx_among_us,among us,20261217-1,5.0,91.0,9.359
-2025-10-27,ctx_among_us,among us,20261217-1,5.0,87.0,9.359
-2025-11-03,ctx_among_us,among us,20261217-1,4.0,77.0,7.487
-2025-11-10,ctx_among_us,among us,20261217-1,5.0,89.0,9.359
-2025-11-17,ctx_among_us,among us,20261217-1,5.0,85.0,9.359
-2025-11-24,ctx_among_us,among us,20261217-1,6.0,65.0,11.231
-2025-12-01,ctx_among_us,among us,20261217-1,7.0,43.0,13.103
-2025-12-08,ctx_among_us,among us,20261217-1,6.0,35.0,11.231
-2025-12-15,ctx_among_us,among us,20261217-1,6.0,32.0,11.231
-2025-12-22,ctx_among_us,among us,20261217-1,5.0,16.0,9.359
-2025-12-29,ctx_among_us,among us,20261217-1,7.0,15.0,13.103
-2026-01-05,ctx_among_us,among us,20261217-1,5.0,37.0,9.359
-2026-01-12,ctx_among_us,among us,20261217-1,4.0,43.0,7.487
-2026-01-19,ctx_among_us,among us,20261217-1,6.0,56.0,11.231
-2026-01-26,ctx_among_us,among us,20261217-1,6.0,66.0,11.231
-2026-02-02,ctx_among_us,among us,20261217-1,6.0,61.0,11.231
-2026-02-09,ctx_among_us,among us,20261217-1,6.0,59.0,11.231
-2026-02-16,ctx_among_us,among us,20261217-1,7.0,15.0,13.103
-2026-02-23,ctx_among_us,among us,20261217-1,6.0,58.0,11.231
-2026-03-02,ctx_among_us,among us,20261217-1,6.0,56.0,11.231
-2026-03-09,ctx_among_us,among us,20261217-1,6.0,51.0,11.231
-2026-03-16,ctx_among_us,among us,20261217-1,7.0,13.0,13.103
-2026-03-23,ctx_among_us,among us,20261217-1,7.0,14.0,13.103
-2026-03-30,ctx_among_us,among us,20261217-1,6.0,39.0,11.231
-2026-04-06,ctx_among_us,among us,20261217-1,7.0,50.0,13.103
-2026-04-13,ctx_among_us,among us,20261217-1,6.0,58.0,11.231
-2026-04-20,ctx_among_us,among us,20261217-1,6.0,58.0,11.231
-2026-04-27,ctx_among_us,among us,20261217-1,8.0,67.0,14.974
-2026-05-04,ctx_among_us,among us,20261217-1,7.0,51.0,13.103
-2026-05-11,ctx_among_us,among us,20261217-1,8.0,43.0,14.974
-2026-05-18,ctx_among_us,among us,20261217-1,7.0,50.0,13.103
-2026-05-25,ctx_among_us,among us,20261217-1,8.0,26.0,14.974
-2026-06-01,ctx_among_us,among us,20261217-1,9.0,26.0,16.846
-2026-06-08,ctx_among_us,among us,20261217-1,12.0,26.0,22.462
-2026-06-15,ctx_among_us,among us,20261217-1,12.0,20.0,22.462
-2026-06-22,ctx_among_us,among us,20261217-1,11.0,21.0,20.59
-2026-06-29,ctx_among_us,among us,20261217-1,9.0,15.0,16.846
-2026-07-06,ctx_among_us,among us,20261217-1,9.0,19.0,16.846
-2026-07-13,ctx_among_us,among us,20261217-1,7.0,41.0,13.103
-2026-07-20,ctx_among_us,among us,20261217-1,7.0,70.0,13.103
-2026-07-27,ctx_among_us,among us,20261217-1,6.0,71.0,11.231
-2026-08-03,ctx_among_us,among us,20261217-1,6.0,72.0,11.231
-2026-08-10,ctx_among_us,among us,20261217-1,6.0,75.0,11.231
-2026-08-17,ctx_among_us,among us,20261217-1,7.0,66.0,13.103
-2026-08-24,ctx_among_us,among us,20261217-1,6.0,69.0,11.231
-2026-08-31,ctx_among_us,among us,20261217-1,7.0,80.0,13.103
-2026-09-07,ctx_among_us,among us,20261217-1,7.0,82.0,13.103
-2026-09-14,ctx_among_us,among us,20261217-1,6.0,79.0,11.231
-2026-09-21,ctx_among_us,among us,20261217-1,5.0,78.0,9.359
-2026-09-28,ctx_among_us,among us,20261217-1,7.0,79.0,13.103
-2026-10-05,ctx_among_us,among us,20261217-1,7.0,79.0,13.103
-2026-10-12,ctx_among_us,among us,20261217-1,6.0,84.0,11.231
-2026-10-19,ctx_among_us,among us,20261217-1,7.0,91.0,13.103
-2026-10-26,ctx_among_us,among us,20261217-1,6.0,71.0,11.231
-2026-11-02,ctx_among_us,among us,20261217-1,6.0,71.0,11.231
-2026-11-09,ctx_among_us,among us,20261217-1,6.0,73.0,11.231
-2026-11-16,ctx_among_us,among us,20261217-1,6.0,75.0,11.231
-2026-11-23,ctx_among_us,among us,20261217-1,6.0,62.0,11.231
-2026-11-30,ctx_among_us,among us,20261217-1,5.0,40.0,9.359
-2026-12-07,ctx_among_us,among us,20261217-1,5.0,34.0,9.359
+2024-12-02,ctx_among_us,among us,20261217-1,5.0,40.0,9.361
+2024-12-09,ctx_among_us,among us,20261217-1,6.0,36.0,11.233
+2024-12-16,ctx_among_us,among us,20261217-1,6.0,31.0,11.233
+2024-12-23,ctx_among_us,among us,20261217-1,7.0,16.0,13.105
+2024-12-30,ctx_among_us,among us,20261217-1,7.0,15.0,13.105
+2025-01-06,ctx_among_us,among us,20261217-1,6.0,46.0,11.233
+2025-01-13,ctx_among_us,among us,20261217-1,6.0,63.0,11.233
+2025-01-20,ctx_among_us,among us,20261217-1,5.0,62.0,9.361
+2025-01-27,ctx_among_us,among us,20261217-1,6.0,27.0,11.233
+2025-02-03,ctx_among_us,among us,20261217-1,5.0,69.0,9.361
+2025-02-10,ctx_among_us,among us,20261217-1,5.0,72.0,9.361
+2025-02-17,ctx_among_us,among us,20261217-1,5.0,70.0,9.361
+2025-02-24,ctx_among_us,among us,20261217-1,5.0,48.0,9.361
+2025-03-03,ctx_among_us,among us,20261217-1,7.0,30.0,13.105
+2025-03-10,ctx_among_us,among us,20261217-1,6.0,41.0,11.233
+2025-03-17,ctx_among_us,among us,20261217-1,5.0,48.0,9.361
+2025-03-24,ctx_among_us,among us,20261217-1,6.0,16.0,11.233
+2025-03-31,ctx_among_us,among us,20261217-1,6.0,6.0,11.233
+2025-04-07,ctx_among_us,among us,20261217-1,5.0,25.0,9.361
+2025-04-14,ctx_among_us,among us,20261217-1,4.0,38.0,7.489
+2025-04-21,ctx_among_us,among us,20261217-1,5.0,46.0,9.361
+2025-04-28,ctx_among_us,among us,20261217-1,5.0,45.0,9.361
+2025-05-05,ctx_among_us,among us,20261217-1,7.0,52.0,13.105
+2025-05-12,ctx_among_us,among us,20261217-1,10.0,40.0,18.721
+2025-05-19,ctx_among_us,among us,20261217-1,7.0,58.0,13.105
+2025-05-26,ctx_among_us,among us,20261217-1,8.0,38.0,14.977
+2025-06-02,ctx_among_us,among us,20261217-1,7.0,25.0,13.105
+2025-06-09,ctx_among_us,among us,20261217-1,7.0,25.0,13.105
+2025-06-16,ctx_among_us,among us,20261217-1,10.0,25.0,18.721
+2025-06-23,ctx_among_us,among us,20261217-1,10.0,19.0,18.721
+2025-06-30,ctx_among_us,among us,20261217-1,9.0,17.0,16.849
+2025-07-07,ctx_among_us,among us,20261217-1,6.0,25.0,11.233
+2025-07-14,ctx_among_us,among us,20261217-1,6.0,49.0,11.233
+2025-07-21,ctx_among_us,among us,20261217-1,6.0,73.0,11.233
+2025-07-28,ctx_among_us,among us,20261217-1,5.0,76.0,9.361
+2025-08-04,ctx_among_us,among us,20261217-1,5.0,84.0,9.361
+2025-08-11,ctx_among_us,among us,20261217-1,5.0,82.0,9.361
+2025-08-18,ctx_among_us,among us,20261217-1,4.0,80.0,7.489
+2025-08-25,ctx_among_us,among us,20261217-1,5.0,100.0,9.361
+2025-09-01,ctx_among_us,among us,20261217-1,6.0,81.0,11.233
+2025-09-08,ctx_among_us,among us,20261217-1,6.0,91.0,11.233
+2025-09-15,ctx_among_us,among us,20261217-1,5.0,96.0,9.361
+2025-09-22,ctx_among_us,among us,20261217-1,4.0,89.0,7.489
+2025-09-29,ctx_among_us,among us,20261217-1,5.0,85.0,9.361
+2025-10-06,ctx_among_us,among us,20261217-1,4.0,96.0,7.489
+2025-10-13,ctx_among_us,among us,20261217-1,4.0,92.0,7.489
+2025-10-20,ctx_among_us,among us,20261217-1,5.0,91.0,9.361
+2025-10-27,ctx_among_us,among us,20261217-1,5.0,87.0,9.361
+2025-11-03,ctx_among_us,among us,20261217-1,4.0,77.0,7.489
+2025-11-10,ctx_among_us,among us,20261217-1,5.0,89.0,9.361
+2025-11-17,ctx_among_us,among us,20261217-1,5.0,85.0,9.361
+2025-11-24,ctx_among_us,among us,20261217-1,6.0,65.0,11.233
+2025-12-01,ctx_among_us,among us,20261217-1,7.0,43.0,13.105
+2025-12-08,ctx_among_us,among us,20261217-1,6.0,35.0,11.233
+2025-12-15,ctx_among_us,among us,20261217-1,6.0,32.0,11.233
+2025-12-22,ctx_among_us,among us,20261217-1,5.0,16.0,9.361
+2025-12-29,ctx_among_us,among us,20261217-1,7.0,15.0,13.105
+2026-01-05,ctx_among_us,among us,20261217-1,5.0,37.0,9.361
+2026-01-12,ctx_among_us,among us,20261217-1,4.0,43.0,7.489
+2026-01-19,ctx_among_us,among us,20261217-1,6.0,56.0,11.233
+2026-01-26,ctx_among_us,among us,20261217-1,6.0,66.0,11.233
+2026-02-02,ctx_among_us,among us,20261217-1,6.0,61.0,11.233
+2026-02-09,ctx_among_us,among us,20261217-1,6.0,59.0,11.233
+2026-02-16,ctx_among_us,among us,20261217-1,7.0,15.0,13.105
+2026-02-23,ctx_among_us,among us,20261217-1,6.0,58.0,11.233
+2026-03-02,ctx_among_us,among us,20261217-1,6.0,56.0,11.233
+2026-03-09,ctx_among_us,among us,20261217-1,6.0,51.0,11.233
+2026-03-16,ctx_among_us,among us,20261217-1,7.0,13.0,13.105
+2026-03-23,ctx_among_us,among us,20261217-1,7.0,14.0,13.105
+2026-03-30,ctx_among_us,among us,20261217-1,6.0,39.0,11.233
+2026-04-06,ctx_among_us,among us,20261217-1,7.0,50.0,13.105
+2026-04-13,ctx_among_us,among us,20261217-1,6.0,58.0,11.233
+2026-04-20,ctx_among_us,among us,20261217-1,6.0,58.0,11.233
+2026-04-27,ctx_among_us,among us,20261217-1,8.0,67.0,14.977
+2026-05-04,ctx_among_us,among us,20261217-1,7.0,51.0,13.105
+2026-05-11,ctx_among_us,among us,20261217-1,8.0,43.0,14.977
+2026-05-18,ctx_among_us,among us,20261217-1,8.0,50.0,14.977
+2026-05-25,ctx_among_us,among us,20261217-1,8.0,26.0,14.977
+2026-06-01,ctx_among_us,among us,20261217-1,9.0,26.0,16.849
+2026-06-08,ctx_among_us,among us,20261217-1,12.0,26.0,22.466
+2026-06-15,ctx_among_us,among us,20261217-1,12.0,20.0,22.466
+2026-06-22,ctx_among_us,among us,20261217-1,11.0,21.0,20.593
+2026-06-29,ctx_among_us,among us,20261217-1,9.0,15.0,16.849
+2026-07-06,ctx_among_us,among us,20261217-1,9.0,19.0,16.849
+2026-07-13,ctx_among_us,among us,20261217-1,7.0,41.0,13.105
+2026-07-20,ctx_among_us,among us,20261217-1,7.0,70.0,13.105
+2026-07-27,ctx_among_us,among us,20261217-1,6.0,71.0,11.233
+2026-08-03,ctx_among_us,among us,20261217-1,6.0,72.0,11.233
+2026-08-10,ctx_among_us,among us,20261217-1,6.0,75.0,11.233
+2026-08-17,ctx_among_us,among us,20261217-1,7.0,66.0,13.105
+2026-08-24,ctx_among_us,among us,20261217-1,6.0,69.0,11.233
+2026-08-31,ctx_among_us,among us,20261217-1,7.0,80.0,13.105
+2026-09-07,ctx_among_us,among us,20261217-1,7.0,82.0,13.105
+2026-09-14,ctx_among_us,among us,20261217-1,7.0,79.0,13.105
+2026-09-21,ctx_among_us,among us,20261217-1,5.0,78.0,9.361
+2026-09-28,ctx_among_us,among us,20261217-1,7.0,79.0,13.105
+2026-10-05,ctx_among_us,among us,20261217-1,7.0,79.0,13.105
+2026-10-12,ctx_among_us,among us,20261217-1,6.0,84.0,11.233
+2026-10-19,ctx_among_us,among us,20261217-1,7.0,91.0,13.105
+2026-10-26,ctx_among_us,among us,20261217-1,6.0,71.0,11.233
+2026-11-02,ctx_among_us,among us,20261217-1,6.0,71.0,11.233
+2026-11-09,ctx_among_us,among us,20261217-1,6.0,73.0,11.233
+2026-11-16,ctx_among_us,among us,20261217-1,6.0,75.0,11.233
+2026-11-23,ctx_among_us,among us,20261217-1,6.0,62.0,11.233
+2026-11-30,ctx_among_us,among us,20261217-1,6.0,39.0,11.233
+2026-12-07,ctx_among_us,among us,20261217-1,5.0,34.0,9.361
 2024-12-02,ctx_codenames,codenames,20261217-1,0.0,40.0,0.0
 2024-12-09,ctx_codenames,codenames,20261217-1,0.0,36.0,0.0
 2024-12-16,ctx_codenames,codenames,20261217-1,0.0,31.0,0.0
@@ -205,11 +205,11 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2026-10-12,ctx_codenames,codenames,20261217-1,0.0,84.0,0.0
 2026-10-19,ctx_codenames,codenames,20261217-1,0.0,91.0,0.0
 2026-10-26,ctx_codenames,codenames,20261217-1,0.0,71.0,0.0
-2026-11-02,ctx_codenames,codenames,20261217-1,1.0,71.0,1.872
+2026-11-02,ctx_codenames,codenames,20261217-1,0.0,71.0,0.0
 2026-11-09,ctx_codenames,codenames,20261217-1,0.0,73.0,0.0
 2026-11-16,ctx_codenames,codenames,20261217-1,0.0,75.0,0.0
 2026-11-23,ctx_codenames,codenames,20261217-1,0.0,62.0,0.0
-2026-11-30,ctx_codenames,codenames,20261217-1,0.0,40.0,0.0
+2026-11-30,ctx_codenames,codenames,20261217-1,0.0,39.0,0.0
 2026-12-07,ctx_codenames,codenames,20261217-1,0.0,34.0,0.0
 2024-12-02,ctx_jackbox,jackbox,20261217-1,0.0,40.0,0.0
 2024-12-09,ctx_jackbox,jackbox,20261217-1,0.0,36.0,0.0
@@ -240,7 +240,7 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2025-06-02,ctx_jackbox,jackbox,20261217-1,0.0,25.0,0.0
 2025-06-09,ctx_jackbox,jackbox,20261217-1,0.0,25.0,0.0
 2025-06-16,ctx_jackbox,jackbox,20261217-1,0.0,25.0,0.0
-2025-06-23,ctx_jackbox,jackbox,20261217-1,0.0,19.0,0.0
+2025-06-23,ctx_jackbox,jackbox,20261217-1,1.0,19.0,1.872
 2025-06-30,ctx_jackbox,jackbox,20261217-1,0.0,17.0,0.0
 2025-07-07,ctx_jackbox,jackbox,20261217-1,0.0,25.0,0.0
 2025-07-14,ctx_jackbox,jackbox,20261217-1,0.0,49.0,0.0
@@ -278,7 +278,7 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2026-02-23,ctx_jackbox,jackbox,20261217-1,0.0,58.0,0.0
 2026-03-02,ctx_jackbox,jackbox,20261217-1,1.0,56.0,1.872
 2026-03-09,ctx_jackbox,jackbox,20261217-1,0.0,51.0,0.0
-2026-03-16,ctx_jackbox,jackbox,20261217-1,0.0,13.0,0.0
+2026-03-16,ctx_jackbox,jackbox,20261217-1,1.0,13.0,1.872
 2026-03-23,ctx_jackbox,jackbox,20261217-1,0.0,14.0,0.0
 2026-03-30,ctx_jackbox,jackbox,20261217-1,0.0,39.0,0.0
 2026-04-06,ctx_jackbox,jackbox,20261217-1,1.0,50.0,1.872
@@ -300,7 +300,7 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2026-07-27,ctx_jackbox,jackbox,20261217-1,0.0,71.0,0.0
 2026-08-03,ctx_jackbox,jackbox,20261217-1,0.0,72.0,0.0
 2026-08-10,ctx_jackbox,jackbox,20261217-1,0.0,75.0,0.0
-2026-08-17,ctx_jackbox,jackbox,20261217-1,0.0,66.0,0.0
+2026-08-17,ctx_jackbox,jackbox,20261217-1,1.0,66.0,1.872
 2026-08-24,ctx_jackbox,jackbox,20261217-1,0.0,69.0,0.0
 2026-08-31,ctx_jackbox,jackbox,20261217-1,1.0,80.0,1.872
 2026-09-07,ctx_jackbox,jackbox,20261217-1,0.0,82.0,0.0
@@ -315,220 +315,220 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2026-11-09,ctx_jackbox,jackbox,20261217-1,0.0,73.0,0.0
 2026-11-16,ctx_jackbox,jackbox,20261217-1,0.0,75.0,0.0
 2026-11-23,ctx_jackbox,jackbox,20261217-1,0.0,62.0,0.0
-2026-11-30,ctx_jackbox,jackbox,20261217-1,0.0,40.0,0.0
+2026-11-30,ctx_jackbox,jackbox,20261217-1,0.0,39.0,0.0
 2026-12-07,ctx_jackbox,jackbox,20261217-1,0.0,34.0,0.0
-2024-12-02,ctx_pictionary,tebak gambar,20261217-1,16.0,40.0,29.949
-2024-12-09,ctx_pictionary,tebak gambar,20261217-1,19.0,36.0,35.564
-2024-12-16,ctx_pictionary,tebak gambar,20261217-1,21.0,31.0,39.308
-2024-12-23,ctx_pictionary,tebak gambar,20261217-1,26.0,16.0,48.667
-2024-12-30,ctx_pictionary,tebak gambar,20261217-1,22.0,15.0,41.18
-2025-01-06,ctx_pictionary,tebak gambar,20261217-1,18.0,46.0,33.692
-2025-01-13,ctx_pictionary,tebak gambar,20261217-1,17.0,63.0,31.821
-2025-01-20,ctx_pictionary,tebak gambar,20261217-1,17.0,62.0,31.821
-2025-01-27,ctx_pictionary,tebak gambar,20261217-1,19.0,27.0,35.564
-2025-02-03,ctx_pictionary,tebak gambar,20261217-1,16.0,69.0,29.949
-2025-02-10,ctx_pictionary,tebak gambar,20261217-1,16.0,72.0,29.949
-2025-02-17,ctx_pictionary,tebak gambar,20261217-1,16.0,70.0,29.949
-2025-02-24,ctx_pictionary,tebak gambar,20261217-1,15.0,48.0,28.077
-2025-03-03,ctx_pictionary,tebak gambar,20261217-1,17.0,30.0,31.821
-2025-03-10,ctx_pictionary,tebak gambar,20261217-1,16.0,41.0,29.949
-2025-03-17,ctx_pictionary,tebak gambar,20261217-1,13.0,48.0,24.333
-2025-03-24,ctx_pictionary,tebak gambar,20261217-1,12.0,16.0,22.462
-2025-03-31,ctx_pictionary,tebak gambar,20261217-1,12.0,6.0,22.462
-2025-04-07,ctx_pictionary,tebak gambar,20261217-1,12.0,25.0,22.462
-2025-04-14,ctx_pictionary,tebak gambar,20261217-1,11.0,38.0,20.59
-2025-04-21,ctx_pictionary,tebak gambar,20261217-1,12.0,46.0,22.462
-2025-04-28,ctx_pictionary,tebak gambar,20261217-1,12.0,45.0,22.462
-2025-05-05,ctx_pictionary,tebak gambar,20261217-1,12.0,52.0,22.462
-2025-05-12,ctx_pictionary,tebak gambar,20261217-1,13.0,40.0,24.333
-2025-05-19,ctx_pictionary,tebak gambar,20261217-1,13.0,58.0,24.333
-2025-05-26,ctx_pictionary,tebak gambar,20261217-1,12.0,38.0,22.462
-2025-06-02,ctx_pictionary,tebak gambar,20261217-1,11.0,25.0,20.59
-2025-06-09,ctx_pictionary,tebak gambar,20261217-1,12.0,25.0,22.462
-2025-06-16,ctx_pictionary,tebak gambar,20261217-1,12.0,25.0,22.462
-2025-06-23,ctx_pictionary,tebak gambar,20261217-1,13.0,19.0,24.333
-2025-06-30,ctx_pictionary,tebak gambar,20261217-1,14.0,17.0,26.205
-2025-07-07,ctx_pictionary,tebak gambar,20261217-1,14.0,25.0,26.205
-2025-07-14,ctx_pictionary,tebak gambar,20261217-1,15.0,49.0,28.077
-2025-07-21,ctx_pictionary,tebak gambar,20261217-1,13.0,73.0,24.333
-2025-07-28,ctx_pictionary,tebak gambar,20261217-1,13.0,76.0,24.333
-2025-08-04,ctx_pictionary,tebak gambar,20261217-1,12.0,84.0,22.462
-2025-08-11,ctx_pictionary,tebak gambar,20261217-1,14.0,82.0,26.205
-2025-08-18,ctx_pictionary,tebak gambar,20261217-1,14.0,80.0,26.205
-2025-08-25,ctx_pictionary,tebak gambar,20261217-1,13.0,100.0,24.333
-2025-09-01,ctx_pictionary,tebak gambar,20261217-1,13.0,81.0,24.333
-2025-09-08,ctx_pictionary,tebak gambar,20261217-1,12.0,91.0,22.462
-2025-09-15,ctx_pictionary,tebak gambar,20261217-1,12.0,96.0,22.462
-2025-09-22,ctx_pictionary,tebak gambar,20261217-1,12.0,89.0,22.462
-2025-09-29,ctx_pictionary,tebak gambar,20261217-1,11.0,85.0,20.59
-2025-10-06,ctx_pictionary,tebak gambar,20261217-1,12.0,96.0,22.462
-2025-10-13,ctx_pictionary,tebak gambar,20261217-1,13.0,92.0,24.333
-2025-10-20,ctx_pictionary,tebak gambar,20261217-1,13.0,91.0,24.333
-2025-10-27,ctx_pictionary,tebak gambar,20261217-1,12.0,87.0,22.462
-2025-11-03,ctx_pictionary,tebak gambar,20261217-1,10.0,77.0,18.718
-2025-11-10,ctx_pictionary,tebak gambar,20261217-1,11.0,89.0,20.59
-2025-11-17,ctx_pictionary,tebak gambar,20261217-1,12.0,85.0,22.462
-2025-11-24,ctx_pictionary,tebak gambar,20261217-1,12.0,65.0,22.462
-2025-12-01,ctx_pictionary,tebak gambar,20261217-1,10.0,43.0,18.718
-2025-12-08,ctx_pictionary,tebak gambar,20261217-1,12.0,35.0,22.462
-2025-12-15,ctx_pictionary,tebak gambar,20261217-1,12.0,32.0,22.462
-2025-12-22,ctx_pictionary,tebak gambar,20261217-1,13.0,16.0,24.333
-2025-12-29,ctx_pictionary,tebak gambar,20261217-1,12.0,15.0,22.462
-2026-01-05,ctx_pictionary,tebak gambar,20261217-1,11.0,37.0,20.59
-2026-01-12,ctx_pictionary,tebak gambar,20261217-1,12.0,43.0,22.462
-2026-01-19,ctx_pictionary,tebak gambar,20261217-1,11.0,56.0,20.59
-2026-01-26,ctx_pictionary,tebak gambar,20261217-1,10.0,66.0,18.718
-2026-02-02,ctx_pictionary,tebak gambar,20261217-1,11.0,61.0,20.59
-2026-02-09,ctx_pictionary,tebak gambar,20261217-1,11.0,59.0,20.59
-2026-02-16,ctx_pictionary,tebak gambar,20261217-1,9.0,15.0,16.846
-2026-02-23,ctx_pictionary,tebak gambar,20261217-1,11.0,58.0,20.59
-2026-03-02,ctx_pictionary,tebak gambar,20261217-1,10.0,56.0,18.718
-2026-03-09,ctx_pictionary,tebak gambar,20261217-1,10.0,51.0,18.718
-2026-03-16,ctx_pictionary,tebak gambar,20261217-1,9.0,13.0,16.846
-2026-03-23,ctx_pictionary,tebak gambar,20261217-1,10.0,14.0,18.718
-2026-03-30,ctx_pictionary,tebak gambar,20261217-1,9.0,39.0,16.846
-2026-04-06,ctx_pictionary,tebak gambar,20261217-1,9.0,50.0,16.846
-2026-04-13,ctx_pictionary,tebak gambar,20261217-1,9.0,58.0,16.846
-2026-04-20,ctx_pictionary,tebak gambar,20261217-1,8.0,58.0,14.974
-2026-04-27,ctx_pictionary,tebak gambar,20261217-1,8.0,67.0,14.974
-2026-05-04,ctx_pictionary,tebak gambar,20261217-1,9.0,51.0,16.846
-2026-05-11,ctx_pictionary,tebak gambar,20261217-1,10.0,43.0,18.718
-2026-05-18,ctx_pictionary,tebak gambar,20261217-1,9.0,50.0,16.846
-2026-05-25,ctx_pictionary,tebak gambar,20261217-1,7.0,26.0,13.103
-2026-06-01,ctx_pictionary,tebak gambar,20261217-1,8.0,26.0,14.974
-2026-06-08,ctx_pictionary,tebak gambar,20261217-1,8.0,26.0,14.974
-2026-06-15,ctx_pictionary,tebak gambar,20261217-1,8.0,20.0,14.974
-2026-06-22,ctx_pictionary,tebak gambar,20261217-1,8.0,21.0,14.974
-2026-06-29,ctx_pictionary,tebak gambar,20261217-1,9.0,15.0,16.846
-2026-07-06,ctx_pictionary,tebak gambar,20261217-1,9.0,19.0,16.846
-2026-07-13,ctx_pictionary,tebak gambar,20261217-1,11.0,41.0,20.59
-2026-07-20,ctx_pictionary,tebak gambar,20261217-1,11.0,70.0,20.59
-2026-07-27,ctx_pictionary,tebak gambar,20261217-1,10.0,71.0,18.718
-2026-08-03,ctx_pictionary,tebak gambar,20261217-1,10.0,72.0,18.718
-2026-08-10,ctx_pictionary,tebak gambar,20261217-1,9.0,75.0,16.846
-2026-08-17,ctx_pictionary,tebak gambar,20261217-1,10.0,66.0,18.718
-2026-08-24,ctx_pictionary,tebak gambar,20261217-1,10.0,69.0,18.718
-2026-08-31,ctx_pictionary,tebak gambar,20261217-1,10.0,80.0,18.718
-2026-09-07,ctx_pictionary,tebak gambar,20261217-1,8.0,82.0,14.974
-2026-09-14,ctx_pictionary,tebak gambar,20261217-1,8.0,79.0,14.974
-2026-09-21,ctx_pictionary,tebak gambar,20261217-1,8.0,78.0,14.974
-2026-09-28,ctx_pictionary,tebak gambar,20261217-1,9.0,79.0,16.846
-2026-10-05,ctx_pictionary,tebak gambar,20261217-1,8.0,79.0,14.974
-2026-10-12,ctx_pictionary,tebak gambar,20261217-1,8.0,84.0,14.974
-2026-10-19,ctx_pictionary,tebak gambar,20261217-1,9.0,91.0,16.846
-2026-10-26,ctx_pictionary,tebak gambar,20261217-1,9.0,71.0,16.846
-2026-11-02,ctx_pictionary,tebak gambar,20261217-1,9.0,71.0,16.846
-2026-11-09,ctx_pictionary,tebak gambar,20261217-1,10.0,73.0,18.718
-2026-11-16,ctx_pictionary,tebak gambar,20261217-1,10.0,75.0,18.718
-2026-11-23,ctx_pictionary,tebak gambar,20261217-1,9.0,62.0,16.846
-2026-11-30,ctx_pictionary,tebak gambar,20261217-1,7.0,40.0,13.103
-2026-12-07,ctx_pictionary,tebak gambar,20261217-1,7.0,34.0,13.103
-2024-12-02,ctx_truth_or_dare,truth or dare,20261217-2,5.0,40.0,9.359
-2024-12-09,ctx_truth_or_dare,truth or dare,20261217-2,5.0,36.0,9.359
-2024-12-16,ctx_truth_or_dare,truth or dare,20261217-2,6.0,31.0,11.231
-2024-12-23,ctx_truth_or_dare,truth or dare,20261217-2,6.0,16.0,11.231
-2024-12-30,ctx_truth_or_dare,truth or dare,20261217-2,5.0,15.0,9.359
-2025-01-06,ctx_truth_or_dare,truth or dare,20261217-2,5.0,46.0,9.359
-2025-01-13,ctx_truth_or_dare,truth or dare,20261217-2,4.0,63.0,7.487
-2025-01-20,ctx_truth_or_dare,truth or dare,20261217-2,4.0,62.0,7.487
-2025-01-27,ctx_truth_or_dare,truth or dare,20261217-2,4.0,27.0,7.487
-2025-02-03,ctx_truth_or_dare,truth or dare,20261217-2,3.0,69.0,5.615
-2025-02-10,ctx_truth_or_dare,truth or dare,20261217-2,4.0,72.0,7.487
-2025-02-17,ctx_truth_or_dare,truth or dare,20261217-2,4.0,70.0,7.487
-2025-02-24,ctx_truth_or_dare,truth or dare,20261217-2,4.0,48.0,7.487
-2025-03-03,ctx_truth_or_dare,truth or dare,20261217-2,4.0,30.0,7.487
-2025-03-10,ctx_truth_or_dare,truth or dare,20261217-2,4.0,41.0,7.487
-2025-03-17,ctx_truth_or_dare,truth or dare,20261217-2,4.0,48.0,7.487
-2025-03-24,ctx_truth_or_dare,truth or dare,20261217-2,5.0,16.0,9.359
-2025-03-31,ctx_truth_or_dare,truth or dare,20261217-2,5.0,6.0,9.359
-2025-04-07,ctx_truth_or_dare,truth or dare,20261217-2,4.0,25.0,7.487
-2025-04-14,ctx_truth_or_dare,truth or dare,20261217-2,3.0,38.0,5.615
-2025-04-21,ctx_truth_or_dare,truth or dare,20261217-2,4.0,46.0,7.487
-2025-04-28,ctx_truth_or_dare,truth or dare,20261217-2,4.0,45.0,7.487
-2025-05-05,ctx_truth_or_dare,truth or dare,20261217-2,4.0,52.0,7.487
-2025-05-12,ctx_truth_or_dare,truth or dare,20261217-2,5.0,40.0,9.359
-2025-05-19,ctx_truth_or_dare,truth or dare,20261217-2,4.0,58.0,7.487
-2025-05-26,ctx_truth_or_dare,truth or dare,20261217-2,4.0,38.0,7.487
-2025-06-02,ctx_truth_or_dare,truth or dare,20261217-2,4.0,25.0,7.487
-2025-06-09,ctx_truth_or_dare,truth or dare,20261217-2,5.0,25.0,9.359
-2025-06-16,ctx_truth_or_dare,truth or dare,20261217-2,5.0,25.0,9.359
-2025-06-23,ctx_truth_or_dare,truth or dare,20261217-2,5.0,19.0,9.359
-2025-06-30,ctx_truth_or_dare,truth or dare,20261217-2,4.0,17.0,7.487
-2025-07-07,ctx_truth_or_dare,truth or dare,20261217-2,4.0,25.0,7.487
-2025-07-14,ctx_truth_or_dare,truth or dare,20261217-2,4.0,49.0,7.487
-2025-07-21,ctx_truth_or_dare,truth or dare,20261217-2,4.0,73.0,7.487
-2025-07-28,ctx_truth_or_dare,truth or dare,20261217-2,4.0,76.0,7.487
-2025-08-04,ctx_truth_or_dare,truth or dare,20261217-2,5.0,84.0,9.359
-2025-08-11,ctx_truth_or_dare,truth or dare,20261217-2,4.0,82.0,7.487
-2025-08-18,ctx_truth_or_dare,truth or dare,20261217-2,4.0,80.0,7.487
-2025-08-25,ctx_truth_or_dare,truth or dare,20261217-2,4.0,100.0,7.487
-2025-09-01,ctx_truth_or_dare,truth or dare,20261217-2,4.0,81.0,7.487
-2025-09-08,ctx_truth_or_dare,truth or dare,20261217-2,4.0,91.0,7.487
-2025-09-15,ctx_truth_or_dare,truth or dare,20261217-2,5.0,96.0,9.359
-2025-09-22,ctx_truth_or_dare,truth or dare,20261217-2,6.0,89.0,11.231
-2025-09-29,ctx_truth_or_dare,truth or dare,20261217-2,4.0,85.0,7.487
-2025-10-06,ctx_truth_or_dare,truth or dare,20261217-2,5.0,96.0,9.359
-2025-10-13,ctx_truth_or_dare,truth or dare,20261217-2,5.0,92.0,9.359
-2025-10-20,ctx_truth_or_dare,truth or dare,20261217-2,5.0,91.0,9.359
-2025-10-27,ctx_truth_or_dare,truth or dare,20261217-2,5.0,87.0,9.359
-2025-11-03,ctx_truth_or_dare,truth or dare,20261217-2,5.0,77.0,9.359
-2025-11-10,ctx_truth_or_dare,truth or dare,20261217-2,4.0,89.0,7.487
-2025-11-17,ctx_truth_or_dare,truth or dare,20261217-2,5.0,85.0,9.359
-2025-11-24,ctx_truth_or_dare,truth or dare,20261217-2,4.0,65.0,7.487
-2025-12-01,ctx_truth_or_dare,truth or dare,20261217-2,4.0,43.0,7.487
-2025-12-08,ctx_truth_or_dare,truth or dare,20261217-2,5.0,35.0,9.359
-2025-12-15,ctx_truth_or_dare,truth or dare,20261217-2,5.0,32.0,9.359
-2025-12-22,ctx_truth_or_dare,truth or dare,20261217-2,6.0,16.0,11.231
-2025-12-29,ctx_truth_or_dare,truth or dare,20261217-2,5.0,15.0,9.359
-2026-01-05,ctx_truth_or_dare,truth or dare,20261217-2,4.0,37.0,7.487
-2026-01-12,ctx_truth_or_dare,truth or dare,20261217-2,4.0,43.0,7.487
-2026-01-19,ctx_truth_or_dare,truth or dare,20261217-2,4.0,56.0,7.487
-2026-01-26,ctx_truth_or_dare,truth or dare,20261217-2,5.0,66.0,9.359
-2026-02-02,ctx_truth_or_dare,truth or dare,20261217-2,4.0,61.0,7.487
-2026-02-09,ctx_truth_or_dare,truth or dare,20261217-2,4.0,59.0,7.487
-2026-02-16,ctx_truth_or_dare,truth or dare,20261217-2,5.0,15.0,9.359
-2026-02-23,ctx_truth_or_dare,truth or dare,20261217-2,4.0,58.0,7.487
-2026-03-02,ctx_truth_or_dare,truth or dare,20261217-2,4.0,56.0,7.487
-2026-03-09,ctx_truth_or_dare,truth or dare,20261217-2,4.0,51.0,7.487
-2026-03-16,ctx_truth_or_dare,truth or dare,20261217-2,4.0,13.0,7.487
-2026-03-23,ctx_truth_or_dare,truth or dare,20261217-2,4.0,14.0,7.487
-2026-03-30,ctx_truth_or_dare,truth or dare,20261217-2,4.0,39.0,7.487
-2026-04-06,ctx_truth_or_dare,truth or dare,20261217-2,4.0,50.0,7.487
-2026-04-13,ctx_truth_or_dare,truth or dare,20261217-2,4.0,58.0,7.487
-2026-04-20,ctx_truth_or_dare,truth or dare,20261217-2,4.0,58.0,7.487
-2026-04-27,ctx_truth_or_dare,truth or dare,20261217-2,4.0,67.0,7.487
-2026-05-04,ctx_truth_or_dare,truth or dare,20261217-2,4.0,51.0,7.487
-2026-05-11,ctx_truth_or_dare,truth or dare,20261217-2,4.0,43.0,7.487
-2026-05-18,ctx_truth_or_dare,truth or dare,20261217-2,4.0,50.0,7.487
-2026-05-25,ctx_truth_or_dare,truth or dare,20261217-2,3.0,26.0,5.615
-2026-06-01,ctx_truth_or_dare,truth or dare,20261217-2,3.0,26.0,5.615
-2026-06-08,ctx_truth_or_dare,truth or dare,20261217-2,3.0,26.0,5.615
-2026-06-15,ctx_truth_or_dare,truth or dare,20261217-2,3.0,20.0,5.615
-2026-06-22,ctx_truth_or_dare,truth or dare,20261217-2,4.0,21.0,7.487
-2026-06-29,ctx_truth_or_dare,truth or dare,20261217-2,3.0,15.0,5.615
-2026-07-06,ctx_truth_or_dare,truth or dare,20261217-2,3.0,19.0,5.615
-2026-07-13,ctx_truth_or_dare,truth or dare,20261217-2,3.0,41.0,5.615
-2026-07-20,ctx_truth_or_dare,truth or dare,20261217-2,3.0,70.0,5.615
-2026-07-27,ctx_truth_or_dare,truth or dare,20261217-2,3.0,71.0,5.615
-2026-08-03,ctx_truth_or_dare,truth or dare,20261217-2,3.0,72.0,5.615
-2026-08-10,ctx_truth_or_dare,truth or dare,20261217-2,3.0,75.0,5.615
-2026-08-17,ctx_truth_or_dare,truth or dare,20261217-2,4.0,66.0,7.487
-2026-08-24,ctx_truth_or_dare,truth or dare,20261217-2,4.0,69.0,7.487
-2026-08-31,ctx_truth_or_dare,truth or dare,20261217-2,4.0,80.0,7.487
-2026-09-07,ctx_truth_or_dare,truth or dare,20261217-2,3.0,82.0,5.615
-2026-09-14,ctx_truth_or_dare,truth or dare,20261217-2,4.0,79.0,7.487
-2026-09-21,ctx_truth_or_dare,truth or dare,20261217-2,4.0,78.0,7.487
-2026-09-28,ctx_truth_or_dare,truth or dare,20261217-2,4.0,79.0,7.487
-2026-10-05,ctx_truth_or_dare,truth or dare,20261217-2,4.0,79.0,7.487
-2026-10-12,ctx_truth_or_dare,truth or dare,20261217-2,3.0,84.0,5.615
-2026-10-19,ctx_truth_or_dare,truth or dare,20261217-2,4.0,91.0,7.487
-2026-10-26,ctx_truth_or_dare,truth or dare,20261217-2,3.0,71.0,5.615
-2026-11-02,ctx_truth_or_dare,truth or dare,20261217-2,4.0,71.0,7.487
-2026-11-09,ctx_truth_or_dare,truth or dare,20261217-2,4.0,73.0,7.487
-2026-11-16,ctx_truth_or_dare,truth or dare,20261217-2,4.0,75.0,7.487
-2026-11-23,ctx_truth_or_dare,truth or dare,20261217-2,3.0,62.0,5.615
-2026-11-30,ctx_truth_or_dare,truth or dare,20261217-2,3.0,40.0,5.615
-2026-12-07,ctx_truth_or_dare,truth or dare,20261217-2,3.0,34.0,5.615
+2024-12-02,ctx_pictionary,tebak gambar,20261217-1,16.0,40.0,29.954
+2024-12-09,ctx_pictionary,tebak gambar,20261217-1,19.0,36.0,35.57
+2024-12-16,ctx_pictionary,tebak gambar,20261217-1,21.0,31.0,39.315
+2024-12-23,ctx_pictionary,tebak gambar,20261217-1,26.0,16.0,48.675
+2024-12-30,ctx_pictionary,tebak gambar,20261217-1,21.0,15.0,39.315
+2025-01-06,ctx_pictionary,tebak gambar,20261217-1,18.0,46.0,33.698
+2025-01-13,ctx_pictionary,tebak gambar,20261217-1,17.0,63.0,31.826
+2025-01-20,ctx_pictionary,tebak gambar,20261217-1,18.0,62.0,33.698
+2025-01-27,ctx_pictionary,tebak gambar,20261217-1,19.0,27.0,35.57
+2025-02-03,ctx_pictionary,tebak gambar,20261217-1,16.0,69.0,29.954
+2025-02-10,ctx_pictionary,tebak gambar,20261217-1,16.0,72.0,29.954
+2025-02-17,ctx_pictionary,tebak gambar,20261217-1,16.0,70.0,29.954
+2025-02-24,ctx_pictionary,tebak gambar,20261217-1,15.0,48.0,28.082
+2025-03-03,ctx_pictionary,tebak gambar,20261217-1,17.0,30.0,31.826
+2025-03-10,ctx_pictionary,tebak gambar,20261217-1,16.0,41.0,29.954
+2025-03-17,ctx_pictionary,tebak gambar,20261217-1,13.0,48.0,24.338
+2025-03-24,ctx_pictionary,tebak gambar,20261217-1,12.0,16.0,22.466
+2025-03-31,ctx_pictionary,tebak gambar,20261217-1,12.0,6.0,22.466
+2025-04-07,ctx_pictionary,tebak gambar,20261217-1,13.0,25.0,24.338
+2025-04-14,ctx_pictionary,tebak gambar,20261217-1,11.0,38.0,20.593
+2025-04-21,ctx_pictionary,tebak gambar,20261217-1,12.0,46.0,22.466
+2025-04-28,ctx_pictionary,tebak gambar,20261217-1,12.0,45.0,22.466
+2025-05-05,ctx_pictionary,tebak gambar,20261217-1,12.0,52.0,22.466
+2025-05-12,ctx_pictionary,tebak gambar,20261217-1,13.0,40.0,24.338
+2025-05-19,ctx_pictionary,tebak gambar,20261217-1,13.0,58.0,24.338
+2025-05-26,ctx_pictionary,tebak gambar,20261217-1,12.0,38.0,22.466
+2025-06-02,ctx_pictionary,tebak gambar,20261217-1,11.0,25.0,20.593
+2025-06-09,ctx_pictionary,tebak gambar,20261217-1,12.0,25.0,22.466
+2025-06-16,ctx_pictionary,tebak gambar,20261217-1,12.0,25.0,22.466
+2025-06-23,ctx_pictionary,tebak gambar,20261217-1,13.0,19.0,24.338
+2025-06-30,ctx_pictionary,tebak gambar,20261217-1,14.0,17.0,26.21
+2025-07-07,ctx_pictionary,tebak gambar,20261217-1,14.0,25.0,26.21
+2025-07-14,ctx_pictionary,tebak gambar,20261217-1,15.0,49.0,28.082
+2025-07-21,ctx_pictionary,tebak gambar,20261217-1,13.0,73.0,24.338
+2025-07-28,ctx_pictionary,tebak gambar,20261217-1,13.0,76.0,24.338
+2025-08-04,ctx_pictionary,tebak gambar,20261217-1,12.0,84.0,22.466
+2025-08-11,ctx_pictionary,tebak gambar,20261217-1,14.0,82.0,26.21
+2025-08-18,ctx_pictionary,tebak gambar,20261217-1,14.0,80.0,26.21
+2025-08-25,ctx_pictionary,tebak gambar,20261217-1,13.0,100.0,24.338
+2025-09-01,ctx_pictionary,tebak gambar,20261217-1,13.0,81.0,24.338
+2025-09-08,ctx_pictionary,tebak gambar,20261217-1,12.0,91.0,22.466
+2025-09-15,ctx_pictionary,tebak gambar,20261217-1,12.0,96.0,22.466
+2025-09-22,ctx_pictionary,tebak gambar,20261217-1,12.0,89.0,22.466
+2025-09-29,ctx_pictionary,tebak gambar,20261217-1,11.0,85.0,20.593
+2025-10-06,ctx_pictionary,tebak gambar,20261217-1,12.0,96.0,22.466
+2025-10-13,ctx_pictionary,tebak gambar,20261217-1,13.0,92.0,24.338
+2025-10-20,ctx_pictionary,tebak gambar,20261217-1,12.0,91.0,22.466
+2025-10-27,ctx_pictionary,tebak gambar,20261217-1,11.0,87.0,20.593
+2025-11-03,ctx_pictionary,tebak gambar,20261217-1,10.0,77.0,18.721
+2025-11-10,ctx_pictionary,tebak gambar,20261217-1,11.0,89.0,20.593
+2025-11-17,ctx_pictionary,tebak gambar,20261217-1,12.0,85.0,22.466
+2025-11-24,ctx_pictionary,tebak gambar,20261217-1,12.0,65.0,22.466
+2025-12-01,ctx_pictionary,tebak gambar,20261217-1,10.0,43.0,18.721
+2025-12-08,ctx_pictionary,tebak gambar,20261217-1,11.0,35.0,20.593
+2025-12-15,ctx_pictionary,tebak gambar,20261217-1,12.0,32.0,22.466
+2025-12-22,ctx_pictionary,tebak gambar,20261217-1,13.0,16.0,24.338
+2025-12-29,ctx_pictionary,tebak gambar,20261217-1,12.0,15.0,22.466
+2026-01-05,ctx_pictionary,tebak gambar,20261217-1,12.0,37.0,22.466
+2026-01-12,ctx_pictionary,tebak gambar,20261217-1,12.0,43.0,22.466
+2026-01-19,ctx_pictionary,tebak gambar,20261217-1,11.0,56.0,20.593
+2026-01-26,ctx_pictionary,tebak gambar,20261217-1,10.0,66.0,18.721
+2026-02-02,ctx_pictionary,tebak gambar,20261217-1,11.0,61.0,20.593
+2026-02-09,ctx_pictionary,tebak gambar,20261217-1,11.0,59.0,20.593
+2026-02-16,ctx_pictionary,tebak gambar,20261217-1,9.0,15.0,16.849
+2026-02-23,ctx_pictionary,tebak gambar,20261217-1,11.0,58.0,20.593
+2026-03-02,ctx_pictionary,tebak gambar,20261217-1,10.0,56.0,18.721
+2026-03-09,ctx_pictionary,tebak gambar,20261217-1,10.0,51.0,18.721
+2026-03-16,ctx_pictionary,tebak gambar,20261217-1,9.0,13.0,16.849
+2026-03-23,ctx_pictionary,tebak gambar,20261217-1,10.0,14.0,18.721
+2026-03-30,ctx_pictionary,tebak gambar,20261217-1,10.0,39.0,18.721
+2026-04-06,ctx_pictionary,tebak gambar,20261217-1,9.0,50.0,16.849
+2026-04-13,ctx_pictionary,tebak gambar,20261217-1,9.0,58.0,16.849
+2026-04-20,ctx_pictionary,tebak gambar,20261217-1,8.0,58.0,14.977
+2026-04-27,ctx_pictionary,tebak gambar,20261217-1,8.0,67.0,14.977
+2026-05-04,ctx_pictionary,tebak gambar,20261217-1,9.0,51.0,16.849
+2026-05-11,ctx_pictionary,tebak gambar,20261217-1,10.0,43.0,18.721
+2026-05-18,ctx_pictionary,tebak gambar,20261217-1,9.0,50.0,16.849
+2026-05-25,ctx_pictionary,tebak gambar,20261217-1,7.0,26.0,13.105
+2026-06-01,ctx_pictionary,tebak gambar,20261217-1,8.0,26.0,14.977
+2026-06-08,ctx_pictionary,tebak gambar,20261217-1,8.0,26.0,14.977
+2026-06-15,ctx_pictionary,tebak gambar,20261217-1,8.0,20.0,14.977
+2026-06-22,ctx_pictionary,tebak gambar,20261217-1,8.0,21.0,14.977
+2026-06-29,ctx_pictionary,tebak gambar,20261217-1,9.0,15.0,16.849
+2026-07-06,ctx_pictionary,tebak gambar,20261217-1,9.0,19.0,16.849
+2026-07-13,ctx_pictionary,tebak gambar,20261217-1,11.0,41.0,20.593
+2026-07-20,ctx_pictionary,tebak gambar,20261217-1,11.0,70.0,20.593
+2026-07-27,ctx_pictionary,tebak gambar,20261217-1,10.0,71.0,18.721
+2026-08-03,ctx_pictionary,tebak gambar,20261217-1,10.0,72.0,18.721
+2026-08-10,ctx_pictionary,tebak gambar,20261217-1,9.0,75.0,16.849
+2026-08-17,ctx_pictionary,tebak gambar,20261217-1,10.0,66.0,18.721
+2026-08-24,ctx_pictionary,tebak gambar,20261217-1,10.0,69.0,18.721
+2026-08-31,ctx_pictionary,tebak gambar,20261217-1,10.0,80.0,18.721
+2026-09-07,ctx_pictionary,tebak gambar,20261217-1,9.0,82.0,16.849
+2026-09-14,ctx_pictionary,tebak gambar,20261217-1,8.0,79.0,14.977
+2026-09-21,ctx_pictionary,tebak gambar,20261217-1,8.0,78.0,14.977
+2026-09-28,ctx_pictionary,tebak gambar,20261217-1,9.0,79.0,16.849
+2026-10-05,ctx_pictionary,tebak gambar,20261217-1,8.0,79.0,14.977
+2026-10-12,ctx_pictionary,tebak gambar,20261217-1,8.0,84.0,14.977
+2026-10-19,ctx_pictionary,tebak gambar,20261217-1,9.0,91.0,16.849
+2026-10-26,ctx_pictionary,tebak gambar,20261217-1,9.0,71.0,16.849
+2026-11-02,ctx_pictionary,tebak gambar,20261217-1,9.0,71.0,16.849
+2026-11-09,ctx_pictionary,tebak gambar,20261217-1,10.0,73.0,18.721
+2026-11-16,ctx_pictionary,tebak gambar,20261217-1,10.0,75.0,18.721
+2026-11-23,ctx_pictionary,tebak gambar,20261217-1,9.0,62.0,16.849
+2026-11-30,ctx_pictionary,tebak gambar,20261217-1,7.0,39.0,13.105
+2026-12-07,ctx_pictionary,tebak gambar,20261217-1,7.0,34.0,13.105
+2024-12-02,ctx_truth_or_dare,truth or dare,20261217-2,5.0,40.0,9.361
+2024-12-09,ctx_truth_or_dare,truth or dare,20261217-2,5.0,36.0,9.361
+2024-12-16,ctx_truth_or_dare,truth or dare,20261217-2,6.0,31.0,11.233
+2024-12-23,ctx_truth_or_dare,truth or dare,20261217-2,6.0,16.0,11.233
+2024-12-30,ctx_truth_or_dare,truth or dare,20261217-2,5.0,15.0,9.361
+2025-01-06,ctx_truth_or_dare,truth or dare,20261217-2,5.0,46.0,9.361
+2025-01-13,ctx_truth_or_dare,truth or dare,20261217-2,4.0,63.0,7.489
+2025-01-20,ctx_truth_or_dare,truth or dare,20261217-2,4.0,62.0,7.489
+2025-01-27,ctx_truth_or_dare,truth or dare,20261217-2,4.0,27.0,7.489
+2025-02-03,ctx_truth_or_dare,truth or dare,20261217-2,3.0,69.0,5.616
+2025-02-10,ctx_truth_or_dare,truth or dare,20261217-2,4.0,72.0,7.489
+2025-02-17,ctx_truth_or_dare,truth or dare,20261217-2,3.0,70.0,5.616
+2025-02-24,ctx_truth_or_dare,truth or dare,20261217-2,4.0,48.0,7.489
+2025-03-03,ctx_truth_or_dare,truth or dare,20261217-2,4.0,30.0,7.489
+2025-03-10,ctx_truth_or_dare,truth or dare,20261217-2,4.0,41.0,7.489
+2025-03-17,ctx_truth_or_dare,truth or dare,20261217-2,4.0,48.0,7.489
+2025-03-24,ctx_truth_or_dare,truth or dare,20261217-2,5.0,16.0,9.361
+2025-03-31,ctx_truth_or_dare,truth or dare,20261217-2,5.0,6.0,9.361
+2025-04-07,ctx_truth_or_dare,truth or dare,20261217-2,4.0,25.0,7.489
+2025-04-14,ctx_truth_or_dare,truth or dare,20261217-2,3.0,38.0,5.616
+2025-04-21,ctx_truth_or_dare,truth or dare,20261217-2,4.0,46.0,7.489
+2025-04-28,ctx_truth_or_dare,truth or dare,20261217-2,4.0,45.0,7.489
+2025-05-05,ctx_truth_or_dare,truth or dare,20261217-2,4.0,52.0,7.489
+2025-05-12,ctx_truth_or_dare,truth or dare,20261217-2,5.0,40.0,9.361
+2025-05-19,ctx_truth_or_dare,truth or dare,20261217-2,4.0,58.0,7.489
+2025-05-26,ctx_truth_or_dare,truth or dare,20261217-2,4.0,38.0,7.489
+2025-06-02,ctx_truth_or_dare,truth or dare,20261217-2,4.0,25.0,7.489
+2025-06-09,ctx_truth_or_dare,truth or dare,20261217-2,5.0,25.0,9.361
+2025-06-16,ctx_truth_or_dare,truth or dare,20261217-2,5.0,25.0,9.361
+2025-06-23,ctx_truth_or_dare,truth or dare,20261217-2,5.0,19.0,9.361
+2025-06-30,ctx_truth_or_dare,truth or dare,20261217-2,5.0,17.0,9.361
+2025-07-07,ctx_truth_or_dare,truth or dare,20261217-2,4.0,25.0,7.489
+2025-07-14,ctx_truth_or_dare,truth or dare,20261217-2,4.0,49.0,7.489
+2025-07-21,ctx_truth_or_dare,truth or dare,20261217-2,4.0,73.0,7.489
+2025-07-28,ctx_truth_or_dare,truth or dare,20261217-2,4.0,76.0,7.489
+2025-08-04,ctx_truth_or_dare,truth or dare,20261217-2,5.0,84.0,9.361
+2025-08-11,ctx_truth_or_dare,truth or dare,20261217-2,4.0,82.0,7.489
+2025-08-18,ctx_truth_or_dare,truth or dare,20261217-2,4.0,80.0,7.489
+2025-08-25,ctx_truth_or_dare,truth or dare,20261217-2,4.0,100.0,7.489
+2025-09-01,ctx_truth_or_dare,truth or dare,20261217-2,4.0,81.0,7.489
+2025-09-08,ctx_truth_or_dare,truth or dare,20261217-2,4.0,91.0,7.489
+2025-09-15,ctx_truth_or_dare,truth or dare,20261217-2,5.0,96.0,9.361
+2025-09-22,ctx_truth_or_dare,truth or dare,20261217-2,6.0,89.0,11.233
+2025-09-29,ctx_truth_or_dare,truth or dare,20261217-2,4.0,85.0,7.489
+2025-10-06,ctx_truth_or_dare,truth or dare,20261217-2,5.0,96.0,9.361
+2025-10-13,ctx_truth_or_dare,truth or dare,20261217-2,5.0,92.0,9.361
+2025-10-20,ctx_truth_or_dare,truth or dare,20261217-2,4.0,91.0,7.489
+2025-10-27,ctx_truth_or_dare,truth or dare,20261217-2,5.0,87.0,9.361
+2025-11-03,ctx_truth_or_dare,truth or dare,20261217-2,5.0,77.0,9.361
+2025-11-10,ctx_truth_or_dare,truth or dare,20261217-2,4.0,89.0,7.489
+2025-11-17,ctx_truth_or_dare,truth or dare,20261217-2,5.0,85.0,9.361
+2025-11-24,ctx_truth_or_dare,truth or dare,20261217-2,4.0,65.0,7.489
+2025-12-01,ctx_truth_or_dare,truth or dare,20261217-2,4.0,43.0,7.489
+2025-12-08,ctx_truth_or_dare,truth or dare,20261217-2,5.0,35.0,9.361
+2025-12-15,ctx_truth_or_dare,truth or dare,20261217-2,5.0,32.0,9.361
+2025-12-22,ctx_truth_or_dare,truth or dare,20261217-2,6.0,16.0,11.233
+2025-12-29,ctx_truth_or_dare,truth or dare,20261217-2,5.0,15.0,9.361
+2026-01-05,ctx_truth_or_dare,truth or dare,20261217-2,4.0,37.0,7.489
+2026-01-12,ctx_truth_or_dare,truth or dare,20261217-2,4.0,43.0,7.489
+2026-01-19,ctx_truth_or_dare,truth or dare,20261217-2,4.0,56.0,7.489
+2026-01-26,ctx_truth_or_dare,truth or dare,20261217-2,5.0,66.0,9.361
+2026-02-02,ctx_truth_or_dare,truth or dare,20261217-2,5.0,61.0,9.361
+2026-02-09,ctx_truth_or_dare,truth or dare,20261217-2,4.0,59.0,7.489
+2026-02-16,ctx_truth_or_dare,truth or dare,20261217-2,5.0,15.0,9.361
+2026-02-23,ctx_truth_or_dare,truth or dare,20261217-2,4.0,58.0,7.489
+2026-03-02,ctx_truth_or_dare,truth or dare,20261217-2,4.0,56.0,7.489
+2026-03-09,ctx_truth_or_dare,truth or dare,20261217-2,4.0,51.0,7.489
+2026-03-16,ctx_truth_or_dare,truth or dare,20261217-2,4.0,13.0,7.489
+2026-03-23,ctx_truth_or_dare,truth or dare,20261217-2,4.0,14.0,7.489
+2026-03-30,ctx_truth_or_dare,truth or dare,20261217-2,4.0,39.0,7.489
+2026-04-06,ctx_truth_or_dare,truth or dare,20261217-2,4.0,50.0,7.489
+2026-04-13,ctx_truth_or_dare,truth or dare,20261217-2,4.0,58.0,7.489
+2026-04-20,ctx_truth_or_dare,truth or dare,20261217-2,4.0,58.0,7.489
+2026-04-27,ctx_truth_or_dare,truth or dare,20261217-2,4.0,67.0,7.489
+2026-05-04,ctx_truth_or_dare,truth or dare,20261217-2,3.0,51.0,5.616
+2026-05-11,ctx_truth_or_dare,truth or dare,20261217-2,4.0,43.0,7.489
+2026-05-18,ctx_truth_or_dare,truth or dare,20261217-2,4.0,50.0,7.489
+2026-05-25,ctx_truth_or_dare,truth or dare,20261217-2,3.0,26.0,5.616
+2026-06-01,ctx_truth_or_dare,truth or dare,20261217-2,3.0,26.0,5.616
+2026-06-08,ctx_truth_or_dare,truth or dare,20261217-2,3.0,26.0,5.616
+2026-06-15,ctx_truth_or_dare,truth or dare,20261217-2,3.0,20.0,5.616
+2026-06-22,ctx_truth_or_dare,truth or dare,20261217-2,4.0,21.0,7.489
+2026-06-29,ctx_truth_or_dare,truth or dare,20261217-2,3.0,15.0,5.616
+2026-07-06,ctx_truth_or_dare,truth or dare,20261217-2,4.0,19.0,7.489
+2026-07-13,ctx_truth_or_dare,truth or dare,20261217-2,3.0,41.0,5.616
+2026-07-20,ctx_truth_or_dare,truth or dare,20261217-2,3.0,70.0,5.616
+2026-07-27,ctx_truth_or_dare,truth or dare,20261217-2,2.0,71.0,3.744
+2026-08-03,ctx_truth_or_dare,truth or dare,20261217-2,3.0,72.0,5.616
+2026-08-10,ctx_truth_or_dare,truth or dare,20261217-2,3.0,75.0,5.616
+2026-08-17,ctx_truth_or_dare,truth or dare,20261217-2,4.0,66.0,7.489
+2026-08-24,ctx_truth_or_dare,truth or dare,20261217-2,4.0,69.0,7.489
+2026-08-31,ctx_truth_or_dare,truth or dare,20261217-2,3.0,80.0,5.616
+2026-09-07,ctx_truth_or_dare,truth or dare,20261217-2,3.0,82.0,5.616
+2026-09-14,ctx_truth_or_dare,truth or dare,20261217-2,4.0,79.0,7.489
+2026-09-21,ctx_truth_or_dare,truth or dare,20261217-2,4.0,78.0,7.489
+2026-09-28,ctx_truth_or_dare,truth or dare,20261217-2,4.0,79.0,7.489
+2026-10-05,ctx_truth_or_dare,truth or dare,20261217-2,4.0,79.0,7.489
+2026-10-12,ctx_truth_or_dare,truth or dare,20261217-2,3.0,84.0,5.616
+2026-10-19,ctx_truth_or_dare,truth or dare,20261217-2,4.0,91.0,7.489
+2026-10-26,ctx_truth_or_dare,truth or dare,20261217-2,3.0,71.0,5.616
+2026-11-02,ctx_truth_or_dare,truth or dare,20261217-2,4.0,71.0,7.489
+2026-11-09,ctx_truth_or_dare,truth or dare,20261217-2,4.0,73.0,7.489
+2026-11-16,ctx_truth_or_dare,truth or dare,20261217-2,4.0,75.0,7.489
+2026-11-23,ctx_truth_or_dare,truth or dare,20261217-2,3.0,62.0,5.616
+2026-11-30,ctx_truth_or_dare,truth or dare,20261217-2,3.0,39.0,5.616
+2026-12-07,ctx_truth_or_dare,truth or dare,20261217-2,3.0,34.0,5.616
 2024-12-02,gelombang_pikiran,wavelength game,20261217-0,0.0,40.0,0.0
 2024-12-09,gelombang_pikiran,wavelength game,20261217-0,0.0,36.0,0.0
 2024-12-16,gelombang_pikiran,wavelength game,20261217-0,0.0,31.0,0.0
@@ -633,151 +633,151 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2026-11-09,gelombang_pikiran,wavelength game,20261217-0,0.0,73.0,0.0
 2026-11-16,gelombang_pikiran,wavelength game,20261217-0,0.0,75.0,0.0
 2026-11-23,gelombang_pikiran,wavelength game,20261217-0,0.0,62.0,0.0
-2026-11-30,gelombang_pikiran,wavelength game,20261217-0,0.0,40.0,0.0
+2026-11-30,gelombang_pikiran,wavelength game,20261217-0,0.0,39.0,0.0
 2026-12-07,gelombang_pikiran,wavelength game,20261217-0,0.0,34.0,0.0
-2024-12-02,kuis_kilat,kahoot,20261217-0,40.0,40.0,74.872
-2024-12-09,kuis_kilat,kahoot,20261217-0,36.0,36.0,67.385
-2024-12-16,kuis_kilat,kahoot,20261217-0,31.0,31.0,58.026
-2024-12-23,kuis_kilat,kahoot,20261217-0,16.0,16.0,29.949
-2024-12-30,kuis_kilat,kahoot,20261217-0,15.0,15.0,28.077
-2025-01-06,kuis_kilat,kahoot,20261217-0,46.0,46.0,86.103
-2025-01-13,kuis_kilat,kahoot,20261217-0,63.0,63.0,117.923
-2025-01-20,kuis_kilat,kahoot,20261217-0,62.0,62.0,116.052
-2025-01-27,kuis_kilat,kahoot,20261217-0,27.0,27.0,50.539
-2025-02-03,kuis_kilat,kahoot,20261217-0,69.0,69.0,129.154
-2025-02-10,kuis_kilat,kahoot,20261217-0,72.0,72.0,134.77
-2025-02-17,kuis_kilat,kahoot,20261217-0,70.0,70.0,131.026
-2025-02-24,kuis_kilat,kahoot,20261217-0,48.0,48.0,89.846
-2025-03-03,kuis_kilat,kahoot,20261217-0,30.0,30.0,56.154
-2025-03-10,kuis_kilat,kahoot,20261217-0,41.0,41.0,76.744
-2025-03-17,kuis_kilat,kahoot,20261217-0,48.0,48.0,89.846
-2025-03-24,kuis_kilat,kahoot,20261217-0,16.0,16.0,29.949
-2025-03-31,kuis_kilat,kahoot,20261217-0,6.0,6.0,11.231
-2025-04-07,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.795
-2025-04-14,kuis_kilat,kahoot,20261217-0,38.0,38.0,71.128
-2025-04-21,kuis_kilat,kahoot,20261217-0,46.0,46.0,86.103
-2025-04-28,kuis_kilat,kahoot,20261217-0,45.0,45.0,84.231
-2025-05-05,kuis_kilat,kahoot,20261217-0,52.0,52.0,97.334
-2025-05-12,kuis_kilat,kahoot,20261217-0,40.0,40.0,74.872
-2025-05-19,kuis_kilat,kahoot,20261217-0,58.0,58.0,108.564
-2025-05-26,kuis_kilat,kahoot,20261217-0,38.0,38.0,71.128
-2025-06-02,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.795
-2025-06-09,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.795
-2025-06-16,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.795
-2025-06-23,kuis_kilat,kahoot,20261217-0,19.0,19.0,35.564
-2025-06-30,kuis_kilat,kahoot,20261217-0,17.0,17.0,31.821
-2025-07-07,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.795
-2025-07-14,kuis_kilat,kahoot,20261217-0,49.0,49.0,91.718
-2025-07-21,kuis_kilat,kahoot,20261217-0,73.0,73.0,136.641
-2025-07-28,kuis_kilat,kahoot,20261217-0,76.0,76.0,142.257
-2025-08-04,kuis_kilat,kahoot,20261217-0,84.0,84.0,157.231
-2025-08-11,kuis_kilat,kahoot,20261217-0,82.0,82.0,153.488
-2025-08-18,kuis_kilat,kahoot,20261217-0,80.0,80.0,149.744
-2025-08-25,kuis_kilat,kahoot,20261217-0,100.0,100.0,187.18
-2025-09-01,kuis_kilat,kahoot,20261217-0,81.0,81.0,151.616
-2025-09-08,kuis_kilat,kahoot,20261217-0,91.0,91.0,170.334
-2025-09-15,kuis_kilat,kahoot,20261217-0,96.0,96.0,179.693
-2025-09-22,kuis_kilat,kahoot,20261217-0,89.0,89.0,166.59
-2025-09-29,kuis_kilat,kahoot,20261217-0,85.0,85.0,159.103
-2025-10-06,kuis_kilat,kahoot,20261217-0,96.0,96.0,179.693
-2025-10-13,kuis_kilat,kahoot,20261217-0,92.0,92.0,172.206
-2025-10-20,kuis_kilat,kahoot,20261217-0,91.0,91.0,170.334
-2025-10-27,kuis_kilat,kahoot,20261217-0,87.0,87.0,162.847
-2025-11-03,kuis_kilat,kahoot,20261217-0,77.0,77.0,144.129
-2025-11-10,kuis_kilat,kahoot,20261217-0,89.0,89.0,166.59
-2025-11-17,kuis_kilat,kahoot,20261217-0,85.0,85.0,159.103
-2025-11-24,kuis_kilat,kahoot,20261217-0,65.0,65.0,121.667
-2025-12-01,kuis_kilat,kahoot,20261217-0,43.0,43.0,80.487
-2025-12-08,kuis_kilat,kahoot,20261217-0,35.0,35.0,65.513
-2025-12-15,kuis_kilat,kahoot,20261217-0,32.0,32.0,59.898
-2025-12-22,kuis_kilat,kahoot,20261217-0,16.0,16.0,29.949
-2025-12-29,kuis_kilat,kahoot,20261217-0,15.0,15.0,28.077
-2026-01-05,kuis_kilat,kahoot,20261217-0,37.0,37.0,69.257
-2026-01-12,kuis_kilat,kahoot,20261217-0,43.0,43.0,80.487
-2026-01-19,kuis_kilat,kahoot,20261217-0,56.0,56.0,104.821
-2026-01-26,kuis_kilat,kahoot,20261217-0,66.0,66.0,123.539
-2026-02-02,kuis_kilat,kahoot,20261217-0,61.0,61.0,114.18
-2026-02-09,kuis_kilat,kahoot,20261217-0,59.0,59.0,110.436
-2026-02-16,kuis_kilat,kahoot,20261217-0,15.0,15.0,28.077
-2026-02-23,kuis_kilat,kahoot,20261217-0,58.0,58.0,108.564
-2026-03-02,kuis_kilat,kahoot,20261217-0,56.0,56.0,104.821
-2026-03-09,kuis_kilat,kahoot,20261217-0,51.0,51.0,95.462
-2026-03-16,kuis_kilat,kahoot,20261217-0,13.0,13.0,24.333
-2026-03-23,kuis_kilat,kahoot,20261217-0,14.0,14.0,26.205
-2026-03-30,kuis_kilat,kahoot,20261217-0,39.0,39.0,73.0
-2026-04-06,kuis_kilat,kahoot,20261217-0,50.0,50.0,93.59
-2026-04-13,kuis_kilat,kahoot,20261217-0,58.0,58.0,108.564
-2026-04-20,kuis_kilat,kahoot,20261217-0,58.0,58.0,108.564
-2026-04-27,kuis_kilat,kahoot,20261217-0,67.0,67.0,125.411
-2026-05-04,kuis_kilat,kahoot,20261217-0,51.0,51.0,95.462
-2026-05-11,kuis_kilat,kahoot,20261217-0,43.0,43.0,80.487
-2026-05-18,kuis_kilat,kahoot,20261217-0,50.0,50.0,93.59
-2026-05-25,kuis_kilat,kahoot,20261217-0,26.0,26.0,48.667
-2026-06-01,kuis_kilat,kahoot,20261217-0,26.0,26.0,48.667
-2026-06-08,kuis_kilat,kahoot,20261217-0,26.0,26.0,48.667
-2026-06-15,kuis_kilat,kahoot,20261217-0,20.0,20.0,37.436
-2026-06-22,kuis_kilat,kahoot,20261217-0,21.0,21.0,39.308
-2026-06-29,kuis_kilat,kahoot,20261217-0,15.0,15.0,28.077
-2026-07-06,kuis_kilat,kahoot,20261217-0,19.0,19.0,35.564
-2026-07-13,kuis_kilat,kahoot,20261217-0,41.0,41.0,76.744
-2026-07-20,kuis_kilat,kahoot,20261217-0,70.0,70.0,131.026
-2026-07-27,kuis_kilat,kahoot,20261217-0,71.0,71.0,132.898
-2026-08-03,kuis_kilat,kahoot,20261217-0,72.0,72.0,134.77
-2026-08-10,kuis_kilat,kahoot,20261217-0,75.0,75.0,140.385
-2026-08-17,kuis_kilat,kahoot,20261217-0,66.0,66.0,123.539
-2026-08-24,kuis_kilat,kahoot,20261217-0,69.0,69.0,129.154
-2026-08-31,kuis_kilat,kahoot,20261217-0,80.0,80.0,149.744
-2026-09-07,kuis_kilat,kahoot,20261217-0,82.0,82.0,153.488
-2026-09-14,kuis_kilat,kahoot,20261217-0,79.0,79.0,147.872
-2026-09-21,kuis_kilat,kahoot,20261217-0,78.0,78.0,146.0
-2026-09-28,kuis_kilat,kahoot,20261217-0,79.0,79.0,147.872
-2026-10-05,kuis_kilat,kahoot,20261217-0,79.0,79.0,147.872
-2026-10-12,kuis_kilat,kahoot,20261217-0,84.0,84.0,157.231
-2026-10-19,kuis_kilat,kahoot,20261217-0,91.0,91.0,170.334
-2026-10-26,kuis_kilat,kahoot,20261217-0,71.0,71.0,132.898
-2026-11-02,kuis_kilat,kahoot,20261217-0,71.0,71.0,132.898
-2026-11-09,kuis_kilat,kahoot,20261217-0,73.0,73.0,136.641
-2026-11-16,kuis_kilat,kahoot,20261217-0,75.0,75.0,140.385
-2026-11-23,kuis_kilat,kahoot,20261217-0,62.0,62.0,116.052
-2026-11-30,kuis_kilat,kahoot,20261217-0,40.0,40.0,74.872
-2026-12-07,kuis_kilat,kahoot,20261217-0,34.0,34.0,63.641
-2024-12-02,satu_frekuensi,family 100,20261217-0,5.0,40.0,9.359
-2024-12-09,satu_frekuensi,family 100,20261217-0,5.0,36.0,9.359
-2024-12-16,satu_frekuensi,family 100,20261217-0,5.0,31.0,9.359
-2024-12-23,satu_frekuensi,family 100,20261217-0,6.0,16.0,11.231
-2024-12-30,satu_frekuensi,family 100,20261217-0,8.0,15.0,14.974
-2025-01-06,satu_frekuensi,family 100,20261217-0,6.0,46.0,11.231
-2025-01-13,satu_frekuensi,family 100,20261217-0,6.0,63.0,11.231
-2025-01-20,satu_frekuensi,family 100,20261217-0,5.0,62.0,9.359
-2025-01-27,satu_frekuensi,family 100,20261217-0,5.0,27.0,9.359
-2025-02-03,satu_frekuensi,family 100,20261217-0,5.0,69.0,9.359
-2025-02-10,satu_frekuensi,family 100,20261217-0,5.0,72.0,9.359
-2025-02-17,satu_frekuensi,family 100,20261217-0,5.0,70.0,9.359
-2025-02-24,satu_frekuensi,family 100,20261217-0,4.0,48.0,7.487
-2025-03-03,satu_frekuensi,family 100,20261217-0,4.0,30.0,7.487
-2025-03-10,satu_frekuensi,family 100,20261217-0,4.0,41.0,7.487
-2025-03-17,satu_frekuensi,family 100,20261217-0,4.0,48.0,7.487
-2025-03-24,satu_frekuensi,family 100,20261217-0,3.0,16.0,5.615
-2025-03-31,satu_frekuensi,family 100,20261217-0,4.0,6.0,7.487
-2025-04-07,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.615
-2025-04-14,satu_frekuensi,family 100,20261217-0,3.0,38.0,5.615
-2025-04-21,satu_frekuensi,family 100,20261217-0,3.0,46.0,5.615
-2025-04-28,satu_frekuensi,family 100,20261217-0,4.0,45.0,7.487
-2025-05-05,satu_frekuensi,family 100,20261217-0,4.0,52.0,7.487
-2025-05-12,satu_frekuensi,family 100,20261217-0,4.0,40.0,7.487
-2025-05-19,satu_frekuensi,family 100,20261217-0,4.0,58.0,7.487
-2025-05-26,satu_frekuensi,family 100,20261217-0,3.0,38.0,5.615
-2025-06-02,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.615
-2025-06-09,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.615
-2025-06-16,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.615
-2025-06-23,satu_frekuensi,family 100,20261217-0,3.0,19.0,5.615
-2025-06-30,satu_frekuensi,family 100,20261217-0,3.0,17.0,5.615
-2025-07-07,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.615
-2025-07-14,satu_frekuensi,family 100,20261217-0,3.0,49.0,5.615
+2024-12-02,kuis_kilat,kahoot,20261217-0,40.0,40.0,74.885
+2024-12-09,kuis_kilat,kahoot,20261217-0,36.0,36.0,67.397
+2024-12-16,kuis_kilat,kahoot,20261217-0,31.0,31.0,58.036
+2024-12-23,kuis_kilat,kahoot,20261217-0,16.0,16.0,29.954
+2024-12-30,kuis_kilat,kahoot,20261217-0,15.0,15.0,28.082
+2025-01-06,kuis_kilat,kahoot,20261217-0,46.0,46.0,86.118
+2025-01-13,kuis_kilat,kahoot,20261217-0,63.0,63.0,117.944
+2025-01-20,kuis_kilat,kahoot,20261217-0,62.0,62.0,116.072
+2025-01-27,kuis_kilat,kahoot,20261217-0,27.0,27.0,50.548
+2025-02-03,kuis_kilat,kahoot,20261217-0,69.0,69.0,129.177
+2025-02-10,kuis_kilat,kahoot,20261217-0,72.0,72.0,134.793
+2025-02-17,kuis_kilat,kahoot,20261217-0,70.0,70.0,131.049
+2025-02-24,kuis_kilat,kahoot,20261217-0,48.0,48.0,89.862
+2025-03-03,kuis_kilat,kahoot,20261217-0,30.0,30.0,56.164
+2025-03-10,kuis_kilat,kahoot,20261217-0,41.0,41.0,76.757
+2025-03-17,kuis_kilat,kahoot,20261217-0,48.0,48.0,89.862
+2025-03-24,kuis_kilat,kahoot,20261217-0,16.0,16.0,29.954
+2025-03-31,kuis_kilat,kahoot,20261217-0,6.0,6.0,11.233
+2025-04-07,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.803
+2025-04-14,kuis_kilat,kahoot,20261217-0,38.0,38.0,71.141
+2025-04-21,kuis_kilat,kahoot,20261217-0,46.0,46.0,86.118
+2025-04-28,kuis_kilat,kahoot,20261217-0,45.0,45.0,84.246
+2025-05-05,kuis_kilat,kahoot,20261217-0,52.0,52.0,97.351
+2025-05-12,kuis_kilat,kahoot,20261217-0,40.0,40.0,74.885
+2025-05-19,kuis_kilat,kahoot,20261217-0,58.0,58.0,108.584
+2025-05-26,kuis_kilat,kahoot,20261217-0,38.0,38.0,71.141
+2025-06-02,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.803
+2025-06-09,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.803
+2025-06-16,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.803
+2025-06-23,kuis_kilat,kahoot,20261217-0,19.0,19.0,35.57
+2025-06-30,kuis_kilat,kahoot,20261217-0,17.0,17.0,31.826
+2025-07-07,kuis_kilat,kahoot,20261217-0,25.0,25.0,46.803
+2025-07-14,kuis_kilat,kahoot,20261217-0,49.0,49.0,91.734
+2025-07-21,kuis_kilat,kahoot,20261217-0,73.0,73.0,136.665
+2025-07-28,kuis_kilat,kahoot,20261217-0,76.0,76.0,142.282
+2025-08-04,kuis_kilat,kahoot,20261217-0,84.0,84.0,157.259
+2025-08-11,kuis_kilat,kahoot,20261217-0,82.0,82.0,153.515
+2025-08-18,kuis_kilat,kahoot,20261217-0,80.0,80.0,149.77
+2025-08-25,kuis_kilat,kahoot,20261217-0,100.0,100.0,187.213
+2025-09-01,kuis_kilat,kahoot,20261217-0,81.0,81.0,151.643
+2025-09-08,kuis_kilat,kahoot,20261217-0,91.0,91.0,170.364
+2025-09-15,kuis_kilat,kahoot,20261217-0,96.0,96.0,179.724
+2025-09-22,kuis_kilat,kahoot,20261217-0,89.0,89.0,166.62
+2025-09-29,kuis_kilat,kahoot,20261217-0,85.0,85.0,159.131
+2025-10-06,kuis_kilat,kahoot,20261217-0,96.0,96.0,179.724
+2025-10-13,kuis_kilat,kahoot,20261217-0,92.0,92.0,172.236
+2025-10-20,kuis_kilat,kahoot,20261217-0,91.0,91.0,170.364
+2025-10-27,kuis_kilat,kahoot,20261217-0,87.0,87.0,162.875
+2025-11-03,kuis_kilat,kahoot,20261217-0,77.0,77.0,144.154
+2025-11-10,kuis_kilat,kahoot,20261217-0,89.0,89.0,166.62
+2025-11-17,kuis_kilat,kahoot,20261217-0,85.0,85.0,159.131
+2025-11-24,kuis_kilat,kahoot,20261217-0,65.0,65.0,121.688
+2025-12-01,kuis_kilat,kahoot,20261217-0,43.0,43.0,80.502
+2025-12-08,kuis_kilat,kahoot,20261217-0,35.0,35.0,65.525
+2025-12-15,kuis_kilat,kahoot,20261217-0,32.0,32.0,59.908
+2025-12-22,kuis_kilat,kahoot,20261217-0,16.0,16.0,29.954
+2025-12-29,kuis_kilat,kahoot,20261217-0,15.0,15.0,28.082
+2026-01-05,kuis_kilat,kahoot,20261217-0,37.0,37.0,69.269
+2026-01-12,kuis_kilat,kahoot,20261217-0,43.0,43.0,80.502
+2026-01-19,kuis_kilat,kahoot,20261217-0,56.0,56.0,104.839
+2026-01-26,kuis_kilat,kahoot,20261217-0,66.0,66.0,123.561
+2026-02-02,kuis_kilat,kahoot,20261217-0,61.0,61.0,114.2
+2026-02-09,kuis_kilat,kahoot,20261217-0,59.0,59.0,110.456
+2026-02-16,kuis_kilat,kahoot,20261217-0,15.0,15.0,28.082
+2026-02-23,kuis_kilat,kahoot,20261217-0,58.0,58.0,108.584
+2026-03-02,kuis_kilat,kahoot,20261217-0,56.0,56.0,104.839
+2026-03-09,kuis_kilat,kahoot,20261217-0,51.0,51.0,95.479
+2026-03-16,kuis_kilat,kahoot,20261217-0,13.0,13.0,24.338
+2026-03-23,kuis_kilat,kahoot,20261217-0,14.0,14.0,26.21
+2026-03-30,kuis_kilat,kahoot,20261217-0,39.0,39.0,73.013
+2026-04-06,kuis_kilat,kahoot,20261217-0,50.0,50.0,93.606
+2026-04-13,kuis_kilat,kahoot,20261217-0,58.0,58.0,108.584
+2026-04-20,kuis_kilat,kahoot,20261217-0,58.0,58.0,108.584
+2026-04-27,kuis_kilat,kahoot,20261217-0,67.0,67.0,125.433
+2026-05-04,kuis_kilat,kahoot,20261217-0,51.0,51.0,95.479
+2026-05-11,kuis_kilat,kahoot,20261217-0,43.0,43.0,80.502
+2026-05-18,kuis_kilat,kahoot,20261217-0,50.0,50.0,93.606
+2026-05-25,kuis_kilat,kahoot,20261217-0,26.0,26.0,48.675
+2026-06-01,kuis_kilat,kahoot,20261217-0,26.0,26.0,48.675
+2026-06-08,kuis_kilat,kahoot,20261217-0,26.0,26.0,48.675
+2026-06-15,kuis_kilat,kahoot,20261217-0,20.0,20.0,37.443
+2026-06-22,kuis_kilat,kahoot,20261217-0,21.0,21.0,39.315
+2026-06-29,kuis_kilat,kahoot,20261217-0,15.0,15.0,28.082
+2026-07-06,kuis_kilat,kahoot,20261217-0,19.0,19.0,35.57
+2026-07-13,kuis_kilat,kahoot,20261217-0,41.0,41.0,76.757
+2026-07-20,kuis_kilat,kahoot,20261217-0,70.0,70.0,131.049
+2026-07-27,kuis_kilat,kahoot,20261217-0,71.0,71.0,132.921
+2026-08-03,kuis_kilat,kahoot,20261217-0,72.0,72.0,134.793
+2026-08-10,kuis_kilat,kahoot,20261217-0,75.0,75.0,140.41
+2026-08-17,kuis_kilat,kahoot,20261217-0,66.0,66.0,123.561
+2026-08-24,kuis_kilat,kahoot,20261217-0,69.0,69.0,129.177
+2026-08-31,kuis_kilat,kahoot,20261217-0,80.0,80.0,149.77
+2026-09-07,kuis_kilat,kahoot,20261217-0,82.0,82.0,153.515
+2026-09-14,kuis_kilat,kahoot,20261217-0,79.0,79.0,147.898
+2026-09-21,kuis_kilat,kahoot,20261217-0,78.0,78.0,146.026
+2026-09-28,kuis_kilat,kahoot,20261217-0,79.0,79.0,147.898
+2026-10-05,kuis_kilat,kahoot,20261217-0,79.0,79.0,147.898
+2026-10-12,kuis_kilat,kahoot,20261217-0,84.0,84.0,157.259
+2026-10-19,kuis_kilat,kahoot,20261217-0,91.0,91.0,170.364
+2026-10-26,kuis_kilat,kahoot,20261217-0,71.0,71.0,132.921
+2026-11-02,kuis_kilat,kahoot,20261217-0,71.0,71.0,132.921
+2026-11-09,kuis_kilat,kahoot,20261217-0,73.0,73.0,136.665
+2026-11-16,kuis_kilat,kahoot,20261217-0,75.0,75.0,140.41
+2026-11-23,kuis_kilat,kahoot,20261217-0,62.0,62.0,116.072
+2026-11-30,kuis_kilat,kahoot,20261217-0,39.0,39.0,73.013
+2026-12-07,kuis_kilat,kahoot,20261217-0,34.0,34.0,63.652
+2024-12-02,satu_frekuensi,family 100,20261217-0,5.0,40.0,9.361
+2024-12-09,satu_frekuensi,family 100,20261217-0,5.0,36.0,9.361
+2024-12-16,satu_frekuensi,family 100,20261217-0,4.0,31.0,7.489
+2024-12-23,satu_frekuensi,family 100,20261217-0,6.0,16.0,11.233
+2024-12-30,satu_frekuensi,family 100,20261217-0,8.0,15.0,14.977
+2025-01-06,satu_frekuensi,family 100,20261217-0,6.0,46.0,11.233
+2025-01-13,satu_frekuensi,family 100,20261217-0,6.0,63.0,11.233
+2025-01-20,satu_frekuensi,family 100,20261217-0,5.0,62.0,9.361
+2025-01-27,satu_frekuensi,family 100,20261217-0,5.0,27.0,9.361
+2025-02-03,satu_frekuensi,family 100,20261217-0,5.0,69.0,9.361
+2025-02-10,satu_frekuensi,family 100,20261217-0,5.0,72.0,9.361
+2025-02-17,satu_frekuensi,family 100,20261217-0,5.0,70.0,9.361
+2025-02-24,satu_frekuensi,family 100,20261217-0,4.0,48.0,7.489
+2025-03-03,satu_frekuensi,family 100,20261217-0,4.0,30.0,7.489
+2025-03-10,satu_frekuensi,family 100,20261217-0,4.0,41.0,7.489
+2025-03-17,satu_frekuensi,family 100,20261217-0,4.0,48.0,7.489
+2025-03-24,satu_frekuensi,family 100,20261217-0,3.0,16.0,5.616
+2025-03-31,satu_frekuensi,family 100,20261217-0,4.0,6.0,7.489
+2025-04-07,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.616
+2025-04-14,satu_frekuensi,family 100,20261217-0,3.0,38.0,5.616
+2025-04-21,satu_frekuensi,family 100,20261217-0,3.0,46.0,5.616
+2025-04-28,satu_frekuensi,family 100,20261217-0,4.0,45.0,7.489
+2025-05-05,satu_frekuensi,family 100,20261217-0,4.0,52.0,7.489
+2025-05-12,satu_frekuensi,family 100,20261217-0,4.0,40.0,7.489
+2025-05-19,satu_frekuensi,family 100,20261217-0,4.0,58.0,7.489
+2025-05-26,satu_frekuensi,family 100,20261217-0,3.0,38.0,5.616
+2025-06-02,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.616
+2025-06-09,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.616
+2025-06-16,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.616
+2025-06-23,satu_frekuensi,family 100,20261217-0,3.0,19.0,5.616
+2025-06-30,satu_frekuensi,family 100,20261217-0,3.0,17.0,5.616
+2025-07-07,satu_frekuensi,family 100,20261217-0,3.0,25.0,5.616
+2025-07-14,satu_frekuensi,family 100,20261217-0,3.0,49.0,5.616
 2025-07-21,satu_frekuensi,family 100,20261217-0,2.0,73.0,3.744
-2025-07-28,satu_frekuensi,family 100,20261217-0,3.0,76.0,5.615
-2025-08-04,satu_frekuensi,family 100,20261217-0,3.0,84.0,5.615
-2025-08-11,satu_frekuensi,family 100,20261217-0,3.0,82.0,5.615
+2025-07-28,satu_frekuensi,family 100,20261217-0,3.0,76.0,5.616
+2025-08-04,satu_frekuensi,family 100,20261217-0,3.0,84.0,5.616
+2025-08-11,satu_frekuensi,family 100,20261217-0,3.0,82.0,5.616
 2025-08-18,satu_frekuensi,family 100,20261217-0,2.0,80.0,3.744
 2025-08-25,satu_frekuensi,family 100,20261217-0,2.0,100.0,3.744
 2025-09-01,satu_frekuensi,family 100,20261217-0,2.0,81.0,3.744
@@ -789,171 +789,171 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2025-10-13,satu_frekuensi,family 100,20261217-0,2.0,92.0,3.744
 2025-10-20,satu_frekuensi,family 100,20261217-0,2.0,91.0,3.744
 2025-10-27,satu_frekuensi,family 100,20261217-0,2.0,87.0,3.744
-2025-11-03,satu_frekuensi,family 100,20261217-0,3.0,77.0,5.615
-2025-11-10,satu_frekuensi,family 100,20261217-0,3.0,89.0,5.615
-2025-11-17,satu_frekuensi,family 100,20261217-0,4.0,85.0,7.487
-2025-11-24,satu_frekuensi,family 100,20261217-0,4.0,65.0,7.487
-2025-12-01,satu_frekuensi,family 100,20261217-0,4.0,43.0,7.487
-2025-12-08,satu_frekuensi,family 100,20261217-0,4.0,35.0,7.487
-2025-12-15,satu_frekuensi,family 100,20261217-0,3.0,32.0,5.615
-2025-12-22,satu_frekuensi,family 100,20261217-0,3.0,16.0,5.615
-2025-12-29,satu_frekuensi,family 100,20261217-0,3.0,15.0,5.615
-2026-01-05,satu_frekuensi,family 100,20261217-0,3.0,37.0,5.615
-2026-01-12,satu_frekuensi,family 100,20261217-0,3.0,43.0,5.615
-2026-01-19,satu_frekuensi,family 100,20261217-0,3.0,56.0,5.615
-2026-01-26,satu_frekuensi,family 100,20261217-0,3.0,66.0,5.615
-2026-02-02,satu_frekuensi,family 100,20261217-0,4.0,61.0,7.487
-2026-02-09,satu_frekuensi,family 100,20261217-0,5.0,59.0,9.359
-2026-02-16,satu_frekuensi,family 100,20261217-0,5.0,15.0,9.359
-2026-02-23,satu_frekuensi,family 100,20261217-0,5.0,58.0,9.359
-2026-03-02,satu_frekuensi,family 100,20261217-0,4.0,56.0,7.487
-2026-03-09,satu_frekuensi,family 100,20261217-0,3.0,51.0,5.615
-2026-03-16,satu_frekuensi,family 100,20261217-0,3.0,13.0,5.615
-2026-03-23,satu_frekuensi,family 100,20261217-0,4.0,14.0,7.487
-2026-03-30,satu_frekuensi,family 100,20261217-0,4.0,39.0,7.487
-2026-04-06,satu_frekuensi,family 100,20261217-0,4.0,50.0,7.487
-2026-04-13,satu_frekuensi,family 100,20261217-0,4.0,58.0,7.487
-2026-04-20,satu_frekuensi,family 100,20261217-0,3.0,58.0,5.615
-2026-04-27,satu_frekuensi,family 100,20261217-0,4.0,67.0,7.487
-2026-05-04,satu_frekuensi,family 100,20261217-0,3.0,51.0,5.615
-2026-05-11,satu_frekuensi,family 100,20261217-0,4.0,43.0,7.487
-2026-05-18,satu_frekuensi,family 100,20261217-0,4.0,50.0,7.487
-2026-05-25,satu_frekuensi,family 100,20261217-0,4.0,26.0,7.487
-2026-06-01,satu_frekuensi,family 100,20261217-0,4.0,26.0,7.487
-2026-06-08,satu_frekuensi,family 100,20261217-0,4.0,26.0,7.487
-2026-06-15,satu_frekuensi,family 100,20261217-0,4.0,20.0,7.487
-2026-06-22,satu_frekuensi,family 100,20261217-0,4.0,21.0,7.487
-2026-06-29,satu_frekuensi,family 100,20261217-0,4.0,15.0,7.487
-2026-07-06,satu_frekuensi,family 100,20261217-0,4.0,19.0,7.487
-2026-07-13,satu_frekuensi,family 100,20261217-0,3.0,41.0,5.615
-2026-07-20,satu_frekuensi,family 100,20261217-0,3.0,70.0,5.615
-2026-07-27,satu_frekuensi,family 100,20261217-0,3.0,71.0,5.615
+2025-11-03,satu_frekuensi,family 100,20261217-0,3.0,77.0,5.616
+2025-11-10,satu_frekuensi,family 100,20261217-0,3.0,89.0,5.616
+2025-11-17,satu_frekuensi,family 100,20261217-0,4.0,85.0,7.489
+2025-11-24,satu_frekuensi,family 100,20261217-0,4.0,65.0,7.489
+2025-12-01,satu_frekuensi,family 100,20261217-0,4.0,43.0,7.489
+2025-12-08,satu_frekuensi,family 100,20261217-0,4.0,35.0,7.489
+2025-12-15,satu_frekuensi,family 100,20261217-0,3.0,32.0,5.616
+2025-12-22,satu_frekuensi,family 100,20261217-0,3.0,16.0,5.616
+2025-12-29,satu_frekuensi,family 100,20261217-0,3.0,15.0,5.616
+2026-01-05,satu_frekuensi,family 100,20261217-0,3.0,37.0,5.616
+2026-01-12,satu_frekuensi,family 100,20261217-0,3.0,43.0,5.616
+2026-01-19,satu_frekuensi,family 100,20261217-0,3.0,56.0,5.616
+2026-01-26,satu_frekuensi,family 100,20261217-0,3.0,66.0,5.616
+2026-02-02,satu_frekuensi,family 100,20261217-0,4.0,61.0,7.489
+2026-02-09,satu_frekuensi,family 100,20261217-0,5.0,59.0,9.361
+2026-02-16,satu_frekuensi,family 100,20261217-0,5.0,15.0,9.361
+2026-02-23,satu_frekuensi,family 100,20261217-0,5.0,58.0,9.361
+2026-03-02,satu_frekuensi,family 100,20261217-0,4.0,56.0,7.489
+2026-03-09,satu_frekuensi,family 100,20261217-0,3.0,51.0,5.616
+2026-03-16,satu_frekuensi,family 100,20261217-0,3.0,13.0,5.616
+2026-03-23,satu_frekuensi,family 100,20261217-0,4.0,14.0,7.489
+2026-03-30,satu_frekuensi,family 100,20261217-0,4.0,39.0,7.489
+2026-04-06,satu_frekuensi,family 100,20261217-0,4.0,50.0,7.489
+2026-04-13,satu_frekuensi,family 100,20261217-0,4.0,58.0,7.489
+2026-04-20,satu_frekuensi,family 100,20261217-0,3.0,58.0,5.616
+2026-04-27,satu_frekuensi,family 100,20261217-0,4.0,67.0,7.489
+2026-05-04,satu_frekuensi,family 100,20261217-0,3.0,51.0,5.616
+2026-05-11,satu_frekuensi,family 100,20261217-0,4.0,43.0,7.489
+2026-05-18,satu_frekuensi,family 100,20261217-0,4.0,50.0,7.489
+2026-05-25,satu_frekuensi,family 100,20261217-0,4.0,26.0,7.489
+2026-06-01,satu_frekuensi,family 100,20261217-0,4.0,26.0,7.489
+2026-06-08,satu_frekuensi,family 100,20261217-0,4.0,26.0,7.489
+2026-06-15,satu_frekuensi,family 100,20261217-0,4.0,20.0,7.489
+2026-06-22,satu_frekuensi,family 100,20261217-0,4.0,21.0,7.489
+2026-06-29,satu_frekuensi,family 100,20261217-0,4.0,15.0,7.489
+2026-07-06,satu_frekuensi,family 100,20261217-0,4.0,19.0,7.489
+2026-07-13,satu_frekuensi,family 100,20261217-0,3.0,41.0,5.616
+2026-07-20,satu_frekuensi,family 100,20261217-0,3.0,70.0,5.616
+2026-07-27,satu_frekuensi,family 100,20261217-0,4.0,71.0,7.489
 2026-08-03,satu_frekuensi,family 100,20261217-0,2.0,72.0,3.744
-2026-08-10,satu_frekuensi,family 100,20261217-0,3.0,75.0,5.615
-2026-08-17,satu_frekuensi,family 100,20261217-0,3.0,66.0,5.615
-2026-08-24,satu_frekuensi,family 100,20261217-0,3.0,69.0,5.615
-2026-08-31,satu_frekuensi,family 100,20261217-0,5.0,80.0,9.359
-2026-09-07,satu_frekuensi,family 100,20261217-0,5.0,82.0,9.359
-2026-09-14,satu_frekuensi,family 100,20261217-0,7.0,79.0,13.103
-2026-09-21,satu_frekuensi,family 100,20261217-0,3.0,78.0,5.615
-2026-09-28,satu_frekuensi,family 100,20261217-0,3.0,79.0,5.615
-2026-10-05,satu_frekuensi,family 100,20261217-0,3.0,79.0,5.615
-2026-10-12,satu_frekuensi,family 100,20261217-0,3.0,84.0,5.615
-2026-10-19,satu_frekuensi,family 100,20261217-0,3.0,91.0,5.615
-2026-10-26,satu_frekuensi,family 100,20261217-0,3.0,71.0,5.615
-2026-11-02,satu_frekuensi,family 100,20261217-0,3.0,71.0,5.615
-2026-11-09,satu_frekuensi,family 100,20261217-0,3.0,73.0,5.615
-2026-11-16,satu_frekuensi,family 100,20261217-0,3.0,75.0,5.615
+2026-08-10,satu_frekuensi,family 100,20261217-0,3.0,75.0,5.616
+2026-08-17,satu_frekuensi,family 100,20261217-0,3.0,66.0,5.616
+2026-08-24,satu_frekuensi,family 100,20261217-0,3.0,69.0,5.616
+2026-08-31,satu_frekuensi,family 100,20261217-0,5.0,80.0,9.361
+2026-09-07,satu_frekuensi,family 100,20261217-0,5.0,82.0,9.361
+2026-09-14,satu_frekuensi,family 100,20261217-0,7.0,79.0,13.105
+2026-09-21,satu_frekuensi,family 100,20261217-0,3.0,78.0,5.616
+2026-09-28,satu_frekuensi,family 100,20261217-0,3.0,79.0,5.616
+2026-10-05,satu_frekuensi,family 100,20261217-0,3.0,79.0,5.616
+2026-10-12,satu_frekuensi,family 100,20261217-0,3.0,84.0,5.616
+2026-10-19,satu_frekuensi,family 100,20261217-0,3.0,91.0,5.616
+2026-10-26,satu_frekuensi,family 100,20261217-0,3.0,71.0,5.616
+2026-11-02,satu_frekuensi,family 100,20261217-0,3.0,71.0,5.616
+2026-11-09,satu_frekuensi,family 100,20261217-0,3.0,73.0,5.616
+2026-11-16,satu_frekuensi,family 100,20261217-0,3.0,75.0,5.616
 2026-11-23,satu_frekuensi,family 100,20261217-0,2.0,62.0,3.744
-2026-11-30,satu_frekuensi,family 100,20261217-0,3.0,40.0,5.615
+2026-11-30,satu_frekuensi,family 100,20261217-0,3.0,39.0,5.616
 2026-12-07,satu_frekuensi,family 100,20261217-0,2.0,34.0,3.744
-2024-12-02,tabu_kilat,tebak kata,20261217-0,14.0,40.0,26.205
-2024-12-09,tabu_kilat,tebak kata,20261217-0,13.0,36.0,24.333
-2024-12-16,tabu_kilat,tebak kata,20261217-0,14.0,31.0,26.205
-2024-12-23,tabu_kilat,tebak kata,20261217-0,17.0,16.0,31.821
-2024-12-30,tabu_kilat,tebak kata,20261217-0,14.0,15.0,26.205
-2025-01-06,tabu_kilat,tebak kata,20261217-0,12.0,46.0,22.462
-2025-01-13,tabu_kilat,tebak kata,20261217-0,12.0,63.0,22.462
-2025-01-20,tabu_kilat,tebak kata,20261217-0,13.0,62.0,24.333
-2025-01-27,tabu_kilat,tebak kata,20261217-0,12.0,27.0,22.462
-2025-02-03,tabu_kilat,tebak kata,20261217-0,12.0,69.0,22.462
-2025-02-10,tabu_kilat,tebak kata,20261217-0,11.0,72.0,20.59
-2025-02-17,tabu_kilat,tebak kata,20261217-0,12.0,70.0,22.462
-2025-02-24,tabu_kilat,tebak kata,20261217-0,12.0,48.0,22.462
-2025-03-03,tabu_kilat,tebak kata,20261217-0,11.0,30.0,20.59
-2025-03-10,tabu_kilat,tebak kata,20261217-0,12.0,41.0,22.462
-2025-03-17,tabu_kilat,tebak kata,20261217-0,11.0,48.0,20.59
-2025-03-24,tabu_kilat,tebak kata,20261217-0,10.0,16.0,18.718
-2025-03-31,tabu_kilat,tebak kata,20261217-0,10.0,6.0,18.718
-2025-04-07,tabu_kilat,tebak kata,20261217-0,9.0,25.0,16.846
-2025-04-14,tabu_kilat,tebak kata,20261217-0,10.0,38.0,18.718
-2025-04-21,tabu_kilat,tebak kata,20261217-0,9.0,46.0,16.846
-2025-04-28,tabu_kilat,tebak kata,20261217-0,10.0,45.0,18.718
-2025-05-05,tabu_kilat,tebak kata,20261217-0,9.0,52.0,16.846
-2025-05-12,tabu_kilat,tebak kata,20261217-0,11.0,40.0,20.59
-2025-05-19,tabu_kilat,tebak kata,20261217-0,9.0,58.0,16.846
-2025-05-26,tabu_kilat,tebak kata,20261217-0,9.0,38.0,16.846
-2025-06-02,tabu_kilat,tebak kata,20261217-0,9.0,25.0,16.846
-2025-06-09,tabu_kilat,tebak kata,20261217-0,10.0,25.0,18.718
-2025-06-16,tabu_kilat,tebak kata,20261217-0,9.0,25.0,16.846
-2025-06-23,tabu_kilat,tebak kata,20261217-0,11.0,19.0,20.59
-2025-06-30,tabu_kilat,tebak kata,20261217-0,10.0,17.0,18.718
-2025-07-07,tabu_kilat,tebak kata,20261217-0,11.0,25.0,20.59
-2025-07-14,tabu_kilat,tebak kata,20261217-0,12.0,49.0,22.462
-2025-07-21,tabu_kilat,tebak kata,20261217-0,10.0,73.0,18.718
-2025-07-28,tabu_kilat,tebak kata,20261217-0,11.0,76.0,20.59
-2025-08-04,tabu_kilat,tebak kata,20261217-0,12.0,84.0,22.462
-2025-08-11,tabu_kilat,tebak kata,20261217-0,14.0,82.0,26.205
-2025-08-18,tabu_kilat,tebak kata,20261217-0,14.0,80.0,26.205
-2025-08-25,tabu_kilat,tebak kata,20261217-0,10.0,100.0,18.718
-2025-09-01,tabu_kilat,tebak kata,20261217-0,9.0,81.0,16.846
-2025-09-08,tabu_kilat,tebak kata,20261217-0,8.0,91.0,14.974
-2025-09-15,tabu_kilat,tebak kata,20261217-0,9.0,96.0,16.846
-2025-09-22,tabu_kilat,tebak kata,20261217-0,7.0,89.0,13.103
-2025-09-29,tabu_kilat,tebak kata,20261217-0,9.0,85.0,16.846
-2025-10-06,tabu_kilat,tebak kata,20261217-0,8.0,96.0,14.974
-2025-10-13,tabu_kilat,tebak kata,20261217-0,9.0,92.0,16.846
-2025-10-20,tabu_kilat,tebak kata,20261217-0,9.0,91.0,16.846
-2025-10-27,tabu_kilat,tebak kata,20261217-0,8.0,87.0,14.974
-2025-11-03,tabu_kilat,tebak kata,20261217-0,8.0,77.0,14.974
-2025-11-10,tabu_kilat,tebak kata,20261217-0,9.0,89.0,16.846
-2025-11-17,tabu_kilat,tebak kata,20261217-0,8.0,85.0,14.974
-2025-11-24,tabu_kilat,tebak kata,20261217-0,9.0,65.0,16.846
-2025-12-01,tabu_kilat,tebak kata,20261217-0,8.0,43.0,14.974
-2025-12-08,tabu_kilat,tebak kata,20261217-0,8.0,35.0,14.974
-2025-12-15,tabu_kilat,tebak kata,20261217-0,8.0,32.0,14.974
-2025-12-22,tabu_kilat,tebak kata,20261217-0,9.0,16.0,16.846
-2025-12-29,tabu_kilat,tebak kata,20261217-0,9.0,15.0,16.846
-2026-01-05,tabu_kilat,tebak kata,20261217-0,9.0,37.0,16.846
-2026-01-12,tabu_kilat,tebak kata,20261217-0,8.0,43.0,14.974
-2026-01-19,tabu_kilat,tebak kata,20261217-0,9.0,56.0,16.846
-2026-01-26,tabu_kilat,tebak kata,20261217-0,8.0,66.0,14.974
-2026-02-02,tabu_kilat,tebak kata,20261217-0,7.0,61.0,13.103
-2026-02-09,tabu_kilat,tebak kata,20261217-0,7.0,59.0,13.103
-2026-02-16,tabu_kilat,tebak kata,20261217-0,8.0,15.0,14.974
-2026-02-23,tabu_kilat,tebak kata,20261217-0,9.0,58.0,16.846
-2026-03-02,tabu_kilat,tebak kata,20261217-0,8.0,56.0,14.974
-2026-03-09,tabu_kilat,tebak kata,20261217-0,9.0,51.0,16.846
-2026-03-16,tabu_kilat,tebak kata,20261217-0,8.0,13.0,14.974
-2026-03-23,tabu_kilat,tebak kata,20261217-0,10.0,14.0,18.718
-2026-03-30,tabu_kilat,tebak kata,20261217-0,9.0,39.0,16.846
-2026-04-06,tabu_kilat,tebak kata,20261217-0,8.0,50.0,14.974
-2026-04-13,tabu_kilat,tebak kata,20261217-0,9.0,58.0,16.846
-2026-04-20,tabu_kilat,tebak kata,20261217-0,8.0,58.0,14.974
-2026-04-27,tabu_kilat,tebak kata,20261217-0,8.0,67.0,14.974
-2026-05-04,tabu_kilat,tebak kata,20261217-0,9.0,51.0,16.846
-2026-05-11,tabu_kilat,tebak kata,20261217-0,9.0,43.0,16.846
-2026-05-18,tabu_kilat,tebak kata,20261217-0,9.0,50.0,16.846
-2026-05-25,tabu_kilat,tebak kata,20261217-0,11.0,26.0,20.59
-2026-06-01,tabu_kilat,tebak kata,20261217-0,10.0,26.0,18.718
-2026-06-08,tabu_kilat,tebak kata,20261217-0,8.0,26.0,14.974
-2026-06-15,tabu_kilat,tebak kata,20261217-0,9.0,20.0,16.846
-2026-06-22,tabu_kilat,tebak kata,20261217-0,8.0,21.0,14.974
-2026-06-29,tabu_kilat,tebak kata,20261217-0,8.0,15.0,14.974
-2026-07-06,tabu_kilat,tebak kata,20261217-0,8.0,19.0,14.974
-2026-07-13,tabu_kilat,tebak kata,20261217-0,11.0,41.0,20.59
-2026-07-20,tabu_kilat,tebak kata,20261217-0,9.0,70.0,16.846
-2026-07-27,tabu_kilat,tebak kata,20261217-0,8.0,71.0,14.974
-2026-08-03,tabu_kilat,tebak kata,20261217-0,10.0,72.0,18.718
-2026-08-10,tabu_kilat,tebak kata,20261217-0,12.0,75.0,22.462
-2026-08-17,tabu_kilat,tebak kata,20261217-0,13.0,66.0,24.333
-2026-08-24,tabu_kilat,tebak kata,20261217-0,9.0,69.0,16.846
-2026-08-31,tabu_kilat,tebak kata,20261217-0,8.0,80.0,14.974
-2026-09-07,tabu_kilat,tebak kata,20261217-0,8.0,82.0,14.974
-2026-09-14,tabu_kilat,tebak kata,20261217-0,9.0,79.0,16.846
-2026-09-21,tabu_kilat,tebak kata,20261217-0,10.0,78.0,18.718
-2026-09-28,tabu_kilat,tebak kata,20261217-0,9.0,79.0,16.846
-2026-10-05,tabu_kilat,tebak kata,20261217-0,9.0,79.0,16.846
-2026-10-12,tabu_kilat,tebak kata,20261217-0,9.0,84.0,16.846
-2026-10-19,tabu_kilat,tebak kata,20261217-0,9.0,91.0,16.846
-2026-10-26,tabu_kilat,tebak kata,20261217-0,10.0,71.0,18.718
-2026-11-02,tabu_kilat,tebak kata,20261217-0,9.0,71.0,16.846
-2026-11-09,tabu_kilat,tebak kata,20261217-0,9.0,73.0,16.846
-2026-11-16,tabu_kilat,tebak kata,20261217-0,12.0,75.0,22.462
-2026-11-23,tabu_kilat,tebak kata,20261217-0,11.0,62.0,20.59
-2026-11-30,tabu_kilat,tebak kata,20261217-0,8.0,40.0,14.974
-2026-12-07,tabu_kilat,tebak kata,20261217-0,10.0,34.0,18.718
-2024-12-02,undercover,undercover game,20261217-0,1.0,40.0,1.872
+2024-12-02,tabu_kilat,tebak kata,20261217-0,14.0,40.0,26.21
+2024-12-09,tabu_kilat,tebak kata,20261217-0,13.0,36.0,24.338
+2024-12-16,tabu_kilat,tebak kata,20261217-0,14.0,31.0,26.21
+2024-12-23,tabu_kilat,tebak kata,20261217-0,17.0,16.0,31.826
+2024-12-30,tabu_kilat,tebak kata,20261217-0,14.0,15.0,26.21
+2025-01-06,tabu_kilat,tebak kata,20261217-0,12.0,46.0,22.466
+2025-01-13,tabu_kilat,tebak kata,20261217-0,12.0,63.0,22.466
+2025-01-20,tabu_kilat,tebak kata,20261217-0,13.0,62.0,24.338
+2025-01-27,tabu_kilat,tebak kata,20261217-0,12.0,27.0,22.466
+2025-02-03,tabu_kilat,tebak kata,20261217-0,11.0,69.0,20.593
+2025-02-10,tabu_kilat,tebak kata,20261217-0,11.0,72.0,20.593
+2025-02-17,tabu_kilat,tebak kata,20261217-0,12.0,70.0,22.466
+2025-02-24,tabu_kilat,tebak kata,20261217-0,12.0,48.0,22.466
+2025-03-03,tabu_kilat,tebak kata,20261217-0,11.0,30.0,20.593
+2025-03-10,tabu_kilat,tebak kata,20261217-0,12.0,41.0,22.466
+2025-03-17,tabu_kilat,tebak kata,20261217-0,11.0,48.0,20.593
+2025-03-24,tabu_kilat,tebak kata,20261217-0,10.0,16.0,18.721
+2025-03-31,tabu_kilat,tebak kata,20261217-0,10.0,6.0,18.721
+2025-04-07,tabu_kilat,tebak kata,20261217-0,8.0,25.0,14.977
+2025-04-14,tabu_kilat,tebak kata,20261217-0,10.0,38.0,18.721
+2025-04-21,tabu_kilat,tebak kata,20261217-0,9.0,46.0,16.849
+2025-04-28,tabu_kilat,tebak kata,20261217-0,10.0,45.0,18.721
+2025-05-05,tabu_kilat,tebak kata,20261217-0,9.0,52.0,16.849
+2025-05-12,tabu_kilat,tebak kata,20261217-0,11.0,40.0,20.593
+2025-05-19,tabu_kilat,tebak kata,20261217-0,9.0,58.0,16.849
+2025-05-26,tabu_kilat,tebak kata,20261217-0,9.0,38.0,16.849
+2025-06-02,tabu_kilat,tebak kata,20261217-0,9.0,25.0,16.849
+2025-06-09,tabu_kilat,tebak kata,20261217-0,10.0,25.0,18.721
+2025-06-16,tabu_kilat,tebak kata,20261217-0,9.0,25.0,16.849
+2025-06-23,tabu_kilat,tebak kata,20261217-0,11.0,19.0,20.593
+2025-06-30,tabu_kilat,tebak kata,20261217-0,10.0,17.0,18.721
+2025-07-07,tabu_kilat,tebak kata,20261217-0,11.0,25.0,20.593
+2025-07-14,tabu_kilat,tebak kata,20261217-0,12.0,49.0,22.466
+2025-07-21,tabu_kilat,tebak kata,20261217-0,10.0,73.0,18.721
+2025-07-28,tabu_kilat,tebak kata,20261217-0,11.0,76.0,20.593
+2025-08-04,tabu_kilat,tebak kata,20261217-0,12.0,84.0,22.466
+2025-08-11,tabu_kilat,tebak kata,20261217-0,14.0,82.0,26.21
+2025-08-18,tabu_kilat,tebak kata,20261217-0,14.0,80.0,26.21
+2025-08-25,tabu_kilat,tebak kata,20261217-0,10.0,100.0,18.721
+2025-09-01,tabu_kilat,tebak kata,20261217-0,9.0,81.0,16.849
+2025-09-08,tabu_kilat,tebak kata,20261217-0,8.0,91.0,14.977
+2025-09-15,tabu_kilat,tebak kata,20261217-0,9.0,96.0,16.849
+2025-09-22,tabu_kilat,tebak kata,20261217-0,7.0,89.0,13.105
+2025-09-29,tabu_kilat,tebak kata,20261217-0,9.0,85.0,16.849
+2025-10-06,tabu_kilat,tebak kata,20261217-0,8.0,96.0,14.977
+2025-10-13,tabu_kilat,tebak kata,20261217-0,9.0,92.0,16.849
+2025-10-20,tabu_kilat,tebak kata,20261217-0,8.0,91.0,14.977
+2025-10-27,tabu_kilat,tebak kata,20261217-0,8.0,87.0,14.977
+2025-11-03,tabu_kilat,tebak kata,20261217-0,8.0,77.0,14.977
+2025-11-10,tabu_kilat,tebak kata,20261217-0,9.0,89.0,16.849
+2025-11-17,tabu_kilat,tebak kata,20261217-0,8.0,85.0,14.977
+2025-11-24,tabu_kilat,tebak kata,20261217-0,9.0,65.0,16.849
+2025-12-01,tabu_kilat,tebak kata,20261217-0,8.0,43.0,14.977
+2025-12-08,tabu_kilat,tebak kata,20261217-0,8.0,35.0,14.977
+2025-12-15,tabu_kilat,tebak kata,20261217-0,8.0,32.0,14.977
+2025-12-22,tabu_kilat,tebak kata,20261217-0,9.0,16.0,16.849
+2025-12-29,tabu_kilat,tebak kata,20261217-0,9.0,15.0,16.849
+2026-01-05,tabu_kilat,tebak kata,20261217-0,9.0,37.0,16.849
+2026-01-12,tabu_kilat,tebak kata,20261217-0,8.0,43.0,14.977
+2026-01-19,tabu_kilat,tebak kata,20261217-0,9.0,56.0,16.849
+2026-01-26,tabu_kilat,tebak kata,20261217-0,8.0,66.0,14.977
+2026-02-02,tabu_kilat,tebak kata,20261217-0,7.0,61.0,13.105
+2026-02-09,tabu_kilat,tebak kata,20261217-0,7.0,59.0,13.105
+2026-02-16,tabu_kilat,tebak kata,20261217-0,8.0,15.0,14.977
+2026-02-23,tabu_kilat,tebak kata,20261217-0,9.0,58.0,16.849
+2026-03-02,tabu_kilat,tebak kata,20261217-0,8.0,56.0,14.977
+2026-03-09,tabu_kilat,tebak kata,20261217-0,9.0,51.0,16.849
+2026-03-16,tabu_kilat,tebak kata,20261217-0,8.0,13.0,14.977
+2026-03-23,tabu_kilat,tebak kata,20261217-0,10.0,14.0,18.721
+2026-03-30,tabu_kilat,tebak kata,20261217-0,9.0,39.0,16.849
+2026-04-06,tabu_kilat,tebak kata,20261217-0,8.0,50.0,14.977
+2026-04-13,tabu_kilat,tebak kata,20261217-0,9.0,58.0,16.849
+2026-04-20,tabu_kilat,tebak kata,20261217-0,8.0,58.0,14.977
+2026-04-27,tabu_kilat,tebak kata,20261217-0,8.0,67.0,14.977
+2026-05-04,tabu_kilat,tebak kata,20261217-0,9.0,51.0,16.849
+2026-05-11,tabu_kilat,tebak kata,20261217-0,9.0,43.0,16.849
+2026-05-18,tabu_kilat,tebak kata,20261217-0,9.0,50.0,16.849
+2026-05-25,tabu_kilat,tebak kata,20261217-0,11.0,26.0,20.593
+2026-06-01,tabu_kilat,tebak kata,20261217-0,10.0,26.0,18.721
+2026-06-08,tabu_kilat,tebak kata,20261217-0,8.0,26.0,14.977
+2026-06-15,tabu_kilat,tebak kata,20261217-0,9.0,20.0,16.849
+2026-06-22,tabu_kilat,tebak kata,20261217-0,8.0,21.0,14.977
+2026-06-29,tabu_kilat,tebak kata,20261217-0,8.0,15.0,14.977
+2026-07-06,tabu_kilat,tebak kata,20261217-0,8.0,19.0,14.977
+2026-07-13,tabu_kilat,tebak kata,20261217-0,11.0,41.0,20.593
+2026-07-20,tabu_kilat,tebak kata,20261217-0,9.0,70.0,16.849
+2026-07-27,tabu_kilat,tebak kata,20261217-0,9.0,71.0,16.849
+2026-08-03,tabu_kilat,tebak kata,20261217-0,9.0,72.0,16.849
+2026-08-10,tabu_kilat,tebak kata,20261217-0,12.0,75.0,22.466
+2026-08-17,tabu_kilat,tebak kata,20261217-0,13.0,66.0,24.338
+2026-08-24,tabu_kilat,tebak kata,20261217-0,9.0,69.0,16.849
+2026-08-31,tabu_kilat,tebak kata,20261217-0,8.0,80.0,14.977
+2026-09-07,tabu_kilat,tebak kata,20261217-0,8.0,82.0,14.977
+2026-09-14,tabu_kilat,tebak kata,20261217-0,9.0,79.0,16.849
+2026-09-21,tabu_kilat,tebak kata,20261217-0,10.0,78.0,18.721
+2026-09-28,tabu_kilat,tebak kata,20261217-0,9.0,79.0,16.849
+2026-10-05,tabu_kilat,tebak kata,20261217-0,9.0,79.0,16.849
+2026-10-12,tabu_kilat,tebak kata,20261217-0,9.0,84.0,16.849
+2026-10-19,tabu_kilat,tebak kata,20261217-0,9.0,91.0,16.849
+2026-10-26,tabu_kilat,tebak kata,20261217-0,10.0,71.0,18.721
+2026-11-02,tabu_kilat,tebak kata,20261217-0,9.0,71.0,16.849
+2026-11-09,tabu_kilat,tebak kata,20261217-0,10.0,73.0,18.721
+2026-11-16,tabu_kilat,tebak kata,20261217-0,11.0,75.0,20.593
+2026-11-23,tabu_kilat,tebak kata,20261217-0,11.0,62.0,20.593
+2026-11-30,tabu_kilat,tebak kata,20261217-0,9.0,39.0,16.849
+2026-12-07,tabu_kilat,tebak kata,20261217-0,10.0,34.0,18.721
+2024-12-02,undercover,undercover game,20261217-0,0.0,40.0,0.0
 2024-12-09,undercover,undercover game,20261217-0,0.0,36.0,0.0
 2024-12-16,undercover,undercover game,20261217-0,1.0,31.0,1.872
 2024-12-23,undercover,undercover game,20261217-0,0.0,16.0,0.0
@@ -962,14 +962,14 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2025-01-13,undercover,undercover game,20261217-0,1.0,63.0,1.872
 2025-01-20,undercover,undercover game,20261217-0,1.0,62.0,1.872
 2025-01-27,undercover,undercover game,20261217-0,0.0,27.0,0.0
-2025-02-03,undercover,undercover game,20261217-0,0.0,69.0,0.0
+2025-02-03,undercover,undercover game,20261217-0,1.0,69.0,1.872
 2025-02-10,undercover,undercover game,20261217-0,0.0,72.0,0.0
 2025-02-17,undercover,undercover game,20261217-0,0.0,70.0,0.0
 2025-02-24,undercover,undercover game,20261217-0,1.0,48.0,1.872
 2025-03-03,undercover,undercover game,20261217-0,1.0,30.0,1.872
 2025-03-10,undercover,undercover game,20261217-0,1.0,41.0,1.872
 2025-03-17,undercover,undercover game,20261217-0,1.0,48.0,1.872
-2025-03-24,undercover,undercover game,20261217-0,0.0,16.0,0.0
+2025-03-24,undercover,undercover game,20261217-0,1.0,16.0,1.872
 2025-03-31,undercover,undercover game,20261217-0,1.0,6.0,1.872
 2025-04-07,undercover,undercover game,20261217-0,1.0,25.0,1.872
 2025-04-14,undercover,undercover game,20261217-0,1.0,38.0,1.872
@@ -977,7 +977,7 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2025-04-28,undercover,undercover game,20261217-0,1.0,45.0,1.872
 2025-05-05,undercover,undercover game,20261217-0,1.0,52.0,1.872
 2025-05-12,undercover,undercover game,20261217-0,0.0,40.0,0.0
-2025-05-19,undercover,undercover game,20261217-0,0.0,58.0,0.0
+2025-05-19,undercover,undercover game,20261217-0,1.0,58.0,1.872
 2025-05-26,undercover,undercover game,20261217-0,0.0,38.0,0.0
 2025-06-02,undercover,undercover game,20261217-0,1.0,25.0,1.872
 2025-06-09,undercover,undercover game,20261217-0,0.0,25.0,0.0
@@ -1007,7 +1007,7 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2025-11-24,undercover,undercover game,20261217-0,1.0,65.0,1.872
 2025-12-01,undercover,undercover game,20261217-0,0.0,43.0,0.0
 2025-12-08,undercover,undercover game,20261217-0,0.0,35.0,0.0
-2025-12-15,undercover,undercover game,20261217-0,0.0,32.0,0.0
+2025-12-15,undercover,undercover game,20261217-0,1.0,32.0,1.872
 2025-12-22,undercover,undercover game,20261217-0,0.0,16.0,0.0
 2025-12-29,undercover,undercover game,20261217-0,1.0,15.0,1.872
 2026-01-05,undercover,undercover game,20261217-0,1.0,37.0,1.872
@@ -1028,7 +1028,7 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2026-04-20,undercover,undercover game,20261217-0,1.0,58.0,1.872
 2026-04-27,undercover,undercover game,20261217-0,1.0,67.0,1.872
 2026-05-04,undercover,undercover game,20261217-0,1.0,51.0,1.872
-2026-05-11,undercover,undercover game,20261217-0,1.0,43.0,1.872
+2026-05-11,undercover,undercover game,20261217-0,0.0,43.0,0.0
 2026-05-18,undercover,undercover game,20261217-0,1.0,50.0,1.872
 2026-05-25,undercover,undercover game,20261217-0,1.0,26.0,1.872
 2026-06-01,undercover,undercover game,20261217-0,0.0,26.0,0.0
@@ -1040,14 +1040,14 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2026-07-13,undercover,undercover game,20261217-0,1.0,41.0,1.872
 2026-07-20,undercover,undercover game,20261217-0,1.0,70.0,1.872
 2026-07-27,undercover,undercover game,20261217-0,1.0,71.0,1.872
-2026-08-03,undercover,undercover game,20261217-0,1.0,72.0,1.872
+2026-08-03,undercover,undercover game,20261217-0,0.0,72.0,0.0
 2026-08-10,undercover,undercover game,20261217-0,1.0,75.0,1.872
 2026-08-17,undercover,undercover game,20261217-0,1.0,66.0,1.872
 2026-08-24,undercover,undercover game,20261217-0,1.0,69.0,1.872
 2026-08-31,undercover,undercover game,20261217-0,1.0,80.0,1.872
 2026-09-07,undercover,undercover game,20261217-0,1.0,82.0,1.872
 2026-09-14,undercover,undercover game,20261217-0,1.0,79.0,1.872
-2026-09-21,undercover,undercover game,20261217-0,1.0,78.0,1.872
+2026-09-21,undercover,undercover game,20261217-0,0.0,78.0,0.0
 2026-09-28,undercover,undercover game,20261217-0,1.0,79.0,1.872
 2026-10-05,undercover,undercover game,20261217-0,1.0,79.0,1.872
 2026-10-12,undercover,undercover game,20261217-0,1.0,84.0,1.872
@@ -1057,5 +1057,5 @@ week_start,game_id,keyword,batch,interest_raw,anchor_value,interest_scaled
 2026-11-09,undercover,undercover game,20261217-0,0.0,73.0,0.0
 2026-11-16,undercover,undercover game,20261217-0,1.0,75.0,1.872
 2026-11-23,undercover,undercover game,20261217-0,1.0,62.0,1.872
-2026-11-30,undercover,undercover game,20261217-0,0.0,40.0,0.0
+2026-11-30,undercover,undercover game,20261217-0,0.0,39.0,0.0
 2026-12-07,undercover,undercover game,20261217-0,1.0,34.0,1.872
