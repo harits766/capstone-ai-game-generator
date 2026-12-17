@@ -1,7 +1,7 @@
 name: Refresh data mingguan (Data Engineer)
 
 # Tiap Senin narik Wikipedia Pageviews + Google Trends ID, jalanin ETL + fitur + validasi,
-# latih ulang model ML (models/artifacts) pakai data baru, lalu buka Pull Request ke main
+# latih ulang model ML (models/artifacts) pakai data baru + feedback pengguna (branch data), lalu buka Pull Request ke main
 # dan langsung merge kalau validasi + tes lolos. Dulu PR-nya dibiarkan terbuka, jadi data
 # di main (dan di app) macet di minggu 2026-11-30 walau workflow-nya sukses.
 on:
@@ -33,7 +33,12 @@ jobs:
       - run: pip install -r data_engineering/requirements.txt -r requirements.txt pytest
       - name: Tarik data + ETL + fitur + validasi
         run: python data_engineering/run_pipeline.py
-      - name: Latih ulang model ML pakai data baru
+      - name: Ambil feedback pengguna dari branch data
+        run: |
+          mkdir -p data/runtime
+          git fetch --depth=1 origin data && git show FETCH_HEAD:feedback.csv > data/runtime/feedback.csv \
+            || echo "Belum ada feedback.csv di branch data"
+      - name: Latih ulang model ML pakai data baru + feedback
         run: python -m models.train
       - name: Tes
         run: python -m pytest -q

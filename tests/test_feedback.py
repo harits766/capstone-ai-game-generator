@@ -203,3 +203,71 @@ def test_add_tanpa_token_dan_github_gagal(tmp_path, monkeypatch):
     import core.feedback as cf
     monkeypatch.setattr(cf.time, "sleep", lambda s: None)
     assert store.add(_fb()) == "antre" and store.status["last_error"]
+
+
+# ---------------------------------------------------------- retrain dari feedback (models.feedback.train)
+def _fb_rows(game_id: str, n: int, tepat: int, seru: int, lagi: int) -> list[dict]:
+    return [{"game_id": game_id, "game_title": game_id, "tepat": tepat, "seru": seru, "main_lagi": lagi}
+            for _ in range(n)]
+
+
+def test_retrain_feedback_butuh_sampel_minimal():
+    import pandas as pd
+    from models import feedback as mfb
+
+    scores = {"kuis_kilat": 0.6, "undercover": 0.5, "tabu_kilat": 0.4}
+    few = pd.DataFrame(_fb_rows("kuis_kilat", 4, 5, 5, 1))
+    out = mfb.train(few, scores)
+    assert out["status"].startswith("belum aktif") and out["per_game"] == {}
+    # 9 feedback untuk 1 game + 2 game cuma 1 feedback: yang < MIN_PER_GAME tidak dipakai
+    df = pd.DataFrame(_fb_rows("kuis_kilat", 9, 5, 5, 1) + _fb_rows("undercover", 1, 1, 1, 0)
+                      + _fb_rows("tabu_kilat", 1, 1, 1, 0) + _fb_rows("game_lain", 20, 1, 1, 0))
+    out = mfb.train(df, scores)
+    assert out["status"] == "aktif" and out["n_total"] == 11  # game di luar library diabaikan
+    assert set(out["per_game"]) == {"kuis_kilat"}
+
+
+def test_retrain_feedback_shrinkage_dan_spearman():
+    import pandas as pd
+    from models import feedback as mfb
+
+    scores = {"kuis_kilat": 0.7, "undercover": 0.5, "tabu_kilat": 0.3}
+    df = pd.DataFrame(_fb_rows("kuis_kilat", 6, 5, 5, 1) + _fb_rows("undercover", 6, 3, 3, 1)
+                      + _fb_rows("tabu_kilat", 6, 1, 1, 0))
+    out = mfb.train(df, scores)
+    g = out["per_game"]
+    # kepuasan ditarik ke prior: tidak lagi 1.0 / 0.0 mentah
+    assert g["kuis_kilat"]["kepuasan_mentah"] == 1.0 and g["kuis_kilat"]["kepuasan"] < 1.0
+    assert g["tabu_kilat"]["kepuasan_mentah"] == 0.0 and g["tabu_kilat"]["kepuasan"] > 0.0
+    assert out["spearman_model_vs_kepuasan"] == 1.0  # urutan model sejalan dengan pengguna
+
+
+def test_ranker_pakai_model_feedback_hasil_retrain(tmp_path):
+    import json
+    import shutil
+
+    from models import common
+    from models.ranker import LibraryRanker
+
+    for f in (common.LIBRARY_SCORES, common.MODEL_REPORT):
+        shutil.copy(f, tmp_path / f.name)
+    ranker = LibraryRanker(artifacts_dir=tmp_path)
+    before = {it["game_id"]: it["base_score"] for it in ranker.rank()}
+    model = {"status": "aktif", "prior": 0.5, "per_game": {
+        "tabu_kilat": {"n": 40, "kepuasan": 1.0, "bobot": 0.1333, "judul": "Tabu Kilat"}}}
+    (tmp_path / common.FEEDBACK_MODEL.name).write_text(json.dumps(model), encoding="utf-8")
+    ranker = LibraryRanker(artifacts_dir=tmp_path)  # tanpa feedback live: pakai hasil retrain
+    after = {it["game_id"]: it["base_score"] for it in ranker.rank()}
+    assert after["tabu_kilat"] > before["tabu_kilat"]
+    assert after["undercover"] == before["undercover"]
+
+
+def test_train_membaca_feedback_csv(tmp_path):
+    import pandas as pd
+    from models import train
+
+    p = tmp_path / "feedback.csv"
+    pd.DataFrame(_fb_rows("kuis_kilat", 12, 4, 4, 1)).to_csv(p, index=False)
+    scores = pd.DataFrame({"game_id": ["kuis_kilat", "undercover"], "base_score": [0.6, 0.4]})
+    out = train.train_feedback(scores, path=p)
+    assert out["status"] == "aktif" and out["per_game"]["kuis_kilat"]["n"] == 12

@@ -333,5 +333,12 @@
       "kecocokan_acara": 0.4,
       "penalti_pemain_di_luar_batas": 0.5
     }
+  },
+  "feedback_model": {
+    "status": "aktif",
+    "n_total": 14,
+    "prior": 0.8571,
+    "spearman_model_vs_kepuasan": null,
+    "trained_at": "2026-12-17"
   }
 }

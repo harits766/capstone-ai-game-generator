@@ -18,7 +18,7 @@ from datetime import date
 import joblib
 import pandas as pd
 
-from models import appeal, common, scoring, trend
+from models import appeal, common, feedback, scoring, trend
 
 
 def build_report(signals: dict[str, trend.SignalResult], ap: appeal.AppealResult,
@@ -78,6 +78,30 @@ def build_report(signals: dict[str, trend.SignalResult], ap: appeal.AppealResult
     }
 
 
+def load_feedback(path=None) -> pd.DataFrame | None:
+    """feedback.csv lokal (app/admin) atau hasil `git show origin/data:feedback.csv` di workflow."""
+    from core import feedback as core_feedback
+
+    p = path or core_feedback.LOCAL_PATH
+    if not p.exists():
+        return None
+    try:
+        df = pd.read_csv(p)
+    except Exception:
+        return None
+    need = {"game_id", "tepat", "seru", "main_lagi"}
+    if not need.issubset(df.columns):
+        return None
+    df = df.dropna(subset=list(need))
+    df["main_lagi"] = df["main_lagi"].astype(str).str.lower().isin(["1", "true", "ya", "1.0"]).astype(float)
+    return df
+
+
+def train_feedback(scores: pd.DataFrame, path=None) -> dict:
+    model_scores = {str(r.game_id): float(r.base_score) for r in scores.itertuples()}
+    return feedback.train(load_feedback(path), model_scores, trained_at=str(date.today()))
+
+
 def main() -> dict:
     common.ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     panel = trend.load_panel()
@@ -102,7 +126,14 @@ def main() -> dict:
     print(scores[["rank", "game_id", "trend_score", "appeal_score", "base_score"]]
           .to_string(index=False))
 
+    fb_model = train_feedback(scores)
+    common.FEEDBACK_MODEL.write_text(json.dumps(fb_model, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"[feedback] {fb_model['status']} · {fb_model['n_total']} feedback · "
+          f"Spearman model vs kepuasan {fb_model['spearman_model_vs_kepuasan']}")
+
     report = build_report(signals, ap, panel)
+    report["feedback_model"] = {k: fb_model[k] for k in (
+        "status", "n_total", "prior", "spearman_model_vs_kepuasan", "trained_at")}
     common.MODEL_REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False),
                                    encoding="utf-8")
     return report
