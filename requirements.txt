@@ -4,3 +4,7 @@
 streamlit==1.68.0
 qrcode[pil]==8.2
 pandas==3.1.2
+# Bagian ML Engineer (models/): model tren, model daya tarik, ranking library.
+# Versi scikit-learn dikunci: artefak .joblib hanya aman dibaca versi yang sama.
+scikit-learn==1.10.0
+joblib==1.6.0
