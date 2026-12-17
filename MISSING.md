@@ -43,6 +43,9 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
 ## Aisyah — GenAI Engineer
 
 ### 1. Agent Game Master → `agent`
+
+> **Status: SELESAI (branch `genai-engineer`).** `agent/game_master.py` → `GameMaster` (cadangan `agent/planner.py`), disambung di `integrations.py`.
+> Rincian: [agent/README.md](agent/README.md).
 - **File/modul yang harus dibuat:** `core/llm/`, `agent/`
 - **Adapter:** `core.adapters.GameMasterAgent -> build_overrides()['agent']`
 - **Bentuk data:** objek dengan
@@ -54,6 +57,9 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
 - **Langkah:** buat agent LangChain + 7 tools, daftarkan di `integrations.py`.
 
 ### 2. Chain pembuat soal → `questions`
+
+> **Status: SELESAI (branch `genai-engineer`).** `generator/questions.py` → `QuestionChain`, disambung di `integrations.py`.
+> Rincian: [agent/README.md](agent/README.md).
 - **File/modul:** `generator/`
 - **Adapter:** `core.adapters.QuestionGenerator -> build_overrides()['questions']`
 - **Bentuk data:** `generate(text: str, n: int, topic: str) -> list[Question]`.
@@ -64,6 +70,9 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
   (`CachedQuestionGenerator`) dan menjepit `n` ke 3–15 ronde.
 
 ### 3. Parser dokumen → `reader`
+
+> **Status: SELESAI (branch `genai-engineer`).** `core/llm/document.py` → `DocumentParser`, disambung di `integrations.py`.
+> Rincian: [agent/README.md](agent/README.md).
 - **File/modul:** `core/llm/document.py`
 - **Adapter:** `core.adapters.DocumentReader -> build_overrides()['reader']`
 - **Bentuk data:** `read(data: bytes, filename: str) -> str` (teks polos).
@@ -72,6 +81,9 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
   `core.adapters.load_document()`; parser tidak perlu mengurusnya.
 
 ### 4. Chain desainer game custom → `designer`
+
+> **Status: SELESAI (branch `genai-engineer`).** `generator/custom_game.py` → `CustomGameChain`, disambung di `integrations.py`.
+> Rincian: [agent/README.md](agent/README.md).
 - **File/modul:** `generator/custom_game.py`
 - **Adapter:** `core.adapters.CustomGameDesigner -> build_overrides()['designer']`
 - **Bentuk data:** `design(idea: str) -> GameCard` dengan `is_custom=True`,

@@ -2,6 +2,12 @@
 
 App memanggil build_overrides(keys) dari core.adapters.build_services(). Kunci
 yang tidak dikembalikan tetap berstatus "belum tersedia" di UI.
+
+- ranker    : ML Engineer (models/), butuh artefak models/artifacts/.
+- reader    : GenAI, parser PDF/DOCX/TXT (tanpa API key).
+- questions : GenAI, soal dari materi; tanpa LLM pakai soal isian dari kalimat materi.
+- designer  : GenAI, desainer game custom; tanpa LLM pakai template mekanik engine.
+- agent     : GenAI, Game Master LangChain; tanpa LLM pakai planner cadangan.
 """
 from __future__ import annotations
 
@@ -15,11 +21,34 @@ def build_overrides(keys: dict) -> dict:
     overrides: dict = {}
 
     # --- ML Engineer: ranking library 5 game + metrik model ---
+    ranker = None
     try:
         from models.ranker import LibraryRanker
 
-        overrides["ranker"] = LibraryRanker()
+        ranker = LibraryRanker()
+        overrides["ranker"] = ranker
     except Exception:
         log.exception("ranker ML tidak bisa dimuat; jalankan `python -m models.train`")
+
+    # --- GenAI Engineer: parser, chain soal, desainer, agent Game Master ---
+    try:
+        from agent.game_master import GameMaster
+        from core.llm.client import LLMRouter
+        from core.llm.document import DocumentParser
+        from generator.custom_game import CustomGameChain
+        from generator.game_content import GameContentChain
+        from generator.questions import QuestionChain
+
+        router = LLMRouter(dict(keys or {}))
+        questions = QuestionChain(router)
+        content = GameContentChain(router)
+        designer = CustomGameChain(router)
+        overrides["reader"] = DocumentParser()
+        overrides["questions"] = questions
+        overrides["designer"] = designer
+        overrides["agent"] = GameMaster(router, ranker=ranker, questions=questions,
+                                        content=content, designer=designer)
+    except Exception:
+        log.exception("bagian GenAI tidak bisa dimuat")
 
     return overrides

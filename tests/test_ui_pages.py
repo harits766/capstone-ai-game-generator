@@ -172,11 +172,13 @@ def test_core_dan_engine_bebas_streamlit():
     assert offenders == []
 
 
-def test_tidak_ada_import_langchain():
+def test_app_shell_tidak_import_langchain():
+    """LangChain hanya boleh di folder GenAI (core/llm, agent, generator), tidak di app."""
     pattern = re.compile(r"^\s*(?:import|from)\s+langchain", re.MULTILINE)
+    genai = (ROOT / "core" / "llm", ROOT / "agent", ROOT / "generator", ROOT / "tests")
     offenders = []
     for path in ROOT.rglob("*.py"):
-        if ".venv" in path.parts:
+        if ".venv" in path.parts or any(g in path.parents for g in genai):
             continue
         if pattern.search(path.read_text(encoding="utf-8")):
             offenders.append(str(path.relative_to(ROOT)))
