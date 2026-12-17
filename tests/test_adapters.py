@@ -124,7 +124,7 @@ def test_load_document_menolak_teks_kosong():
         load_document(StubReader("   "), b"isi", "a.txt")
 
 
-def test_load_document_meneruskan_status_parser_belum_ada():
+def test_load_document_meneruskan_status_parser_belum_ada(no_integrations):
     services = build_services({})
     with pytest.raises(PartUnavailable) as exc:
         load_document(services.reader, b"isi", "a.txt")
