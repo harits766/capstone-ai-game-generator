@@ -27,19 +27,18 @@ MAX_ACTIVE_ROOMS = 20
 # --- Game custom (aturan kunci) ---
 CUSTOM_GAME_MIN_RULES = 4
 CUSTOM_GAME_MAX_RULES = 7
+CUSTOM_GAME_MAX_RULE_CHARS = 160  # sama dengan versi solo
+CUSTOM_GAME_MAX_TITLE_CHARS = 40
 CUSTOM_GAME_REQUIRED_ROLES = ("host", "peserta")
 LIBRARY_SIZE = 5  # 5 game library (data_engineering/catalog) + 1 slot custom
 CUSTOM_SLOTS = 1
 
 # --- Mekanik engine ---
-# quiz, survival, kubu disebut di dokumen. sabotage dan speed adalah ASUMSI
-# (dokumen menyebut "5 mekanik" tanpa menamai dua sisanya).
-MECHANICS = ("quiz", "survival", "kubu", "sabotage", "speed")
-ASSUMED_MECHANICS = ("sabotage", "speed")
-# Mekanik khusus 4 game library selain Kuis Kilat (games_catalog.json). Semuanya
-# tetap memakai alur ronde pilihan ganda engine, plus peran rahasia per ronde.
-# Tidak dipakai untuk slot custom (custom wajib salah satu dari 5 mekanik di atas).
-LIBRARY_MECHANICS = ("tabu", "frekuensi", "undercover", "gelombang")
+# Mekanik umum yang disebut dokumen; dipakai slot game custom.
+MECHANICS = ("quiz", "survival", "kubu")
+# Mekanik 5 game library (games_catalog.json), aturannya sama dengan versi solo
+# Sigmagenk Arena: Kuis Kilat, Tabu Kilat, Satu Frekuensi, Undercover, Gelombang Pikiran.
+LIBRARY_MECHANICS = ("kuis", "tabu", "frekuensi", "undercover", "gelombang")
 ALL_MECHANICS = MECHANICS + LIBRARY_MECHANICS
 KUBU_TEAM_NAMES = ("Kubu Merah", "Kubu Biru")
 
@@ -55,14 +54,6 @@ POLL_SECONDS = 1.0
 # --- Skor ---
 POINTS_CORRECT = 100
 POINTS_SURVIVE = 100
-SPEED_BASE_POINTS = 50
-SPEED_MAX_BONUS = 50
-SPEED_FIRST_BONUS = 25
-SABOTEUR_POINTS = 150
-GUIDE_POINTS_PER_HIT = 20  # pemandu (Tabu Kilat, Gelombang Pikiran) per penebak benar
-GUIDE_MAX_POINTS = 150
-NEAR_MISS_POINTS = 50  # Gelombang Pikiran: meleset satu pita
-UNDERCOVER_POINTS = 150  # penyusup Undercover lolos (mayoritas warga salah tebak)
 
 ROOM_CODE_LENGTH = 5
 ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # tanpa I, O, 0, 1

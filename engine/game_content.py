@@ -1,12 +1,13 @@
-"""Bank konten bawaan 4 game library (engine/content/*.json).
+"""Bank konten bawaan 5 game library (engine/content/*.json), diambil dari bank solo.
 
-Katalog Data Engineer menulis content_source = "bank" untuk Tabu Kilat, Satu
-Frekuensi, Undercover, dan Gelombang Pikiran: game ini butuh kata/pertanyaan
-khusus, bukan soal dari materi. Kuis Kilat tidak punya bank di sini: soalnya
-ditulis host atau dibuat chain GenAI dari dokumen.
+Isi bank sama dengan repo solo (web/js/data.js Sigmagenk Arena): 32 soal kuis,
+40 kartu tabu, 28 pertanyaan Satu Frekuensi, 25 pasang kata Undercover, 20
+spektrum Gelombang Pikiran. Kuis Kilat biasanya memakai soal dari materi host
+(chain GenAI); bank kuis jadi cadangan.
 
-Tiap item jadi Question dengan field `secret` untuk peran rahasia (lihat format
-di masing-masing file). Tidak boleh import streamlit.
+Tiap item jadi Question (lihat format di masing-masing file). Host juga bisa
+menulis konten sendiri dengan format satu baris per item (LINE_FORMAT).
+Tidak boleh import streamlit.
 """
 from __future__ import annotations
 
@@ -61,3 +62,54 @@ def to_manual_text(questions: list[Question]) -> str:
             line += f" | #{q.secret}"
         lines.append(line)
     return "\n".join(lines)
+
+
+# Format satu baris per item untuk konten tulisan host (halaman Buat Manual).
+LINE_FORMAT = {
+    "tabu": "Kata rahasia | terlarang 1 | terlarang 2 | terlarang 3 | terlarang 4",
+    "frekuensi": "Pertanyaan jawaban bebas (satu per baris)",
+    "undercover": "Kata A | Kata B (mirip tapi beda; engine mengundi mana kata warga)",
+    "gelombang": "Kutub kiri | Kutub kanan",
+}
+_OPEN_OPTIONS = ("jawaban bebas", "diketik di HP")
+
+
+def to_lines(mechanic: str, questions: list[Question]) -> str:
+    """Konten -> teks satu baris per item sesuai LINE_FORMAT (kuis: format soal biasa)."""
+    if mechanic not in LINE_FORMAT:
+        return to_manual_text(questions)
+    lines = []
+    for q in questions:
+        if mechanic == "tabu":
+            lines.append(" | ".join((q.prompt, *q.options)))
+        elif mechanic == "frekuensi":
+            lines.append(q.prompt)
+        else:
+            lines.append(f"{q.options[0]} | {q.options[1]}")
+    return "\n".join(lines)
+
+
+def parse_lines(mechanic: str, raw: str) -> tuple[list[Question], list[str]]:
+    """Kebalikan to_lines. Mengembalikan (item valid, daftar error)."""
+    out: list[Question] = []
+    errors: list[str] = []
+    for lineno, line in enumerate((raw or "").splitlines(), start=1):
+        parts = [p.strip() for p in line.split("|") if p.strip()]
+        if not parts:
+            continue
+        try:
+            if mechanic == "tabu":
+                if len(parts) < 3:
+                    raise ValidationError("tulis kata rahasia lalu minimal 2 kata terlarang.")
+                out.append(Question(parts[0], tuple(parts[1:7]), 0, source="ditulis host"))
+            elif mechanic == "frekuensi":
+                out.append(Question(" ".join(parts), _OPEN_OPTIONS, 0, source="ditulis host"))
+            else:
+                if len(parts) != 2:
+                    raise ValidationError("tulis tepat 2 kata/kutub dipisah |.")
+                prompt = "Undercover" if mechanic == "undercover" else f"{parts[0]} ↔ {parts[1]}"
+                out.append(Question(prompt, (parts[0], parts[1]), 1 if mechanic == "undercover" else 0,
+                                    source="ditulis host"))
+        except ValidationError as exc:
+            errors.append(f"Baris {lineno}: {exc}")
+    return out, errors

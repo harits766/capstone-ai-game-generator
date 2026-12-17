@@ -5,6 +5,7 @@ mengembalikan objek dari modul ini. Tidak boleh import streamlit.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -98,11 +99,22 @@ def validate_custom_game(card: GameCard) -> list[str]:
     for required in config.CUSTOM_GAME_REQUIRED_ROLES:
         if required not in roles:
             problems.append(f"Game custom wajib punya peran '{required}'.")
-    if card.mechanic not in config.MECHANICS:
-        problems.append("Mekanik harus salah satu dari 5 mekanik engine.")
+    if card.mechanic not in config.ALL_MECHANICS:
+        problems.append("Game dasar harus salah satu mekanik engine (5 game library atau quiz/survival/kubu).")
     if not card.title.strip():
         problems.append("Judul game tidak boleh kosong.")
+    elif len(card.title.strip()) > config.CUSTOM_GAME_MAX_TITLE_CHARS:
+        problems.append(f"Judul game maksimal {config.CUSTOM_GAME_MAX_TITLE_CHARS} karakter.")
+    # Guardrail versi solo (core/rules.py): aturan pendek, tanpa kode/link.
+    long = [i + 1 for i, r in enumerate(card.rules) if len(r.strip()) > config.CUSTOM_GAME_MAX_RULE_CHARS]
+    if long:
+        problems.append(f"Aturan nomor {long} terlalu panjang (maks {config.CUSTOM_GAME_MAX_RULE_CHARS} karakter).")
+    if any(_UNSAFE_RULE.search(r) for r in (*card.rules, card.title, card.description)):
+        problems.append("Aturan tidak boleh berisi kode atau link.")
     return problems
+
+
+_UNSAFE_RULE = re.compile(r"<script|https?://|```|<iframe|javascript:", re.I)
 
 
 @dataclass(frozen=True)

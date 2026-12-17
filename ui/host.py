@@ -50,6 +50,28 @@ def _answer_stats(view: RoomView) -> None:
     st.metric("Sudah menjawab", f"{view.answered_count}/{view.alive_count}")
 
 
+def _host_actions(store: RoomStore, code: str, token: str, view: RoomView) -> None:
+    """Aksi host khusus game: gabung jawaban Satu Frekuensi, vonis Mr. White."""
+    board = view.board
+    if board is None or not board.actions:
+        return
+    for action, label in board.actions:
+        payload = None
+        if action == "merge":
+            labels = dict(board.merge_options)
+            payload = st.multiselect("Jawaban yang maksudnya sama", list(labels),
+                                     format_func=labels.get, key=f"merge-{code}-{view.round_no}")
+            if len(payload) < 2:
+                st.caption("Pilih minimal 2 kelompok untuk digabung.")
+                continue
+        if st.button(label, key=f"hact-{code}-{view.round_no}-{action}", width="stretch"):
+            try:
+                store.host_act(code, token, action, payload, version=view.version)
+            except ValidationError as exc:
+                st.warning(str(exc))
+            st.rerun()
+
+
 def _host_body(store: RoomStore, code: str, token: str) -> None:
     try:
         view = store.view(code)
@@ -69,6 +91,12 @@ def _host_body(store: RoomStore, code: str, token: str) -> None:
         _brief(code, view)
         if _primary_button("Mulai ronde 1", key=f"brief-{code}"):
             _step(store, code, token, view)
+    elif view.phase in (Phase.QUESTION, Phase.ANSWER) and not view.uses_choices:
+        C.board_block(view)
+        _host_actions(store, code, token, view)
+        label = ("Mulai sekarang" if view.phase == Phase.QUESTION else "Lanjut langkah berikutnya")
+        if _primary_button(label, key=f"next-{code}-{view.step}"):
+            _step(store, code, token, view)
     elif view.phase == Phase.QUESTION:
         C.question_block(view)
         if _primary_button("Buka jawaban sekarang", key=f"open-{code}"):
@@ -79,18 +107,20 @@ def _host_body(store: RoomStore, code: str, token: str) -> None:
         if _primary_button("Tutup jawaban & tampilkan pembahasan", key=f"close-{code}"):
             _step(store, code, token, view)
     elif view.phase == Phase.REVEAL:
-        C.question_block(view, show_answer=True)
         result = view.last_result
+        if view.uses_choices:
+            C.question_block(view, show_answer=True)
+            if result is not None and result.note:
+                st.caption(result.note)
+        else:
+            C.result_block(view)
         if result is not None and result.eliminated:
             st.error("Gugur: " + ", ".join(result.eliminated))
-        if result is not None and result.note:
-            st.caption(result.note)
         if _primary_button("Lanjut ke skor", key=f"reveal-{code}"):
             _step(store, code, token, view)
     elif view.phase == Phase.SCORE:
-        C.scoreboard(view.players, show_team=view.mechanic == "kubu")
-        if view.mechanic == "kubu" and view.team_totals:
-            st.markdown("".join(f"- **{name}**: {total:.1f}\n" for name, total in view.team_totals))
+        C.scoreboard(view.players, show_team=view.has_teams)
+        C.team_scores(view)
         last = view.round_no >= view.total_rounds
         if _primary_button("Selesai" if last else "Ronde berikutnya", key=f"score-{code}"):
             _step(store, code, token, view)
@@ -116,10 +146,10 @@ def _final(view: RoomView) -> None:
         medals = ["🥇", "🥈", "🥉"]
         for i, p in enumerate(top):
             st.markdown(f"### {medals[i]} {p.name} — {p.score} poin")
-    if view.mechanic == "kubu" and view.team_totals:
+    if view.has_teams and view.team_totals:
         winner, score = view.team_totals[0]
-        st.success(f"Kubu terbaik: {winner} ({score:.1f})")
-    C.scoreboard(view.players, title="Papan skor akhir", show_team=view.mechanic == "kubu")
+        st.success(f"Kubu terbaik: {winner} ({score:g})")
+    C.scoreboard(view.players, title="Papan skor akhir", show_team=view.has_teams)
     st.caption("Bagikan link room untuk sesi baru, atau kembali ke halaman Buat Manual.")
 
 

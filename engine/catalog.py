@@ -16,7 +16,6 @@ from engine.mechanics import build_mechanic
 def mechanic_card(name: str, title: str = "") -> GameCard:
     """Satu GameCard dari mekanik engine, tanpa skor dan tanpa data tren."""
     mechanic = build_mechanic(name)
-    tags = ("engine",) if mechanic.confirmed else ("engine", "belum-dikonfirmasi-pm")
     return GameCard(
         game_id=f"engine-{name}",
         title=title.strip() or mechanic.label,
@@ -27,19 +26,13 @@ def mechanic_card(name: str, title: str = "") -> GameCard:
         score=0.0,
         trend_delta=0.0,
         is_custom=False,
-        tags=tags,
+        tags=("engine",),
     )
 
 
-def engine_cards(include_unconfirmed: bool = True) -> list[GameCard]:
-    """Mekanik engine yang bisa dimainkan; yang belum dikonfirmasi PM di akhir."""
-    confirmed = [n for n in config.MECHANICS if n not in config.ASSUMED_MECHANICS]
-    names = confirmed + (list(config.ASSUMED_MECHANICS) if include_unconfirmed else [])
-    return [mechanic_card(name) for name in names]
-
-
-def is_confirmed(mechanic: str) -> bool:
-    return mechanic not in config.ASSUMED_MECHANICS
+def engine_cards() -> list[GameCard]:
+    """Mekanik umum engine yang bisa dimainkan (quiz, survival, kubu)."""
+    return [mechanic_card(name) for name in config.MECHANICS]
 
 
 def mechanic_rules(mechanic: str) -> tuple[str, ...]:

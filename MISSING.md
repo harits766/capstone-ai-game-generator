@@ -153,26 +153,25 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
 
 ## Keputusan PM yang masih ditunggu
 
-1. **Nama dua mekanik tambahan.** Project Plan menyebut "5 mekanik" dan hanya
-   menamai kuis, survival, dan kubu. App Developer mengusulkan `sabotage`
-   (penyusup) dan `speed` (ronde cepat). Keduanya ditandai
-   "belum dikonfirmasi PM" di UI dan **tidak** dijadikan pilihan default.
-2. **Aturan skor tiap mekanik** (sekarang: benar 100; survival bertahan 100;
-   penyusup 150 bila mayoritas salah; speed 50 + bonus kecepatan maksimal 50 +
-   25 untuk penjawab benar pertama).
-3. **Pemenang mekanik kubu**: total kubu atau rata-rata per anggota?
-4. **Lama penyimpanan room setelah selesai** (sekarang 10 menit, lalu dihapus).
+1. **Aturan skor mekanik umum** (quiz benar 100; survival bertahan 100). Skor 5
+   game library mengikuti versi solo Sigmagenk Arena (lihat di bawah).
+2. **Pemenang mekanik kubu**: total kubu atau rata-rata per anggota?
+3. **Lama penyimpanan room setelah selesai** (sekarang 10 menit, lalu dihapus).
 
 ## Yang sudah jalan tanpa bagian lain (bagian Rhama)
 
-- Mekanik khusus 4 game library (17 Des): `tabu` (Tabu Kilat), `frekuensi` (Satu
-  Frekuensi), `undercover` (Undercover), `gelombang` (Gelombang Pikiran), di
-  `engine/mechanics/`. Semua tetap memakai alur ronde pilihan ganda, ditambah peran
-  rahasia per ronde (`Room.notes`, `RoomView.spectators`, `Question.secret`). Bank
-  konten bawaan 15 item per game di `engine/content/` (tombol "Isi dari bank konten"
-  di Buat Manual). Kelima game library sekarang bisa dibuka sebagai room.
-- Engine room 5 mekanik: `quiz`, `survival`, `kubu` (sesuai dokumen) +
-  `sabotage`, `speed` (ditandai belum dikonfirmasi PM).
+- 5 game library dengan aturan yang sama seperti versi solo (Sigmagenk Arena,
+  repo `ai-game-generator`), di `engine/mechanics/`: `kuis` (Kuis Kilat: 10 + bonus
+  cepat s.d. 10 + streak), `tabu` (giliran kubu, penjelas BENER/SKIP, satu pemegang
+  BUZZ di kubu lawan, benar x3 - buzz x2), `frekuensi` (jawaban diketik, dikelompokkan,
+  host bisa gabung, 5/3 poin), `undercover` (warga/undercover/Mr. White, voting,
+  5+2/8/12 poin), `gelombang` (cenayang kasih clue, slider 0-100, kubu lawan curi
+  kiri/kanan, 4/3/2 poin). Engine mendukung input teks, slider, voting, tombol aksi,
+  dan langkah di dalam fase jawab (`Room.send_input`, `Room.act`, `Room.host_act`,
+  `RoomView.panels`, `RoomView.board`). Bank konten = bank solo (32/40/28/25/20 item)
+  di `engine/content/`.
+- Mekanik umum `quiz`, `survival`, `kubu` (sesuai dokumen). `sabotage` dan `speed`
+  (usulan yang belum dikonfirmasi PM) sudah dihapus.
 - State machine `lobby → brief → question → answer → reveal → score → final`
   dengan deadline epoch absolut dan transisi compare-and-set.
 - `RoomStore`: maksimal 20 room aktif, room idle > 2 jam dihapus.

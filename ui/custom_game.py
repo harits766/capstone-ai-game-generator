@@ -2,7 +2,8 @@
 
 Perancang otomatis dari ide bebas adalah bagian GenAI. Selama belum ada,
 host bisa mengisi slot custom secara manual; validasi aturan kunci (4-7 aturan,
-peran host + peserta, mekanik dari 5 mekanik engine) tetap dijalankan app.
+peran host + peserta, game dasar dari mekanik engine, aturan pendek tanpa kode/link)
+tetap dijalankan app. Seperti versi solo, game dasar boleh salah satu dari 5 game library.
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ from core import config
 from core.contracts import GameCard, validate_custom_game
 from core.pending import PartUnavailable
 from ui import components as C
-from ui import state
+from ui import state, theme
 
 
 def _slug(text: str) -> str:
@@ -22,23 +23,18 @@ def _slug(text: str) -> str:
 
 
 def _mechanic_options() -> list[str]:
-    confirmed = [m for m in config.MECHANICS if m not in config.ASSUMED_MECHANICS]
-    return confirmed + list(config.ASSUMED_MECHANICS)
+    """5 game library dulu (seperti versi solo), lalu mekanik umum quiz/survival/kubu."""
+    return list(config.LIBRARY_MECHANICS) + list(config.MECHANICS)
 
 
 def _form(draft: GameCard | None) -> None:
     options = _mechanic_options()
     default = options.index(draft.mechanic) if draft is not None else 0
     mechanic = st.selectbox(
-        "Mekanik engine", options=options, key="custom-mechanic", index=default,
+        "Game dasar", options=options, key="custom-mechanic", index=default,
         format_func=C.mechanic_label,
     )
-    if mechanic in config.ASSUMED_MECHANICS:
-        st.warning(
-            f"Mekanik `{mechanic}` belum dikonfirmasi PM. Aturan kunci mewajibkan mekanik "
-            "dari 5 mekanik engine; dua di antaranya masih usulan App Developer."
-        )
-    title = st.text_input("Judul game", key="custom-title", max_chars=60,
+    title = st.text_input("Judul game", key="custom-title", max_chars=config.CUSTOM_GAME_MAX_TITLE_CHARS,
                           value=draft.title if draft else "")
     description = st.text_input("Deskripsi singkat", key="custom-desc", max_chars=200,
                                 value=draft.description if draft else "")
@@ -72,8 +68,20 @@ def _form(draft: GameCard | None) -> None:
 
 
 def render(services) -> None:
-    st.title("🧩 Game Custom")
-    st.caption("Satu slot game custom, wajib lolos aturan kunci sebelum bisa dipakai.")
+    theme.hero("🧪 Game Custom (slot ke-6)",
+               "Rancang game sendiri (atau minta AI) di atas salah satu mesin game. Wajib lolos aturan kunci, "
+               "lalu masuk slot custom dan bisa dibuka di Buat Manual.")
+    with st.expander("📏 Aturan kunci"):
+        st.markdown(
+            f"- {config.CUSTOM_GAME_MIN_RULES}-{config.CUSTOM_GAME_MAX_RULES} aturan main, maks "
+            f"{config.CUSTOM_GAME_MAX_RULE_CHARS} karakter/aturan, tanpa link atau kode\n"
+            "- Wajib ada peran **host** dan **peserta**\n"
+            "- Game dasar: Kuis Kilat, Tabu Kilat, Satu Frekuensi, Undercover, Gelombang Pikiran "
+            "(atau quiz/survival/kubu)\n"
+            f"- Pemain {config.MIN_PLAYERS}-{config.MAX_PLAYERS}, ronde {config.MIN_ROUNDS}-{config.MAX_ROUNDS}, "
+            f"{config.MIN_SECONDS_PER_ROUND}-{config.MAX_SECONDS_PER_ROUND} dtk/ronde, total maks "
+            f"{config.MAX_SESSION_SECONDS // 60} menit"
+        )
 
     slot = state.get_custom_slot().card
     if slot is not None:

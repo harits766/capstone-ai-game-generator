@@ -10,7 +10,6 @@ class SurvivalMechanic(BaseMechanic):
     name = "survival"
     label = "Survival"
     description = "Salah sekali gugur. Bertahan sampai peserta terakhir."
-    confirmed = True
     hint = "Salah sekali = gugur. Hati-hati."
     rules = (
         "Semua peserta mulai dalam keadaan hidup.",

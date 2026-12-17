@@ -15,7 +15,8 @@ def test_batas_sistem_sesuai_dokumen():
     assert config.QUESTION_CACHE_TTL_SECONDS == 1800
     assert config.ROOM_IDLE_TTL_SECONDS == 7200
     assert config.MAX_ACTIVE_ROOMS == 20
-    assert len(config.MECHANICS) == 5
+    assert config.MECHANICS == ("quiz", "survival", "kubu")
+    assert len(config.LIBRARY_MECHANICS) == 5
 
 
 def test_sesi_terpanjang_masih_di_bawah_60_menit():

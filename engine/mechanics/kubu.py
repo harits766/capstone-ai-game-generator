@@ -10,7 +10,7 @@ class KubuMechanic(BaseMechanic):
     name = "kubu"
     label = "Kubu"
     description = "Dua kubu. Skor kubu tiap ronde = persentase anggota yang menjawab benar."
-    confirmed = True
+    has_teams = True
     hint = "Bermain untuk kubu dan dirimu sendiri."
     rules = (
         "Peserta dibagi rata ke dua kubu saat game dimulai.",

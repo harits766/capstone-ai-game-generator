@@ -14,7 +14,7 @@ from ui import state
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 ROOT = Path(__file__).resolve().parents[1]
 
-PAGES = ["Chat dengan Game Master", "Buat Manual", "Game Custom", "Tren", "Model"]
+PAGES = ["Buat Game", "Buat Manual", "Game Custom", "Tren", "Model"]
 
 
 @pytest.fixture(autouse=True)
@@ -57,7 +57,7 @@ def test_semua_halaman_render_tanpa_exception(page):
 @pytest.mark.parametrize("page,owner,path", [
     ("Tren", "Raja Rafli", "models/"),
     ("Model", "Raja Rafli", "models/"),
-    ("Chat dengan Game Master", "Aisyah", "agent/"),
+    ("Buat Game", "Aisyah", "agent/"),
 ])
 def test_halaman_menyebut_belum_tersedia_pemilik_dan_path(page, owner, path):
     text = _text(_page(page))
@@ -85,7 +85,7 @@ def test_tren_memakai_data_asli_5_game_tanpa_ranking_karangan():
 
 
 def test_chat_tidak_membuka_room_tanpa_agent():
-    at = _page("Chat dengan Game Master")
+    at = _page("Buat Game")
     keys = [getattr(b, "key", None) for b in at.button]
     assert "chat-open-room" not in keys
     assert not at.chat_input
@@ -98,7 +98,7 @@ def test_buat_manual_default_mekanik_terkonfirmasi_dan_tanpa_soal_bawaan():
     at = _page("Buat Manual")
     assert at.selectbox(key="manual-game").value == 0
     games = state.playable_games()
-    assert games[0].mechanic not in config.ASSUMED_MECHANICS
+    assert games[0].mechanic in config.MECHANICS
     assert at.radio(key="manual-source").value == "Tulis sendiri"
     assert at.text_area(key="manual-questions-text").value in ("", None)
     create = next(b for b in at.button if getattr(b, "key", None) == "manual-create")
@@ -114,13 +114,11 @@ def test_buat_manual_sumber_dokumen_menjelaskan_status_genai():
     assert "Aisyah" in text
 
 
-def test_mekanik_asumsi_ditandai_di_pilihan_manual():
+def test_mekanik_yang_belum_dikonfirmasi_pm_sudah_dihapus():
     at = _page("Buat Manual")
-    options = at.selectbox(key="manual-game").options
-    rendered = " ".join(str(o) for o in options)
-    for mechanic in config.ASSUMED_MECHANICS:
-        assert mechanic in rendered
-    assert "belum dikonfirmasi PM" in rendered
+    rendered = " ".join(str(o) for o in at.selectbox(key="manual-game").options)
+    assert "sabotage" not in rendered and "speed" not in rendered
+    assert "belum dikonfirmasi PM" not in _text(at)
 
 
 def test_game_custom_manual_lolos_aturan_kunci_dan_masuk_slot():
@@ -137,9 +135,20 @@ def test_game_custom_manual_lolos_aturan_kunci_dan_masuk_slot():
     save.click().run()
     slot = state.get_custom_slot().card
     assert slot is not None and slot.is_custom
-    assert slot.mechanic == "quiz"
+    assert slot.mechanic == "kuis"  # seperti versi solo: game dasar dari 5 game library
     assert any(g.is_custom for g in state.playable_games())
     state.get_custom_slot().clear()
+
+
+def test_game_custom_menolak_link_dan_kode_di_aturan():
+    at = _page("Game Custom")
+    at.text_input(key="custom-title").set_value("Game Aneh").run()
+    at.text_area(key="custom-rules").set_value(
+        "Host membacakan soal.\nBuka https://contoh.com dulu.\nBenar dapat poin.\nSkor tertinggi menang."
+    ).run()
+    save = next(b for b in at.button if getattr(b, "key", None) == "custom-save")
+    assert save.disabled
+    assert any("kode atau link" in w.value for w in at.warning)
 
 
 def test_game_custom_menolak_aturan_kurang_dari_empat():

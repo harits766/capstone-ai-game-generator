@@ -29,11 +29,11 @@ OUT_OF_RANGE_PENALTY = 0.5
 # milik App Developer). Sejak 17 Des kelima game sudah punya mekanik sendiri, jadi
 # tabel ini hanya dipakai kalau katalog menambah game baru sebelum engine-nya siap.
 NEAREST_MECHANIC = {
-    "kuis_kilat": "speed",
-    "tabu_kilat": "kubu",
-    "satu_frekuensi": "kubu",
-    "undercover": "sabotage",
-    "gelombang_pikiran": "kubu",
+    "kuis_kilat": "kuis",
+    "tabu_kilat": "tabu",
+    "satu_frekuensi": "frekuensi",
+    "undercover": "undercover",
+    "gelombang_pikiran": "gelombang",
 }
 
 # Preferensi jenis acara (tag yang dipakai App/PM: kajian, kelas, sosialisasi, arisan).
