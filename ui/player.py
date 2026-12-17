@@ -101,6 +101,9 @@ def _body(store: RoomStore, code: str, pid: str | None) -> None:
         st.markdown(f"## 🏁 Selesai · peringkat {rank}")
         st.markdown(f"### {me.score} poin")
         C.scoreboard(view.players[:5], title="Pemain teratas")
+        from ui import feedback
+
+        feedback.form(view, "peserta", pid)
     if not me.alive and view.phase not in (Phase.REVEAL, Phase.SCORE, Phase.FINAL):
         st.warning("Kamu sudah gugur. Tetap nonton sampai selesai.")
 

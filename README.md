@@ -43,7 +43,7 @@ Panduan lengkap (login, PR, sinkron, beresin conflict) ada di **[CONTRIBUTING.md
 | App | Main file | Secrets | Isi |
 |---|---|---|---|
 | Host & peserta | `app.py` | `OPENAI_API_KEY` dan/atau `GEMINI_API_KEY`, `APP_BASE_URL` | Chat Game Master, Buat Manual, Game Custom, room di HP |
-| Admin | `admin_app.py` | `ADMIN_PASSWORD` (+ key LLM kalau mau status LLM tampil) | Status sistem, Tren, Ground Truth, Model |
+| Admin | `admin_app.py` | `ADMIN_PASSWORD`, `GITHUB_TOKEN` (+ key LLM kalau mau status LLM tampil) | Feedback & Alert, Status sistem, Tren, Ground Truth, Model |
 
 Contoh lengkap ada di `.streamlit/secrets.toml.example`.
 
@@ -63,3 +63,16 @@ Contoh lengkap ada di `.streamlit/secrets.toml.example`.
   setelah 429, soal tanpa kutipan materi dibuang.
 - Aturan kunci game custom: 4-7 aturan, maks 160 karakter, tanpa link/kode, peran host + peserta, batas durasi.
 - Upload maks 5 MB / 20.000 karakter; room maks 30 peserta, 20 room aktif, sesi maks 60 menit.
+
+## Feedback pengguna → model ML → alert admin
+
+- Saat game selesai, HP peserta dan layar host menampilkan form: gamenya pas buat acara (1-5), seru (1-5),
+  mau main lagi, komentar (maks 300 karakter, link dihapus).
+- Disimpan di `data/runtime/feedback.csv` dan disinkron ke branch `data` (file `feedback.csv`) lewat secret
+  `GITHUB_TOKEN` (`core/feedback.py`), jadi tidak hilang saat app reboot. Isi secret ini di app host dan admin.
+- `models/feedback.py`: skor kepuasan per game dicampur ke skor ranking ML,
+  `skor = (1 - w) x skor_model + w x kepuasan`, `w = 0,2 x n / (n + 20)`.
+- `models/monitoring.py`: ambang batas + alert di halaman admin **Feedback & Alert**. Isinya akurasi
+  rekomendasi < 60%, game Top-3 kurang tepat, seru < 3,5 atau mau main lagi < 50%, saran tambah game
+  library baru, P@3 < 0,5, model kalah baseline naif, ROC-AUC < 0,7, data drift (selisih rata-rata
+  terstandar > 1 std, waspada > 0,5), model drift (MAE 8 minggu terakhir > 1,5x MAE test), dan data basi > 14 hari.

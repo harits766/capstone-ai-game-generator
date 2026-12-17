@@ -22,21 +22,12 @@ h1, h2, h3, .hero h1 { font-family: 'Baloo 2', system-ui, sans-serif; }
 .muted { color: var(--muted); font-size:.9rem; }
 .code { font-family:'Baloo 2', ui-monospace, monospace; font-size:2.6rem; font-weight:800; letter-spacing:.3rem;
         color:var(--brand); line-height:1; }
-.gamechips { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px; }
-.gamechips span { padding:6px 12px; border-radius:12px; color:#fff; font-weight:700; font-size:.9rem; }
-.gamechips span:nth-child(1){background:var(--pink)} .gamechips span:nth-child(2){background:var(--blue)}
-.gamechips span:nth-child(3){background:var(--gold)} .gamechips span:nth-child(4){background:var(--green)}
-.gamechips span:nth-child(5){background:#864CBF} .gamechips span:nth-child(6){background:#333}
 .step { font-weight:800; color:var(--brand); font-size:1.05rem; margin:8px 0 2px; }
 div[data-testid="stLinkButton"] a[kind="primary"], .stButton button[kind="primary"] {
         background: var(--brand); border-color: var(--brand); font-weight:800; border-radius:12px; }
 @media (max-width: 640px) { .block-container { padding-left:14px; padding-right:14px; } .code { font-size:2rem; } }
 </style>
 """
-
-LIBRARY_CHIPS = ("⚡ Kuis Kilat", "🤐 Tabu Kilat", "📻 Satu Frekuensi", "🎭 Undercover", "🌊 Gelombang Pikiran",
-                 "🧪 Slot custom")
-
 
 def inject_css() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
@@ -45,11 +36,6 @@ def inject_css() -> None:
 def hero(title: str, sub: str) -> None:
     st.markdown(f'<div class="hero"><h1>{escape(title)}</h1><p>{escape(sub)}</p></div>',
                 unsafe_allow_html=True)
-
-
-def game_chips() -> None:
-    st.markdown('<div class="gamechips">' + "".join(f"<span>{escape(n)}</span>" for n in LIBRARY_CHIPS)
-                + "</div>", unsafe_allow_html=True)
 
 
 def step(text: str) -> None:
