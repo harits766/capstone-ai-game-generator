@@ -58,6 +58,8 @@ def _body(store: RoomStore, code: str, pid: str | None) -> None:
 
     C.phase_bar(view)
     C.timer(view)
+    if view.paused:
+        st.info("⏸ Game lagi dijeda host. Tunggu sebentar ya.")
     st.divider()
     _my_card(me)
     st.divider()

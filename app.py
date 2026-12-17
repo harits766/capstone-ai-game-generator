@@ -32,6 +32,21 @@ def _sidebar(services) -> None:
         st.caption("1. Ceritakan acaramu ke Game Master (unggah materi kalau ada).\n\n"
                    "2. Game Master memilih game dan menyiapkan soal.\n\n"
                    "3. Buka room, peserta scan QR pakai HP.")
+        rooms = [(c, t) for c, t in state.hosted_rooms() if _room_alive(c)]
+        if rooms:
+            st.markdown("#### Room aktif")
+            for code, token in rooms:
+                if st.button(f"🎛️ Balik ke room {code}", key=f"back-room-{code}", width="stretch"):
+                    state.set_param("room", code)
+                    state.set_param("host", token)
+                    st.rerun()
+
+
+def _room_alive(code: str) -> bool:
+    try:
+        return state.get_store().get(code) is not None
+    except ValidationError:
+        return False
 
 
 def main() -> None:
@@ -39,7 +54,6 @@ def main() -> None:
     store = state.get_store()
     store.tick_all()  # majukan fase yang deadline-nya lewat
     services = state.get_services()
-    _sidebar(services)
 
     code = (state.param("room") or "").strip().upper()
     if code:
@@ -56,12 +70,14 @@ def main() -> None:
         token = state.param("host") or st.session_state.get(f"host-token-{code}")
         if token and room.is_host(token):
             st.session_state[f"host-token-{code}"] = token
+            _sidebar(services)
             host.render(store, code, token)
         else:
             pid = st.session_state.get(f"pid-{code}") or state.param("pid")
             player.render(store, code, pid)
         return
 
+    _sidebar(services)
     choice = st.sidebar.radio("Halaman", list(PAGES), key="nav")
     PAGES[choice].render(services)
 

@@ -134,6 +134,9 @@ def timer(view: RoomView) -> None:
     total = (view.step_seconds or view.seconds_per_round) if view.phase.value == "answer" \
         else max(view.seconds_left, 1)
     fraction = min(1.0, max(0.0, view.seconds_left / max(1, total)))
+    if view.paused:
+        st.progress(fraction, text=f"⏸ Dijeda host · sisa {fmt_clock(view.seconds_left)}")
+        return
     st.progress(fraction, text=f"⏱ {fmt_clock(view.seconds_left)}")
 
 
