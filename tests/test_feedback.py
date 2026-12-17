@@ -175,3 +175,31 @@ def test_data_drift_terdeteksi_bila_data_baru_bergeser():
     drift = monitoring.data_drift(pd.DataFrame(rows))
     assert drift["wiki_log"]["max"] > monitoring.THRESHOLDS["smd_data_drift"]["max"]
     assert drift["gtrends"]["max"] == 0.0
+
+
+def test_add_langsung_kirim_dan_admin_tarik_ulang(tmp_path):
+    gh = _FakeGitHub()
+    host = FeedbackStore({"GITHUB_TOKEN": "t"}, path=tmp_path / "host.csv", http=gh)
+    admin = FeedbackStore({"GITHUB_TOKEN": "t"}, path=tmp_path / "admin.csv", http=gh)
+    assert admin.rows(max_age=30) == []          # admin sudah nyala sebelum ada feedback
+    assert host.add(_fb(komentar="satu")) == "github"
+    assert len(admin.rows(max_age=30)) == 0       # belum 30 dtk: pakai salinan lokal
+    admin.status["last_pull"] -= 31
+    assert len(admin.rows(max_age=30)) == 1       # tarik ulang -> feedback baru terlihat
+    host.add(_fb(komentar="dua"))
+    admin.refresh(0)
+    assert len(admin.rows()) == 2
+
+
+def test_add_tanpa_token_dan_github_gagal(tmp_path, monkeypatch):
+    assert FeedbackStore({}, path=tmp_path / "a.csv").add(_fb()) == "lokal"
+
+    class _Down(_FakeGitHub):
+        def put(self, *a, **k):
+            return _Resp(500)
+
+    store = FeedbackStore({"GITHUB_TOKEN": "t"}, path=tmp_path / "b.csv", http=_Down())
+    store.schedule_sync = lambda: None
+    import core.feedback as cf
+    monkeypatch.setattr(cf.time, "sleep", lambda s: None)
+    assert store.add(_fb()) == "antre" and store.status["last_error"]

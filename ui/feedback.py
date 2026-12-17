@@ -14,8 +14,14 @@ _SCALE = {1: "1 😕", 2: "2", 3: "3 😐", 4: "4", 5: "5 🤩"}
 def form(view: RoomView, role: str, who: str) -> None:
     """Satu feedback per orang per room. role: host / peserta."""
     done_key = f"fb-done-{view.code}-{who}"
-    if st.session_state.get(done_key):
+    done = st.session_state.get(done_key)
+    if done:
         st.success("Makasih feedback-nya! 🙏 Ini bantu sistem milih game yang lebih pas.")
+        if done == "antre":
+            st.warning("Feedback belum terkirim ke server, sistem coba kirim ulang otomatis.")
+        elif done == "lokal" and role == "host":
+            st.warning("Penyimpanan permanen belum aktif (secret GITHUB_TOKEN kosong): feedback "
+                       "hilang saat app reboot dan tidak terlihat di app admin.")
         return
     with st.form(f"fb-{view.code}-{who}", border=True):
         st.markdown("#### 💬 Gimana gamenya?")
@@ -35,11 +41,11 @@ def form(view: RoomView, role: str, who: str) -> None:
                           mechanic=view.mechanic, role=role, tepat=tepat, seru=seru,
                           main_lagi=lagi == "Mau", komentar=komentar, players=len(view.players),
                           rec_rank=state.recommendation_rank(view.game_id), is_custom=view.is_custom)
-            state.get_feedback_store().add(fb)
+            where = state.get_feedback_store().add(fb)
         except Exception:
             st.error("Feedback gagal disimpan. Coba lagi sebentar.")
             return
-        st.session_state[done_key] = True
+        st.session_state[done_key] = where
         st.rerun()
 
 
@@ -62,7 +68,14 @@ def render(services) -> None:
     theme.hero("🚨 Feedback & Alert", "Feedback host & peserta, akurasi rekomendasi, kesehatan model, "
                                       "data/model drift, dan saran tindakan.")
     store = state.get_feedback_store()
-    df = store.frame()
+    if st.button("🔄 Muat ulang feedback", key="fb-reload"):
+        store.refresh(0)
+    df = store.frame(max_age=30)  # feedback ditulis app host: tarik ulang dari GitHub tiap 30 dtk
+    if not store.token:
+        st.error("Secret **GITHUB_TOKEN** belum diisi di app admin ini, jadi feedback dari app host "
+                 "tidak bisa dibaca. Isi token yang sama dengan app host lalu Reboot app.")
+    elif store.status.get("last_error"):
+        st.warning(f"Gagal baca feedback dari GitHub: {store.status['last_error']}")
     result = monitoring.evaluate(df)
     m = result["metrics"]
 
