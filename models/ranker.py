@@ -19,7 +19,7 @@ from typing import Any
 
 from core import config
 from core.contracts import EventProfile, GameCard
-from models import common, scoring
+from models import common, feedback, scoring
 
 log = logging.getLogger(__name__)
 
@@ -52,6 +52,8 @@ class LibraryRanker:
                 f"Artefak model belum ada di {self.dir}. Jalankan `python -m models.train`.")
         self._catalog = {g["game_id"]: g for g in (catalog or common.load_catalog())}
         self._scores = self._read_scores()
+        # Callable -> DataFrame feedback pengguna (core.feedback.FeedbackStore.frame), disambung app.
+        self.feedback_source = None
         self._report = json.loads((self.dir / common.MODEL_REPORT.name)
                                   .read_text(encoding="utf-8"))
 
@@ -71,7 +73,9 @@ class LibraryRanker:
             game = self._catalog.get(row["game_id"])
             if game is None:
                 continue
-            base = float(row["base_score"])
+            model_base = float(row["base_score"])
+            fb = self._feedback_summary().get(row["game_id"])
+            base = feedback.blend(model_base, fb)
             fit = None
             if profile is not None:
                 fit = scoring.profile_fit(game, profile.players, profile.duration_minutes,
@@ -82,6 +86,8 @@ class LibraryRanker:
                 "title": game["name"],
                 "score": score,
                 "base_score": base,
+                "model_score": model_base,
+                "feedback": fb,
                 "trend_score": float(row["trend_score"]),
                 "appeal_score": float(row["appeal_score"]),
                 "trend_delta": float(row["trend_delta"]),
@@ -107,6 +113,16 @@ class LibraryRanker:
         except Exception:
             log.exception("skor daya tarik game custom gagal")
             return 0.0
+
+    def _feedback_summary(self) -> dict[str, dict]:
+        """Ringkasan feedback pengguna (models.feedback). Kosong bila sumber belum disambung."""
+        if self.feedback_source is None:
+            return {}
+        try:
+            return feedback.per_game(self.feedback_source())
+        except Exception:
+            log.exception("feedback tidak bisa dibaca, ranking pakai skor model saja")
+            return {}
 
     @property
     def data_week(self) -> str:

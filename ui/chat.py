@@ -161,7 +161,6 @@ def render(services) -> None:
     theme.hero("🎲 AI Game Generator",
                "Cerita acaranya, kasih materi kalau ada. Game Master milih game yang lagi naik daun, "
                "bikin kontennya, terus buka room buat HP peserta.")
-    theme.game_chips()
 
     if not services.has("agent"):
         st.caption("Status bagian GenAI di halaman ini.")

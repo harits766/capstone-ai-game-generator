@@ -59,3 +59,11 @@ def no_integrations(monkeypatch):
     import sys
 
     monkeypatch.setitem(sys.modules, "integrations", None)
+
+
+@pytest.fixture(autouse=True)
+def _feedback_lokal_sementara(tmp_path, monkeypatch):
+    """Feedback selama test ditulis ke folder sementara, tidak ke data/runtime/."""
+    from core import feedback
+
+    monkeypatch.setattr(feedback, "LOCAL_PATH", tmp_path / "feedback.csv")

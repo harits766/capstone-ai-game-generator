@@ -88,3 +88,15 @@ def test_ground_truth_dari_data_asli():
     assert snap["verdict"] in ("STABIL", "BERUBAH") and len(snap["top3"].split(", ")) == 3
     assert 0 <= snap["overlap"] <= 3 and snap["integrity_ok"]
     assert "GROUND TRUTH" in ground_truth.to_markdown(snap)
+
+
+def test_admin_feedback_dan_alert():
+    at = _page("Feedback & Alert")
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("Alert" in m.value for m in at.markdown)
+    assert at.error or at.warning or at.info or at.success  # alert drift/data basi/belum ada feedback
+
+
+def test_chip_kategori_game_sudah_dihapus():
+    at = _page("Buat Game")
+    assert not any("Slot custom" in m.value or "gamechips" in m.value for m in at.markdown)

@@ -122,3 +122,26 @@ def test_halaman_host_dan_peserta_tanpa_error(game_id):
             assert not _player_page(room.code, pid).exception
         assert not _host_page(room.code, room.host_token).exception
         store.advance(room.code, room.host_token)
+
+
+def test_feedback_di_hp_peserta_dan_host_saat_game_selesai():
+    from engine.room import Phase
+    from ui import state
+
+    store, room = _open_library_room("kuis_kilat")
+    ids = [store.join(room.code, n)[1] for n in ("Ana", "Budi")]
+    store.start(room.code, room.host_token)
+    store.end(room.code, room.host_token)
+    assert store.view(room.code).phase is Phase.FINAL
+    at = _player_page(room.code, ids[0])
+    assert not at.exception, [e.value for e in at.exception]
+    at.text_area(key=f"fb-kom-{room.code}-{ids[0]}").set_value("Seru banget, cek http://x.com")
+    next(b for b in at.button if "Kirim feedback" in b.label).click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("Makasih" in s.value for s in at.success)
+    rows = state.get_feedback_store().rows()
+    mine = [r for r in rows if r["room_code"] == room.code]
+    assert len(mine) == 1 and mine[0]["role"] == "peserta" and mine[0]["game_id"] == "kuis_kilat"
+    assert "[link dihapus]" in mine[0]["komentar"]
+    host = _host_page(room.code, room.host_token)
+    assert not host.exception and any("Kirim feedback" in b.label for b in host.button)

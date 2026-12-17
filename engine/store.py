@@ -59,6 +59,8 @@ class RoomView:
     spectators: tuple[str, ...] = ()
     rules: tuple[str, ...] = ()
     is_finished: bool = False
+    game_id: str = ""
+    is_custom: bool = False
     # Game library versi solo: input teks/slider/voting/tombol per peserta + layar host.
     uses_choices: bool = True
     has_teams: bool = False
@@ -151,6 +153,8 @@ class RoomStore:
             seconds_left=room.seconds_left(now),
             game_title=room.game_title,
             mechanic=room.spec.game.mechanic,
+            game_id=room.spec.game.game_id,
+            is_custom=room.spec.game.is_custom,
             seconds_per_round=room.spec.seconds_per_round,
             max_players=min(room.spec.max_players, config.MAX_PLAYERS),
             players=[PlayerView(p.id, p.name, p.score, p.alive, p.team_name,

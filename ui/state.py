@@ -26,8 +26,31 @@ def _secrets_dict() -> dict[str, str]:
 
 
 @st.cache_resource(show_spinner=False)
+def get_feedback_store():
+    """Feedback peserta & host (lokal + branch `data` GitHub bila GITHUB_TOKEN diisi)."""
+    from core.feedback import FeedbackStore
+
+    return FeedbackStore(_secrets_dict())
+
+
+@st.cache_resource(show_spinner=False)
 def get_services() -> Services:
-    return build_services(_secrets_dict())
+    services = build_services(_secrets_dict())
+    if services.has("ranker") and hasattr(services.ranker, "feedback_source"):
+        # Feedback pengguna ikut menggeser ranking ML (models/feedback.py).
+        services.ranker.feedback_source = get_feedback_store().frame
+    return services
+
+
+def recommendation_rank(game_id: str) -> int:
+    """Peringkat game di ranking ML sekarang (0 bila ranker belum ada / game custom)."""
+    services = get_services()
+    if not services.has("ranker") or not hasattr(services.ranker, "rank"):
+        return 0
+    try:
+        return next((it["rank"] for it in services.ranker.rank() if it["game_id"] == game_id), 0)
+    except Exception:
+        return 0
 
 
 class CustomSlot:

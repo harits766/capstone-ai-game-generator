@@ -151,6 +151,9 @@ def _final(view: RoomView) -> None:
         st.success(f"Kubu terbaik: {winner} ({score:g})")
     C.scoreboard(view.players, title="Papan skor akhir", show_team=view.has_teams)
     st.caption("Bagikan link room untuk sesi baru, atau kembali ke halaman Buat Manual.")
+    from ui import feedback
+
+    feedback.form(view, "host", "host")
 
 
 def render(store: RoomStore, code: str, token: str) -> None:
