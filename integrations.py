@@ -8,6 +8,9 @@ yang tidak dikembalikan tetap berstatus "belum tersedia" di UI.
 - questions : GenAI, soal dari materi; tanpa LLM pakai soal isian dari kalimat materi.
 - designer  : GenAI, desainer game custom; tanpa LLM pakai template mekanik engine.
 - agent     : GenAI, Game Master LangChain; tanpa LLM pakai planner cadangan.
+- trends    : Data Engineer, data_engineering/data/features/trend_panel.csv.
+Kunci `catalog` sengaja tidak diisi: itu slot katalog TAMBAHAN dari PM (opsional);
+5 game library sudah dibaca app langsung dari data_engineering/catalog/.
 """
 from __future__ import annotations
 
@@ -51,4 +54,23 @@ def build_overrides(keys: dict) -> dict:
     except Exception:
         log.exception("bagian GenAI tidak bisa dimuat")
 
+    # --- Data Engineer: data tren asli ---
+    try:
+        from engine import trend_data
+
+        if trend_data.available():
+            overrides["trends"] = DataTrendSource()
+    except Exception:
+        log.exception("data tren tidak bisa dimuat")
+
     return overrides
+
+
+class DataTrendSource:
+    """Adapter `trends`: deret mingguan Wikipedia Pageviews 5 game library."""
+
+    def weekly_series(self) -> dict:
+        from engine import trend_data
+
+        return trend_data.weekly_series("wiki_views")
+

@@ -23,10 +23,9 @@ def _cache_bersih():
 
 
 def _page(label: str) -> AppTest:
-    at = AppTest.from_file(APP, default_timeout=60)
-    at.run()
-    at.sidebar.radio(key="nav").set_value(label).run()
-    return at
+    from tests.apppages import open_page
+
+    return open_page(label)
 
 
 def test_halaman_model_menampilkan_metrik_ml():

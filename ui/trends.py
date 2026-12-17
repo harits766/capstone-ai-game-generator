@@ -18,7 +18,9 @@ from ui import state
 
 
 def _series(services, metric: str):
-    """Adapter `trends` (bila ada) lebih dulu; kalau tidak, file Data Engineer."""
+    """File Data Engineer lebih dulu (mendukung pilihan metrik); kalau tidak ada, adapter `trends`."""
+    if trend_data.available():
+        return trend_data.weekly_series(metric), None
     if services.has("trends"):
         try:
             return services.trends.weekly_series(), None
