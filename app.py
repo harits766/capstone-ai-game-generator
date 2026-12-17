@@ -3,7 +3,9 @@
 Router sederhana lewat st.query_params:
   ?room=CODE&host=TOKEN  -> tampilan host
   ?room=CODE             -> tampilan peserta
-  tanpa room             -> halaman chat / buat manual / game custom / tren / model
+  tanpa room             -> halaman chat / buat manual / game custom
+
+Halaman data & model (Tren, Model) ada di app admin terpisah: admin_app.py.
 """
 from __future__ import annotations
 
@@ -13,35 +15,22 @@ st.set_page_config(page_title="AI Game Generator", page_icon="🎲", layout="cen
                    initial_sidebar_state="auto")
 
 from core.contracts import ValidationError  # noqa: E402
-from ui import chat, custom_game, host, manual, model, player, state, trends  # noqa: E402
+from ui import chat, custom_game, host, manual, player, state  # noqa: E402
 
 PAGES = {
     "Chat dengan Game Master": chat,
     "Buat Manual": manual,
     "Game Custom": custom_game,
-    "Tren": trends,
-    "Model": model,
 }
 
 
 def _sidebar(services) -> None:
+    """Sidebar host: cara pakai singkat. Status sistem ada di app admin."""
     with st.sidebar:
         st.markdown("## 🎲 AI Game Generator")
-        stats = state.get_store().stats()
-        st.caption("Engine room, QR, dan timer: siap (bagian App Developer).")
-        st.caption(f"Room aktif: {stats['active']}/{stats['max_rooms']} · "
-                   f"total dibuat: {stats['created_total']}")
-        parts = services.missing_list()
-        if parts:
-            st.caption(f"Bagian tim lain belum tersambung: {len(parts)}.")
-            with st.expander("Apa yang belum ada"):
-                for part in parts:
-                    st.markdown(
-                        f"- **{part.title}** — {part.paths_text} · {part.owner}"
-                    )
-                st.caption("Daftar lengkap beserta format data: MISSING.md.")
-        else:
-            st.caption("Semua adapter tim lain sudah tersambung.")
+        st.caption("1. Ceritakan acaramu ke Game Master (unggah materi kalau ada).\n\n"
+                   "2. Game Master memilih game dan menyiapkan soal.\n\n"
+                   "3. Buka room, peserta scan QR pakai HP.")
 
 
 def main() -> None:

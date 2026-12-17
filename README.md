@@ -38,6 +38,15 @@ git checkout genai-engineer     # ganti sesuai peran lu
 
 Panduan lengkap (login, PR, sinkron, beresin conflict) ada di **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
+## ☁️ Deploy (Streamlit Community Cloud)
+
+| App | Main file | Secrets | Isi |
+|---|---|---|---|
+| Host & peserta | `app.py` | `OPENAI_API_KEY` dan/atau `GEMINI_API_KEY`, `APP_BASE_URL` | Chat Game Master, Buat Manual, Game Custom, room di HP |
+| Admin | `admin_app.py` | `ADMIN_PASSWORD` (+ key LLM kalau mau status LLM tampil) | Status sistem, Tren, Model |
+
+Contoh lengkap ada di `.streamlit/secrets.toml.example`.
+
 ## 🔒 Aturan penting
 
 - **Jangan push langsung ke `main`.** Selalu lewat PR.

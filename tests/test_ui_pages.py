@@ -32,11 +32,10 @@ def _tanpa_integrations(monkeypatch):
 
 
 def _page(label: str) -> AppTest:
-    at = AppTest.from_file(APP, default_timeout=60)
-    at.run()
-    if label:
-        at.sidebar.radio(key="nav").set_value(label).run()
-    return at
+    """Halaman host di app.py; Tren/Model/Status di admin_app.py (login otomatis)."""
+    from tests.apppages import open_page
+
+    return open_page(label)
 
 
 def _text(at: AppTest) -> str:
@@ -153,13 +152,46 @@ def test_game_custom_menolak_aturan_kurang_dari_empat():
     assert state.get_custom_slot().card is None
 
 
-def test_sidebar_menyebut_jumlah_bagian_yang_belum_tersambung():
+def test_sidebar_host_tanpa_daftar_bagian_yang_belum_ada():
     at = _page("")
     sidebar_text = "\n".join(
         [str(el.value) for el in at.sidebar.caption] + [str(el.value) for el in at.sidebar.markdown]
     )
-    assert "Engine room" in sidebar_text
-    assert str(len(pending.ADAPTER_KEYS)) in sidebar_text
+    assert "belum tersambung" not in sidebar_text
+    assert not at.sidebar.expander
+    nav = at.sidebar.radio(key="nav").options
+    assert "Tren" not in nav and "Model" not in nav
+
+
+def test_status_admin_mencantumkan_semua_bagian():
+    at = _page("Status")
+    assert not at.exception, [e.value for e in at.exception]
+    assert len(at.dataframe[0].value) == len(pending.ADAPTER_KEYS)
+
+
+def test_admin_terkunci_tanpa_password():
+    from streamlit.testing.v1 import AppTest
+
+    from tests.apppages import ADMIN_APP
+
+    at = AppTest.from_file(ADMIN_APP, default_timeout=60)
+    at.run()
+    assert any("ADMIN_PASSWORD" in e.value for e in at.error)
+    assert not at.sidebar.radio
+
+
+def test_admin_password_salah_ditolak():
+    from streamlit.testing.v1 import AppTest
+
+    from tests.apppages import ADMIN_APP
+
+    at = AppTest.from_file(ADMIN_APP, default_timeout=60)
+    at.secrets["ADMIN_PASSWORD"] = "benar"
+    at.run()
+    at.text_input(key="admin-password").set_value("salah")
+    at.button[0].click().run()
+    assert any("salah" in e.value.lower() for e in at.error)
+    assert not at.sidebar.radio
 
 
 def test_core_dan_engine_bebas_streamlit():
