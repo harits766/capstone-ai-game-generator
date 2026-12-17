@@ -111,14 +111,16 @@ class FeedbackStore:
         self._lock = threading.Lock()
         self._dirty = threading.Event()
         self._worker: threading.Thread | None = None
-        self.status = {"last_sync": None, "last_error": None, "pulled": False}
+        self.status = {"last_sync": None, "last_error": None, "pulled": False, "last_pull": 0.0}
 
     # ------------------------------------------------------------- publik
     @property
     def backend(self) -> str:
         return f"GitHub {self.repo}@{self.branch}" if self.token else "lokal (hilang saat restart)"
 
-    def add(self, fb: Feedback) -> None:
+    def add(self, fb: Feedback) -> str:
+        """Simpan feedback. Hasil: "github" (tersimpan permanen), "antre" (GitHub gagal, dicoba
+        ulang di latar), atau "lokal" (tanpa GITHUB_TOKEN, hilang saat app reboot)."""
         self.pull_once()
         with self._lock:
             self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -128,20 +130,29 @@ class FeedbackStore:
                 if new:
                     w.writeheader()
                 w.writerow(fb.row())
-        self.schedule_sync()
+        if not self.token:
+            return "lokal"
+        if self.push():
+            return "github"
+        self.schedule_sync()  # coba lagi di latar
+        return "antre"
 
-    def rows(self) -> list[dict[str, str]]:
+    def rows(self, max_age: float | None = None) -> list[dict[str, str]]:
+        """max_age: tarik ulang dari GitHub bila tarikan terakhir lebih tua dari ini (detik).
+        App admin memakai ini karena feedback ditulis oleh app host (proses lain)."""
         self.pull_once()
+        if max_age is not None:
+            self.refresh(max_age)
         with self._lock:
             if not self.path.exists():
                 return []
             with self.path.open(encoding="utf-8", newline="") as fh:
                 return list(csv.DictReader(fh))
 
-    def frame(self):
+    def frame(self, max_age: float | None = None):
         import pandas as pd
 
-        rows = self.rows()
+        rows = self.rows(max_age)
         df = pd.DataFrame(rows, columns=list(FIELDS))
         for col in ("tepat", "seru", "main_lagi", "players", "rec_rank", "is_custom"):
             df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0).astype(int)
@@ -179,8 +190,16 @@ class FeedbackStore:
         if self.status["pulled"]:
             return
         self.status["pulled"] = True
+        self._pull()
+
+    def refresh(self, max_age: float = 0.0) -> None:
+        if time.time() - self.status["last_pull"] >= max_age:
+            self._pull()
+
+    def _pull(self) -> None:
         if not self.token:
             return
+        self.status["last_pull"] = time.time()
         try:
             text, _ = self._get_remote()
             if text:
