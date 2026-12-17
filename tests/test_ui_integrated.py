@@ -113,3 +113,21 @@ def test_chat_prompt_tampil_dan_proses_agent_terlihat():
     assert proses, "langkah proses agent harus bisa dibuka di bawah jawaban"
     text = "\n".join(m.value for m in proses[0].markdown)
     assert "guardrail" in text and "planner cadangan" in text and "Siapkan room" in text
+
+
+def test_game_custom_rancang_mengisi_form_dan_tampil():
+    """Bug live: hasil 'Rancang game' tidak pernah muncul karena widget ber-key mengabaikan value=."""
+    at = _page("Game Custom")
+    at.text_input(key="custom-title").set_value("judul lama").run()  # form sudah pernah diisi
+    at.text_area(key="custom-idea").set_value("Kuis bank sampah dengan satu penyusup").run()
+    at.button(key="custom-design").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    title = at.text_input(key="custom-title").value
+    assert title and title != "judul lama"
+    assert len(at.text_area(key="custom-rules").value.splitlines()) >= 4
+    assert any("Hasil rancangan" in m.value for m in at.markdown)
+    assert not at.warning, [w.value for w in at.warning]  # langsung lolos aturan kunci
+    save = at.button(key="custom-save")
+    assert not save.disabled
+    save.click().run()
+    assert any("Slot custom sekarang" in m.value for m in at.markdown)
