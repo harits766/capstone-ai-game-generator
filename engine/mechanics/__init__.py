@@ -1,15 +1,20 @@
-"""Registry 5 mekanik engine."""
+"""Registry mekanik engine: 5 mekanik umum + 4 mekanik game library."""
 from __future__ import annotations
 
 from engine.mechanics.base import BaseMechanic
+from engine.mechanics.frekuensi import FrekuensiMechanic
+from engine.mechanics.gelombang import GelombangMechanic
 from engine.mechanics.kubu import KubuMechanic
 from engine.mechanics.quiz import QuizMechanic
 from engine.mechanics.sabotage import SabotageMechanic
 from engine.mechanics.speed import SpeedMechanic
 from engine.mechanics.survival import SurvivalMechanic
+from engine.mechanics.tabu import TabuMechanic
+from engine.mechanics.undercover import UndercoverMechanic
 
 _REGISTRY: dict[str, type[BaseMechanic]] = {
-    m.name: m for m in (QuizMechanic, SurvivalMechanic, KubuMechanic, SabotageMechanic, SpeedMechanic)
+    m.name: m for m in (QuizMechanic, SurvivalMechanic, KubuMechanic, SabotageMechanic, SpeedMechanic,
+                        TabuMechanic, FrekuensiMechanic, UndercoverMechanic, GelombangMechanic)
 }
 
 
@@ -25,4 +30,5 @@ def mechanic_names() -> tuple[str, ...]:
 
 
 __all__ = ["BaseMechanic", "build_mechanic", "mechanic_names", "QuizMechanic", "SurvivalMechanic",
-           "KubuMechanic", "SabotageMechanic", "SpeedMechanic"]
+           "KubuMechanic", "SabotageMechanic", "SpeedMechanic", "TabuMechanic", "FrekuensiMechanic",
+           "UndercoverMechanic", "GelombangMechanic"]

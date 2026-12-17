@@ -25,10 +25,9 @@ W_TREND, W_APPEAL = 0.65, 0.35
 W_BASE, W_FIT = 0.6, 0.4
 OUT_OF_RANGE_PENALTY = 0.5
 
-# Mekanik engine terdekat untuk game yang belum punya mekanik sendiri di engine
-# (engine.library.PLAYABLE_MECHANIC milik App Developer hanya memetakan kuis_kilat).
-# Dipakai untuk tampilan dan untuk room pengganti; game tetap ditandai belum bisa
-# dimainkan dengan aturan aslinya.
+# Cadangan bila engine belum memetakan game ke mekanik (engine.library.PLAYABLE_MECHANIC
+# milik App Developer). Sejak 17 Des kelima game sudah punya mekanik sendiri, jadi
+# tabel ini hanya dipakai kalau katalog menambah game baru sebelum engine-nya siap.
 NEAREST_MECHANIC = {
     "kuis_kilat": "speed",
     "tabu_kilat": "kubu",

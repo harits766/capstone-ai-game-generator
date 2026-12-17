@@ -1,6 +1,6 @@
-"""Kontrak data bersama antara App, GenAI, dan ML.
+﻿"""Kontrak data bersama antara App, GenAI, dan ML.
 
-Bagian GenAI (agent, chain soal, desainer game) dan ML (ranking Top-10)
+Bagian GenAI (agent, chain soal, desainer game) dan ML (ranking library)
 mengembalikan objek dari modul ini. Tidak boleh import streamlit.
 """
 from __future__ import annotations
@@ -24,6 +24,9 @@ class Question:
     answer_index: int
     explanation: str = ""
     source: str = ""  # potongan dokumen asal soal, untuk audit "tidak mengarang"
+    # Info rahasia untuk peran khusus ronde ini (mis. kata terlarang Tabu Kilat,
+    # kata warga Undercover). Hanya ditampilkan ke peserta yang diberi peran.
+    secret: str = ""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "options", tuple(self.options))
@@ -53,12 +56,13 @@ class Question:
             answer_index=int(d["answer_index"]),
             explanation=d.get("explanation", ""),
             source=d.get("source", ""),
+            secret=d.get("secret", ""),
         )
 
 
 @dataclass(frozen=True)
 class GameCard:
-    """Satu game di library Top-10 atau slot game custom."""
+    """Satu game di library 5 game atau slot game custom."""
 
     game_id: str
     title: str
@@ -75,9 +79,9 @@ class GameCard:
         object.__setattr__(self, "rules", tuple(self.rules))
         object.__setattr__(self, "roles", tuple(self.roles))
         object.__setattr__(self, "tags", tuple(self.tags))
-        if self.mechanic not in config.MECHANICS:
+        if self.mechanic not in config.ALL_MECHANICS:
             raise ValidationError(
-                f"Mekanik '{self.mechanic}' bukan salah satu dari {config.MECHANICS}."
+                f"Mekanik '{self.mechanic}' bukan salah satu dari {config.ALL_MECHANICS}."
             )
 
 
@@ -139,7 +143,7 @@ class RoomSpec:
             raise ValidationError(
                 f"Perkiraan durasi {total // 60} menit melebihi batas 60 menit."
             )
-        if self.game.mechanic not in c.MECHANICS:
+        if self.game.mechanic not in c.ALL_MECHANICS:
             raise ValidationError("Mekanik tidak dikenal.")
 
 

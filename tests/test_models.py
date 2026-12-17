@@ -29,7 +29,8 @@ def test_top_games_lima_game_skor_valid(ranker):
     scores = [g.score for g in games]
     assert scores == sorted(scores, reverse=True)
     assert all(0.0 <= s <= 1.0 for s in scores)
-    assert all(g.mechanic in config.MECHANICS for g in games)
+    assert all(g.mechanic in config.ALL_MECHANICS for g in games)
+    assert all("bisa-dimainkan" in g.tags for g in games)
 
 
 def test_top_games_n_dihormati(ranker):

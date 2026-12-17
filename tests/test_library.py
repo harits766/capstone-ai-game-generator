@@ -12,13 +12,17 @@ def test_katalog_punya_5_game_asli():
         "kuis_kilat", "tabu_kilat", "satu_frekuensi", "undercover", "gelombang_pikiran"]
 
 
-def test_hanya_kuis_kilat_yang_playable_dan_memakai_timer_katalog():
+def test_semua_game_library_playable_dan_memakai_timer_katalog():
     games = {g.game_id: g for g in library.load_library()}
-    assert games["kuis_kilat"].playable
+    assert all(g.playable for g in games.values())
     assert games["kuis_kilat"].default_seconds == 15
-    assert not games["undercover"].playable
     card = games["kuis_kilat"].to_card()
     assert card.mechanic in config.MECHANICS
+    assert not games["kuis_kilat"].uses_content_bank
+    for gid in ("tabu_kilat", "satu_frekuensi", "undercover", "gelombang_pikiran"):
+        card = games[gid].to_card()
+        assert card.mechanic in config.LIBRARY_MECHANICS
+        assert games[gid].uses_content_bank
 
 
 def test_batas_katalog_dijepit_ke_aturan_kunci():

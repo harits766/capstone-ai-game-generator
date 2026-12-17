@@ -54,6 +54,10 @@ class RoomView:
     team_totals: list[tuple[str, float]] = field(default_factory=list)
     last_result: RoundResult | None = None
     saboteur_id: str | None = None
+    # Peran rahasia ronde ini: pesan per peserta dan peserta yang tidak menjawab
+    # (pemandu Tabu Kilat/Gelombang Pikiran, penyusup Undercover).
+    notes: dict[str, str] = field(default_factory=dict)
+    spectators: tuple[str, ...] = ()
     rules: tuple[str, ...] = ()
     is_finished: bool = False
 
@@ -153,6 +157,9 @@ class RoomStore:
             team_totals=room.team_leaderboard(),
             last_result=room.results[-1] if room.results else None,
             saboteur_id=room.saboteur_id,
+            notes=dict(room.notes) if q is not None else {},
+            spectators=tuple(p.id for p in room.alive_players()
+                             if q is not None and not room.mechanic.can_submit(room, p)),
             rules=tuple(room.spec.game.rules),
             is_finished=room.phase is Phase.FINAL,
         )
