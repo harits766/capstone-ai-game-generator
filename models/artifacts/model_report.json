@@ -22,10 +22,10 @@
       {
         "model": "Ridge Regression",
         "sinyal": "Wikipedia (log views)",
-        "MAE": 0.1421,
+        "MAE": 0.1423,
         "akurasi_arah": 0.543,
         "precision_at_3": 0.595,
-        "roc_auc_arah": 0.674,
+        "roc_auc_arah": 0.673,
         "dipakai": false
       },
       {
@@ -34,7 +34,7 @@
         "MAE": 0.1409,
         "akurasi_arah": 0.571,
         "precision_at_3": 0.667,
-        "roc_auc_arah": 0.676,
+        "roc_auc_arah": 0.677,
         "dipakai": false
       },
       {
@@ -43,88 +43,88 @@
         "MAE": 0.1358,
         "akurasi_arah": 0.564,
         "precision_at_3": 0.595,
-        "roc_auc_arah": 0.681,
+        "roc_auc_arah": 0.672,
         "dipakai": true
       },
       {
         "model": "Gradient Boosting (HistGB)",
         "sinyal": "Wikipedia (log views)",
-        "MAE": 0.1339,
-        "akurasi_arah": 0.571,
-        "precision_at_3": 0.643,
-        "roc_auc_arah": 0.687,
+        "MAE": 0.1349,
+        "akurasi_arah": 0.6,
+        "precision_at_3": 0.619,
+        "roc_auc_arah": 0.709,
         "dipakai": false
       },
       {
         "model": "MLP (Neural Net)",
         "sinyal": "Wikipedia (log views)",
-        "MAE": 0.1455,
-        "akurasi_arah": 0.571,
-        "precision_at_3": 0.595,
-        "roc_auc_arah": 0.635,
+        "MAE": 0.1467,
+        "akurasi_arah": 0.6,
+        "precision_at_3": 0.619,
+        "roc_auc_arah": 0.669,
         "dipakai": false
       },
       {
         "model": "Baseline naif (= minggu ini)",
         "sinyal": "Google Trends ID",
-        "MAE": 1.8719,
-        "akurasi_arah": 0.821,
-        "precision_at_3": 0.095,
+        "MAE": 1.8053,
+        "akurasi_arah": 0.814,
+        "precision_at_3": 0.071,
         "roc_auc_arah": 0.5,
         "dipakai": true
       },
       {
         "model": "Baseline rata-rata 4 minggu",
         "sinyal": "Google Trends ID",
-        "MAE": 3.025,
-        "akurasi_arah": 0.707,
+        "MAE": 3.0188,
+        "akurasi_arah": 0.75,
         "precision_at_3": 0.333,
-        "roc_auc_arah": 0.69,
+        "roc_auc_arah": 0.695,
         "dipakai": false
       },
       {
         "model": "Ridge Regression",
         "sinyal": "Google Trends ID",
-        "MAE": 2.5015,
-        "akurasi_arah": 0.421,
+        "MAE": 2.4338,
+        "akurasi_arah": 0.436,
         "precision_at_3": 0.214,
-        "roc_auc_arah": 0.479,
+        "roc_auc_arah": 0.489,
         "dipakai": false
       },
       {
         "model": "Huber Regression",
         "sinyal": "Google Trends ID",
-        "MAE": 1.9135,
-        "akurasi_arah": 0.464,
+        "MAE": 1.8563,
+        "akurasi_arah": 0.443,
         "precision_at_3": 0.071,
-        "roc_auc_arah": 0.283,
+        "roc_auc_arah": 0.284,
         "dipakai": false
       },
       {
         "model": "Random Forest",
         "sinyal": "Google Trends ID",
-        "MAE": 2.0955,
-        "akurasi_arah": 0.364,
+        "MAE": 2.1021,
+        "akurasi_arah": 0.464,
         "precision_at_3": 0.31,
-        "roc_auc_arah": 0.672,
+        "roc_auc_arah": 0.673,
         "dipakai": false
       },
       {
         "model": "Gradient Boosting (HistGB)",
         "sinyal": "Google Trends ID",
-        "MAE": 2.2062,
-        "akurasi_arah": 0.521,
+        "MAE": 2.2611,
+        "akurasi_arah": 0.457,
         "precision_at_3": 0.286,
-        "roc_auc_arah": 0.625,
+        "roc_auc_arah": 0.624,
         "dipakai": false
       },
       {
         "model": "MLP (Neural Net)",
         "sinyal": "Google Trends ID",
-        "MAE": 2.5044,
+        "MAE": 2.5756,
         "akurasi_arah": 0.4,
-        "precision_at_3": 0.095,
-        "roc_auc_arah": 0.322,
+        "precision_at_3": 0.071,
+        "roc_auc_arah": 0.293,
         "dipakai": false
       }
     ],
@@ -191,94 +191,94 @@
         "valid_MAE": 0.0961,
         "valid_akurasi_arah": 0.553,
         "valid_roc_auc_arah": 0.576,
-        "valid_precision_at_3": 0.588
+        "valid_precision_at_3": 0.569
       },
       {
         "model": "Huber Regression",
         "sinyal": "Wikipedia (log views)",
         "valid_MAE": 0.0921,
-        "valid_akurasi_arah": 0.524,
-        "valid_roc_auc_arah": 0.589,
+        "valid_akurasi_arah": 0.535,
+        "valid_roc_auc_arah": 0.585,
         "valid_precision_at_3": 0.569
       },
       {
         "model": "Random Forest",
         "sinyal": "Wikipedia (log views)",
-        "valid_MAE": 0.0916,
-        "valid_akurasi_arah": 0.524,
-        "valid_roc_auc_arah": 0.578,
+        "valid_MAE": 0.091,
+        "valid_akurasi_arah": 0.541,
+        "valid_roc_auc_arah": 0.579,
         "valid_precision_at_3": 0.627
       },
       {
         "model": "Gradient Boosting (HistGB)",
         "sinyal": "Wikipedia (log views)",
-        "valid_MAE": 0.0979,
-        "valid_akurasi_arah": 0.559,
-        "valid_roc_auc_arah": 0.58,
-        "valid_precision_at_3": 0.569
+        "valid_MAE": 0.0976,
+        "valid_akurasi_arah": 0.541,
+        "valid_roc_auc_arah": 0.595,
+        "valid_precision_at_3": 0.549
       },
       {
         "model": "MLP (Neural Net)",
         "sinyal": "Wikipedia (log views)",
-        "valid_MAE": 0.1098,
-        "valid_akurasi_arah": 0.524,
-        "valid_roc_auc_arah": 0.572,
+        "valid_MAE": 0.1082,
+        "valid_akurasi_arah": 0.535,
+        "valid_roc_auc_arah": 0.597,
         "valid_precision_at_3": 0.569
       },
       {
         "model": "Baseline naif (= minggu ini)",
         "sinyal": "Google Trends ID",
-        "valid_MAE": 2.1801,
-        "valid_akurasi_arah": 0.8,
+        "valid_MAE": 2.2906,
+        "valid_akurasi_arah": 0.771,
         "valid_roc_auc_arah": 0.5,
         "valid_precision_at_3": 0.137
       },
       {
         "model": "Baseline rata-rata 4 minggu",
         "sinyal": "Google Trends ID",
-        "valid_MAE": 4.6851,
-        "valid_akurasi_arah": 0.724,
-        "valid_roc_auc_arah": 0.542,
-        "valid_precision_at_3": 0.333
+        "valid_MAE": 4.7162,
+        "valid_akurasi_arah": 0.747,
+        "valid_roc_auc_arah": 0.627,
+        "valid_precision_at_3": 0.412
       },
       {
         "model": "Ridge Regression",
         "sinyal": "Google Trends ID",
-        "valid_MAE": 3.0105,
-        "valid_akurasi_arah": 0.453,
-        "valid_roc_auc_arah": 0.353,
+        "valid_MAE": 3.101,
+        "valid_akurasi_arah": 0.459,
+        "valid_roc_auc_arah": 0.382,
         "valid_precision_at_3": 0.157
       },
       {
         "model": "Huber Regression",
         "sinyal": "Google Trends ID",
-        "valid_MAE": 2.3372,
-        "valid_akurasi_arah": 0.376,
-        "valid_roc_auc_arah": 0.206,
-        "valid_precision_at_3": 0.039
+        "valid_MAE": 2.4835,
+        "valid_akurasi_arah": 0.4,
+        "valid_roc_auc_arah": 0.23,
+        "valid_precision_at_3": 0.059
       },
       {
         "model": "Random Forest",
         "sinyal": "Google Trends ID",
-        "valid_MAE": 2.4364,
-        "valid_akurasi_arah": 0.388,
-        "valid_roc_auc_arah": 0.603,
-        "valid_precision_at_3": 0.373
+        "valid_MAE": 2.5411,
+        "valid_akurasi_arah": 0.453,
+        "valid_roc_auc_arah": 0.67,
+        "valid_precision_at_3": 0.49
       },
       {
         "model": "Gradient Boosting (HistGB)",
         "sinyal": "Google Trends ID",
-        "valid_MAE": 2.6177,
-        "valid_akurasi_arah": 0.506,
-        "valid_roc_auc_arah": 0.589,
-        "valid_precision_at_3": 0.373
+        "valid_MAE": 2.772,
+        "valid_akurasi_arah": 0.547,
+        "valid_roc_auc_arah": 0.58,
+        "valid_precision_at_3": 0.392
       },
       {
         "model": "MLP (Neural Net)",
         "sinyal": "Google Trends ID",
-        "valid_MAE": 2.2645,
-        "valid_akurasi_arah": 0.365,
-        "valid_roc_auc_arah": 0.473,
+        "valid_MAE": 2.3733,
+        "valid_akurasi_arah": 0.341,
+        "valid_roc_auc_arah": 0.428,
         "valid_precision_at_3": 0.255
       }
     ],
