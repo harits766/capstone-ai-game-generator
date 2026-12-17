@@ -57,9 +57,10 @@ def build_report(signals: dict[str, trend.SignalResult], ap: appeal.AppealResult
                            str(panel["week_start"].max().date())],
             "n_series": int(panel["game_id"].nunique()),
             "split_rule": common.feature_spec()["trend_panel.csv"]["split_rule"],
-            "trend_selection": ("MAE valid terkecil di antara model dengan akurasi arah valid "
-                                f">= {trend.TARGET_DIRECTION:.0%}; kalau tidak ada yang lolos dan "
-                                "semuanya kalah dari baseline naif, pakai baseline naif"),
+            "trend_selection": ("model wajib mengalahkan baseline naif di MAE valid; dari yang lolos, "
+                                "MAE valid terkecil di antara akurasi arah valid "
+                                f">= {trend.TARGET_DIRECTION:.0%}; tidak ada yang mengalahkan naif "
+                                "-> pakai baseline naif"),
             "trend_chosen": {s: r.best for s, r in signals.items()},
             "trend_test_mae_gain_vs_naive": round(1 - chosen["MAE"] / naive["MAE"], 3)
             if naive["MAE"] else 0.0,

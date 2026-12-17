@@ -26,7 +26,7 @@
         "akurasi_arah": 0.543,
         "precision_at_3": 0.595,
         "roc_auc_arah": 0.674,
-        "dipakai": true
+        "dipakai": false
       },
       {
         "model": "Huber Regression",
@@ -44,7 +44,7 @@
         "akurasi_arah": 0.564,
         "precision_at_3": 0.595,
         "roc_auc_arah": 0.681,
-        "dipakai": false
+        "dipakai": true
       },
       {
         "model": "Gradient Boosting (HistGB)",
@@ -146,12 +146,12 @@
     ],
     "n_series": 10,
     "split_rule": "train < 2026-05-04 <= valid < 2026-08-31 <= test (week_start). Test nambah tiap refresh mingguan.",
-    "trend_selection": "MAE valid terkecil di antara model dengan akurasi arah valid >= 55%; kalau tidak ada yang lolos dan semuanya kalah dari baseline naif, pakai baseline naif",
+    "trend_selection": "model wajib mengalahkan baseline naif di MAE valid; dari yang lolos, MAE valid terkecil di antara akurasi arah valid >= 50%; tidak ada yang mengalahkan naif -> pakai baseline naif",
     "trend_chosen": {
-      "wiki_log": "Ridge Regression",
+      "wiki_log": "Random Forest",
       "gtrends": "Baseline naif (= minggu ini)"
     },
-    "trend_test_mae_gain_vs_naive": 0.015,
+    "trend_test_mae_gain_vs_naive": 0.059,
     "trend_n_rows": {
       "wiki_log": {
         "train": 700,

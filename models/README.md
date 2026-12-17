@@ -31,8 +31,10 @@ jalan: cuma membaca `models/artifacts/`.
 - **Split waktu dari Data Engineer:** train < 4 Mei 2026 ≤ valid < 31 Agu 2026 ≤ test.
 - **Pembanding:** baseline naif (minggu depan = minggu ini), baseline rata-rata
   4 minggu, Ridge, Huber, Random Forest, HistGradientBoosting, MLP.
-- **Aturan pilih (di valid):** MAE terkecil di antara model dengan akurasi arah ≥ 55%.
-  Kalau tidak ada yang lolos dan semua kalah dari baseline naif, pakai baseline naif.
+- **Aturan pilih (di valid saja, test tidak dipakai untuk memilih):** model wajib mengalahkan
+  baseline naif di MAE valid; dari yang lolos, MAE valid terkecil di antara model dengan
+  akurasi arah ≥ 50% (lebih baik dari lempar koin). Kalau tidak ada model yang mengalahkan
+  naif, pakai baseline naif.
 - **Metrik test:** MAE, akurasi arah (naik/turun), ROC-AUC arah, **Precision@3**
   (dari 3 seri yang diprediksi paling naik tiap minggu, berapa yang benar naik).
   Precision@10 di Project Plan tidak bermakna untuk library 5 game.
