@@ -66,28 +66,100 @@ def _quick_form(services, document_text: str, profile: EventProfile) -> None:
         _ask(services, msg, document_text, profile)
 
 
-def _ask(services, message: str, document_text: str, profile: EventProfile) -> None:
-    history: list[dict[str, str]] = st.session_state.setdefault(_HISTORY, [])
-    history.append({"role": "user", "content": message})
+STEP_LABELS = {
+    "guardrail": "🛡️ Cek guardrail: topiknya soal game & aman?",
+    "llm": "🤖 Game Master (LLM) mikir dan milih tool",
+    "planner": "🧭 Pakai planner cadangan (tanpa LLM)",
+    "fallback": "⚠️ LLM lagi gagal, pindah ke planner cadangan",
+    "atur_profil_acara": "📝 Catat profil acara (orang, durasi, jenis)",
+    "rekomendasi_game": "📊 Ranking game dari model ML + feedback",
+    "cek_tren": "📈 Cek tren game minggu ini",
+    "baca_dokumen": "📄 Baca materi yang diunggah",
+    "buat_soal": "✍️ Bikin soal / konten game",
+    "rancang_game_custom": "🧩 Rancang game custom",
+    "siapkan_room": "🚪 Siapkan room",
+}
+
+
+def step_label(name: str) -> str:
+    return STEP_LABELS.get(name, f"🔧 {name}")
+
+
+def _status_listener(status, steps: list[str]):
+    """Callback on_step agent: tulis langkah ke kotak status, juga dari thread tool LangChain."""
+    import threading
+
     try:
+        from streamlit.runtime.scriptrunner import add_script_run_ctx, get_script_run_ctx
+        ctx = get_script_run_ctx()
+    except Exception:  # streamlit versi lain
+        add_script_run_ctx, ctx = None, None
+
+    def on_step(name: str) -> None:
+        label = step_label(name)
+        steps.append(label)
+        if ctx is not None and add_script_run_ctx is not None:
+            add_script_run_ctx(threading.current_thread(), ctx)
+        status.write(label)
+        status.update(label=f"{label}...")
+
+    return on_step
+
+
+def _call_agent(agent, message, history, document_text, profile, on_step):
+    """Panggil agent dengan argumen tambahan yang didukung (adapter lama tanpa ai_log/on_step)."""
+    import inspect
+
+    kwargs = {}
+    try:
+        params = inspect.signature(agent.reply).parameters
+    except (TypeError, ValueError):
+        params = {}
+    if "ai_log" in params:
+        kwargs["ai_log"] = st.session_state.setdefault("ai-log", [])
+    if "on_step" in params:
+        kwargs["on_step"] = on_step
+    return agent.reply(message, history, document_text, profile, **kwargs)
+
+
+def _ask(services, message: str, document_text: str, profile: EventProfile) -> None:
+    """Prompt langsung tampil, lalu status proses agent, lalu jawaban."""
+    history: list[dict] = st.session_state.setdefault(_HISTORY, [])
+    history.append({"role": "user", "content": message})
+    with st.chat_message("user"):
+        st.markdown(message)
+    steps: list[str] = []
+    with st.chat_message("assistant"):
+        status = st.status("Game Master lagi mikir...", expanded=True)
         try:
-            reply = services.agent.reply(message, history, document_text, profile,
-                                         ai_log=st.session_state.setdefault("ai-log", []))
-        except TypeError:  # adapter lama tanpa kuota per sesi
-            reply = services.agent.reply(message, history, document_text, profile)
-    except PartUnavailable as exc:
-        C.missing_part_card(exc.missing, what="Game Master")
-        return
-    except Exception:
-        st.error(
-            "Agent yang tersambung gagal menjawab. Pesanmu tidak hilang; coba lagi, "
-            "atau laporkan ke pemilik modul agent (lihat MISSING.md)."
-        )
-        return
-    history.append({"role": "assistant", "content": reply.text})
+            reply = _call_agent(services.agent, message, history, document_text, profile,
+                                _status_listener(status, steps))
+        except PartUnavailable as exc:
+            status.update(label="Game Master belum tersedia", state="error")
+            C.missing_part_card(exc.missing, what="Game Master")
+            return
+        except Exception:
+            status.update(label="Gagal menjawab", state="error")
+            st.error(
+                "Agent yang tersambung gagal menjawab. Pesanmu tidak hilang; coba lagi, "
+                "atau laporkan ke pemilik modul agent (lihat MISSING.md)."
+            )
+            return
+        status.update(label=f"Selesai · {len(steps)} langkah", state="complete", expanded=False)
+    history.append({"role": "assistant", "content": reply.text, "steps": steps})
     st.session_state[_HISTORY] = history
     st.session_state["last-reply"] = reply
     st.rerun()
+
+
+def _show_message(msg: dict) -> None:
+    with st.chat_message(msg["role"]):
+        steps = msg.get("steps") or []
+        if steps:
+            with st.expander(f"🔎 Proses Game Master · {len(steps)} langkah"):
+                for i, label in enumerate(steps, 1):
+                    st.markdown(f"{i}. {label}")
+        st.markdown(msg["content"])
 
 
 def _document_upload(services) -> str:
@@ -178,20 +250,18 @@ def render(services) -> None:
     profile: EventProfile = st.session_state.get("profile", EventProfile())
     theme.step("2 · Ceritain acaranya ke Game Master")
 
-    history: list[dict[str, str]] = st.session_state.setdefault(_HISTORY, [])
+    history: list[dict] = st.session_state.setdefault(_HISTORY, [])
     if not history:
         cols = st.columns(2)
         for i, example in enumerate(_EXAMPLES):
             if cols[i % 2].button(example, key=f"chat-ex-{i}", width="stretch"):
                 _ask(services, example, document_text, profile)
     for msg in history:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
+        _show_message(msg)
 
     message = st.chat_input("Contoh: kajian 20 orang, 25 menit, materi di dokumen", max_chars=1000)
     if message:
-        with st.spinner("Mikir + manggil tools..."):
-            _ask(services, message, document_text, profile)
+        _ask(services, message, document_text, profile)
     if history and st.button("Mulai chat baru", key="chat-reset"):
         st.session_state[_HISTORY] = []
         st.session_state.pop("last-reply", None)

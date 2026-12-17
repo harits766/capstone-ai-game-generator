@@ -257,7 +257,12 @@ def test_agent_langchain_menjalankan_tool_sampai_room_siap(services, monkeypatch
     agent = services.agent
     monkeypatch.setattr(agent.router, "chat_models",
                         lambda temperature=0.3: [(ModelSpec("gemini", "palsu"), ToolFake(messages=msgs))])
-    reply = agent.reply("kelas 10 orang", [{"role": "user", "content": "kelas 10 orang"}], "", None)
+    steps: list[str] = []
+    reply = agent.reply("kelas 10 orang", [{"role": "user", "content": "kelas 10 orang"}], "", None,
+                        on_step=steps.append)
+    # Langkah proses dilaporkan ke UI chat satu per satu, termasuk dari thread tool LangChain.
+    assert steps[:4] == ["guardrail", "llm", "atur_profil_acara", "rekomendasi_game"]
+    assert "siapkan_room" in steps
     assert not reply.offline
     assert reply.text.startswith("Undercover siap")
     assert reply.room_spec.game.game_id == "undercover" and reply.room_spec.rounds == 5

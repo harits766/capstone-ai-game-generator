@@ -129,32 +129,41 @@ class GameMaster:
         self.designer = designer
         self.planner = OfflinePlanner()
 
-    def new_session(self, document_text: str, profile: EventProfile | None) -> GameMasterSession:
+    def new_session(self, document_text: str, profile: EventProfile | None,
+                    on_step=None) -> GameMasterSession:
         return GameMasterSession(ranker=self.ranker, questions=self.questions, content=self.content,
                                  designer=self.designer, document_text=document_text or "",
-                                 profile=profile or EventProfile())
+                                 profile=profile or EventProfile(), listener=on_step)
 
     def reply(self, message: str, history: list[dict[str, str]], document_text: str = "",
-              profile: EventProfile | None = None, ai_log: list[float] | None = None) -> AgentReply:
+              profile: EventProfile | None = None, ai_log: list[float] | None = None,
+              on_step=None) -> AgentReply:
+        """on_step(nama) dipanggil tiap langkah: 'guardrail', 'llm', 'planner', 'fallback', atau nama tool."""
         message = guardrails.clip(message)
-        session = self.new_session(document_text, profile)
+        step = on_step or (lambda _name: None)
+        session = self.new_session(document_text, profile, on_step)
+        step("guardrail")
         prev = next((m["content"] for m in reversed(history[:-1]) if m.get("role") == "assistant"), "")
         if not guardrails.is_game_request(message, prev, has_params=bool(parse_message(message))):
             text = guardrails.OFFTOPIC_REPLY if guardrails.is_blocked(message) else guardrails.ASK_DETAILS
             return AgentReply(text=text, tool_calls=["guardrail"])
         models = self.router.chat_models(temperature=0.3)
         if not models:
+            step("planner")
             return self.planner.plan(session, message, reason="API key LLM belum diisi")
         limited = guardrails.session_limited(ai_log)
         if limited:
+            step("planner")
             reply = self.planner.plan(session, message, reason=limited)
             reply.text = f"_(Mode hemat: {limited}. Sementara aku jalan tanpa AI, game tetap bisa dimainkan.)_\n\n{reply.text}"
             return reply
         try:
+            step("llm")
             text = self._run_agent(session, models, history, message)
         except Exception as exc:
             log.warning("agent LLM gagal, pindah ke planner cadangan: %s", type(exc).__name__)
-            fresh = self.new_session(document_text, profile)
+            step("fallback")
+            fresh = self.new_session(document_text, profile, on_step)
             return self.planner.plan(fresh, message, reason="Gemini & OpenAI sedang tidak bisa dipakai")
         if not text.strip():
             text = "Siap. " + ("Room sudah disiapkan, tekan Buka room." if session.room_spec else
