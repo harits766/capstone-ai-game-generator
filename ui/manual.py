@@ -13,6 +13,7 @@ from core.adapters import load_document
 from core.contracts import Question, ValidationError
 from core.pending import PartUnavailable
 from engine import catalog as engine_catalog
+from engine import game_content
 from engine import library as game_library
 from ui import components as C
 from ui import specs, state
@@ -115,6 +116,8 @@ def _pick_library() -> game_library.LibraryGame | None:
     with st.expander(f"Katalog library ({len(library)} game)"):
         for g in library:
             status = "siap dimainkan" if g.playable else "mekanik engine belum dibuat"
+            if g.uses_content_bank:
+                status += ", ada bank konten bawaan"
             st.markdown(
                 f"**{g.name}** ({status}) · {g.players_min}-{g.players_max} pemain · "
                 f"±{g.duration_min} menit\n\n{g.description}"
@@ -143,11 +146,32 @@ def _pick_library() -> game_library.LibraryGame | None:
             st.markdown(f"- {step}")
     if not choice.playable:
         st.warning(
-            f"{choice.name} belum punya mekanik di engine (baru Kuis Kilat yang tersambung). "
+            f"{choice.name} belum punya mekanik di engine. "
             "Sementara pakai mekanik engine di bawah."
         )
         return None
     return choice
+
+
+_BANK_HELP = {
+    "tabu": "Opsi = kata rahasia + pengecoh, nomor = kata rahasia, #kata terlarang.",
+    "frekuensi": "Pertanyaan pendapat; tidak ada jawaban benar (nomor bebas, isi 1).",
+    "undercover": "Opsi = kata warga + kata penyusup + pengecoh, nomor = kata PENYUSUP, #kata WARGA.",
+    "gelombang": "Soal = spektrum, opsi = posisi berurutan kiri ke kanan, nomor = target, #contoh petunjuk.",
+}
+
+
+def _content_bank_button(library_game, rounds: int) -> None:
+    """Game library selain Kuis Kilat main dengan kata/pertanyaan khusus dari bank konten."""
+    if library_game is None or not library_game.uses_content_bank:
+        return
+    st.caption(f"Format {library_game.name}: {_BANK_HELP.get(library_game.mechanic, '')}")
+    if not game_content.available(library_game.game_id):
+        return
+    if st.button(f"Isi dari bank konten {library_game.name} ({rounds} ronde acak)",
+                 key="manual-fill-bank"):
+        picked = game_content.sample(library_game.game_id, rounds)
+        st.session_state["manual-questions-text"] = game_content.to_manual_text(picked)
 
 
 def render(services) -> None:
@@ -192,10 +216,12 @@ def render(services) -> None:
     if source == _DOCUMENT:
         questions = _questions_from_document(services, rounds)
     else:
+        _content_bank_button(library_game, rounds)
         if st.button("Isi soal contoh (DUMMY, hanya untuk uji alur)", key="manual-fill-sample"):
             st.session_state["manual-questions-text"] = specs.sample_questions_text()
         raw = st.text_area(
-            "Satu soal per baris: Soal? | opsi 1 | opsi 2 | opsi 3 | opsi 4 | nomor jawaban",
+            "Satu soal per baris: Soal? | opsi 1 | opsi 2 | opsi 3 | opsi 4 | nomor jawaban "
+            "| #info rahasia (opsional)",
             key="manual-questions-text", height=180, placeholder=_PLACEHOLDER,
         )
         questions, errors = specs.parse_manual_questions(raw)

@@ -150,6 +150,12 @@ Tipe data yang dipakai ada di [core/contracts.py](core/contracts.py):
 
 ## Yang sudah jalan tanpa bagian lain (bagian Rhama)
 
+- Mekanik khusus 4 game library (17 Des): `tabu` (Tabu Kilat), `frekuensi` (Satu
+  Frekuensi), `undercover` (Undercover), `gelombang` (Gelombang Pikiran), di
+  `engine/mechanics/`. Semua tetap memakai alur ronde pilihan ganda, ditambah peran
+  rahasia per ronde (`Room.notes`, `RoomView.spectators`, `Question.secret`). Bank
+  konten bawaan 15 item per game di `engine/content/` (tombol "Isi dari bank konten"
+  di Buat Manual). Kelima game library sekarang bisa dibuka sebagai room.
 - Engine room 5 mekanik: `quiz`, `survival`, `kubu` (sesuai dokumen) +
   `sabotage`, `speed` (ditandai belum dikonfirmasi PM).
 - State machine `lobby → brief → question → answer → reveal → score → final`

@@ -1,0 +1,21 @@
+{
+  "game_id": "satu_frekuensi",
+  "format": "pertanyaan pendapat tanpa jawaban benar; answer_index diabaikan (isi 0)",
+  "items": [
+    {"prompt": "Menu buka puasa paling wajib?", "options": ["Kurma", "Gorengan", "Kolak", "Es teh"], "answer_index": 0},
+    {"prompt": "Waktu paling enak buat belajar?", "options": ["Subuh", "Siang", "Sore", "Tengah malam"], "answer_index": 0},
+    {"prompt": "Lauk paling cocok sama nasi hangat?", "options": ["Telur ceplok", "Ayam goreng", "Tempe", "Rendang"], "answer_index": 0},
+    {"prompt": "Tempat nongkrong favorit?", "options": ["Kafe", "Warung kopi", "Masjid kampus", "Rumah teman"], "answer_index": 0},
+    {"prompt": "Aplikasi yang paling sering dibuka?", "options": ["WhatsApp", "Instagram", "TikTok", "YouTube"], "answer_index": 0},
+    {"prompt": "Minuman paling segar siang hari?", "options": ["Es teh", "Es jeruk", "Air putih dingin", "Es kelapa"], "answer_index": 0},
+    {"prompt": "Liburan paling seru?", "options": ["Pantai", "Gunung", "Kota besar", "Pulang kampung"], "answer_index": 0},
+    {"prompt": "Hal yang paling bikin telat?", "options": ["Bangun kesiangan", "Macet", "Hujan", "Nunggu teman"], "answer_index": 0},
+    {"prompt": "Camilan teman begadang?", "options": ["Mi instan", "Keripik", "Martabak", "Roti bakar"], "answer_index": 0},
+    {"prompt": "Warna yang paling banyak dipakai buat seragam acara?", "options": ["Putih", "Hitam", "Biru", "Hijau"], "answer_index": 0},
+    {"prompt": "Transportasi paling praktis ke kampus?", "options": ["Motor", "Ojol", "Angkot/bus", "Jalan kaki"], "answer_index": 0},
+    {"prompt": "Buah paling enak buat oleh-oleh?", "options": ["Mangga", "Durian", "Salak", "Jeruk"], "answer_index": 0},
+    {"prompt": "Kegiatan Ahad pagi paling umum?", "options": ["Olahraga", "Tidur lagi", "Kajian", "Beres-beres"], "answer_index": 0},
+    {"prompt": "Sambal favorit?", "options": ["Terasi", "Bawang", "Matah", "Ijo"], "answer_index": 0},
+    {"prompt": "Bulan paling ditunggu dalam setahun?", "options": ["Ramadan", "Syawal", "Dzulhijjah", "Muharram"], "answer_index": 0}
+  ]
+}

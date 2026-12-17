@@ -14,10 +14,17 @@ from core.contracts import GameCard
 
 CATALOG_PATH = Path(__file__).resolve().parent.parent / "data_engineering" / "catalog" / "games_catalog.json"
 
-# game_id katalog -> mekanik engine yang sudah ada. Game yang tidak ada di sini
-# belum punya mekanik di engine (Tabu Kilat, Satu Frekuensi, Undercover,
-# Gelombang Pikiran) dan hanya ditampilkan, belum bisa dibuka sebagai room.
-PLAYABLE_MECHANIC = {"kuis_kilat": "speed"}
+# game_id katalog -> mekanik engine. Game yang tidak ada di sini hanya ditampilkan
+# dan belum bisa dibuka sebagai room. Kuis Kilat memakai mekanik umum "speed";
+# 4 game lain punya mekanik khusus (engine/mechanics/tabu.py, frekuensi.py,
+# undercover.py, gelombang.py) dan bank konten bawaan (engine/content/).
+PLAYABLE_MECHANIC = {
+    "kuis_kilat": "speed",
+    "tabu_kilat": "tabu",
+    "satu_frekuensi": "frekuensi",
+    "undercover": "undercover",
+    "gelombang_pikiran": "gelombang",
+}
 
 
 @dataclass(frozen=True)
@@ -51,15 +58,25 @@ class LibraryGame:
         """Batas pemain katalog dijepit ke batas sistem 2-30."""
         return config.clamp(self.players_max, config.MIN_PLAYERS, config.MAX_PLAYERS)
 
+    @property
+    def uses_content_bank(self) -> bool:
+        """True bila game butuh kata/pertanyaan khusus dari bank konten, bukan soal materi."""
+        return self.mechanic in config.LIBRARY_MECHANICS
+
     def to_card(self) -> GameCard:
         if self.mechanic is None:
             raise ValueError(f"{self.name} belum punya mekanik di engine.")
+        from engine.mechanics import build_mechanic
+
+        # Aturan room = aturan mekanik engine (itu yang benar-benar dijalankan);
+        # cara main katalog tetap tampil di halaman Buat Manual.
+        rules = build_mechanic(self.mechanic).rules if self.uses_content_bank else self.how_to_play
         return GameCard(
             game_id=self.game_id,
             title=self.name,
             mechanic=self.mechanic,
             description=self.description,
-            rules=self.how_to_play,
+            rules=rules,
             tags=("library",),
         )
 

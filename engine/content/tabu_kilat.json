@@ -1,0 +1,21 @@
+{
+  "game_id": "tabu_kilat",
+  "format": "options = kata rahasia + 3 pengecoh, answer_index = kata rahasia, secret = kata terlarang",
+  "items": [
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Masjid", "Pasar", "Sekolah", "Stasiun"], "answer_index": 0, "secret": "sholat, kubah, imam, azan"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Kereta", "Sepeda", "Kapal", "Pesawat"], "answer_index": 3, "secret": "terbang, bandara, pilot, sayap"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Semangka", "Durian", "Mangga", "Pepaya"], "answer_index": 1, "secret": "duri, bau, raja buah, kuning"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Puasa", "Zakat", "Haji", "Kurban"], "answer_index": 0, "secret": "Ramadan, lapar, sahur, buka"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Payung", "Jas hujan", "Topi", "Sandal"], "answer_index": 0, "secret": "hujan, lipat, basah, teduh"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Kalkulator", "Penggaris", "Laptop", "Papan tulis"], "answer_index": 2, "secret": "komputer, ketik, layar, baterai"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Kopi", "Teh", "Susu", "Jus"], "answer_index": 0, "secret": "hitam, kafein, ngantuk, ampas"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Bulan", "Matahari", "Bintang", "Awan"], "answer_index": 1, "secret": "panas, siang, terbit, cahaya"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Rendang", "Sate", "Bakso", "Soto"], "answer_index": 0, "secret": "Padang, daging, santan, pedas"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Dokter", "Guru", "Polisi", "Petani"], "answer_index": 1, "secret": "sekolah, murid, mengajar, kelas"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Gunung", "Pantai", "Hutan", "Danau"], "answer_index": 1, "secret": "pasir, laut, ombak, berenang"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Kurma", "Kismis", "Anggur", "Kelapa"], "answer_index": 0, "secret": "Arab, manis, buka puasa, cokelat"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Sapu", "Pel", "Ember", "Kemoceng"], "answer_index": 0, "secret": "lantai, debu, ijuk, menyapu"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Gajah", "Jerapah", "Kuda", "Unta"], "answer_index": 3, "secret": "gurun, punuk, Arab, haus"},
+    {"prompt": "Tebak kata yang dijelaskan pemandu", "options": ["Jam", "Kalender", "Kompas", "Peta"], "answer_index": 0, "secret": "waktu, jarum, detik, dinding"}
+  ]
+}
