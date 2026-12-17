@@ -52,7 +52,7 @@ Contoh lengkap ada di `.streamlit/secrets.toml.example`.
 - **Jangan push langsung ke `main`.** Selalu lewat PR.
 - **Jangan commit API key.** Simpan di file lokal yang di-.gitignore.
 
-## Guardrail (sama dengan app solo)
+## Guardrail 
 
 - Game Master menolak sopan permintaan di luar urusan game (kode program, PR, politik/SARA) tanpa memanggil LLM
   dan tanpa membuka room (`agent/guardrails.py`).
